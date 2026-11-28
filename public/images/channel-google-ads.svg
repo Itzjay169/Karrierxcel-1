@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="c-bg" x1="16" y1="12" x2="104" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12805C"/>
+      <stop offset="100%" stop-color="#0B5A41"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="108" rx="36" ry="7" fill="#0F172A" fill-opacity="0.16"/>
+  <!-- 3D Extruded Bottom Rim -->
+  <rect x="16" y="18" width="88" height="86" rx="24" fill="#063D2B"/>
+  <!-- Top Glossy Tile Face -->
+  <rect x="16" y="12" width="88" height="84" rx="24" fill="url(#c-bg)"/>
+  <path d="M30 20 H90" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="54" r="22" stroke="#FFFFFF" stroke-width="4.5"/>
+       <circle cx="60" cy="54" r="10" stroke="#FDE047" stroke-width="4.5"/>
+       <circle cx="60" cy="54" r="4" fill="#FFFFFF"/>
+</svg>

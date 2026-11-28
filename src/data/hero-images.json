@@ -1,0 +1,16 @@
+{
+  "glow": "/images/hero-glow.svg",
+  "dots": "/images/hero-dots.svg",
+  "plane-path": "/images/hero-plane-path.svg",
+  "paper-plane": "/images/hero-plane.svg",
+  "laptop": "/images/hero-laptop.svg",
+  "rocket": "/images/hero-rocket.svg",
+  "flame": "/images/hero-flame.svg",
+  "smoke": "/images/hero-smoke.svg",
+  "tile-target": "/images/hero-tile-target.svg",
+  "tile-megaphone": "/images/hero-tile-megaphone.svg",
+  "tile-globe": "/images/hero-tile-globe.svg",
+  "tile-chart": "/images/hero-tile-chart.svg",
+  "sparkles": "/images/hero-sparkles.svg",
+  "poster": "/images/hero-poster.svg"
+}

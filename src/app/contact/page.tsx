@@ -7,6 +7,7 @@ import {
   Phone,
 } from "lucide-react";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
+import { InnerPageHero } from "@/components/InnerPageHero";
 import { MotionReveal } from "@/components/MotionReveal";
 import { QuoteForm } from "@/components/QuoteForm";
 import { TiltCard3D } from "@/components/TiltCard3D";
@@ -62,21 +63,16 @@ const CONTACT_CARDS = [
 export default function ContactPage() {
   return (
     <>
-      {/* Page Hero */}
-      <section className="bg-gradient-to-br from-[var(--ivory)] to-white py-14 sm:py-16">
-        <div className="mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
-          <AnimatedHeading
-            as="h1"
-            eyebrow="Contact"
-            title={
-              <>
-                Get in <span className="text-[var(--brand-red)]">Touch</span>
-              </>
-            }
-            subtitle="Have questions about our digital marketing, web development, SEO, design, or lead automation services? We'd love to hear from you."
-          />
-        </div>
-      </section>
+      {/* Compact Matching 3D Inner Hero */}
+      <InnerPageHero
+        eyebrow="Contact"
+        title={
+          <>
+            Get in <span className="text-[var(--red-600)]">Touch</span>
+          </>
+        }
+        subtitle="Have questions about our digital marketing, web development, SEO, design, or lead automation services? We'd love to hear from you."
+      />
 
       {/* Contact Cards */}
       <section

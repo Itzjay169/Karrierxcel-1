@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" fill="none">
+  <defs>
+    <radialGradient id="ind-glow" cx="55%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#6D28D9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="490" cy="340" rx="320" ry="220" fill="url(#ind-glow)"/>
+  <circle cx="195" cy="145" r="9" fill="#6D28D9" fill-opacity="0.28"/>
+  <circle cx="755" cy="130" r="14" fill="#B3263A" fill-opacity="0.22"/>
+  <circle cx="215" cy="465" r="12" fill="#B3263A" fill-opacity="0.25"/>
+  <ellipse cx="485" cy="510" rx="235" ry="26" fill="#0F172A" fill-opacity="0.09"/>
+  
+    <!-- Stack of 3D Books -->
+    <rect x="260" y="390" width="340" height="72" rx="16" fill="#0B5A41"/>
+    <rect x="282" y="405" width="290" height="42" rx="8" fill="#FFFFFF"/>
+    <rect x="295" y="316" width="320" height="74" rx="16" fill="#B3263A"/>
+    <rect x="318" y="332" width="270" height="42" rx="8" fill="#FBEDEF"/>
+    <!-- Stylized Globe on Right -->
+    <circle cx="628" cy="340" r="88" fill="#E5F6EE" stroke="#12805C" stroke-width="8"/>
+    <ellipse cx="628" cy="340" rx="42" ry="88" stroke="#12805C" stroke-width="6"/>
+    <line x1="540" y1="340" x2="716" y2="340" stroke="#12805C" stroke-width="6"/>
+    <!-- 3D Graduation Cap Floating Above -->
+    <polygon points="270,192 455,112 640,192 455,272" fill="#0F172A"/>
+    <path d="M352 225 L352 288 C352 314 558 314 558 288 L558 225 Z" fill="#1E293B"/>
+    <path d="M585 215 L585 288" stroke="#C9A227" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="585" cy="296" r="14" fill="#C9A227"/>
+  
+</svg>

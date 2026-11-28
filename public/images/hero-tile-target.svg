@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <filter id="t-sh" x="-15%" y="-15%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0B5A41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-7 60 60)" filter="url(#t-sh)">
+    <rect x="14" y="14" width="92" height="92" rx="22" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1.5"/>
+    <circle cx="60" cy="60" r="26" fill="#B3263A"/>
+    <circle cx="60" cy="60" r="18" fill="#FFFFFF"/>
+    <circle cx="60" cy="60" r="10" fill="#B3263A"/>
+    <circle cx="60" cy="60" r="4" fill="#FFFFFF"/>
+    <!-- Embedded 3D dart arrow -->
+    <path d="M60 60 L88 32" stroke="#0B5A41" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="84,26 96,24 94,36 86,34" fill="#12805C"/>
+  </g>
+</svg>

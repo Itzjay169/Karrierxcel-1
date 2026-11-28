@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" fill="none">
+  <defs>
+    <linearGradient id="lap-bezel" x1="270" y1="195" x2="548" y2="445" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="lap-screen" x1="275" y1="210" x2="538" y2="438" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#E5F6EE"/>
+    </linearGradient>
+    <linearGradient id="lap-deck" x1="92" y1="440" x2="495" y2="510" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="55%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="lap-edge" x1="92" y1="488" x2="508" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+  </defs>
+  <!-- Ambient ground shadow -->
+  <ellipse cx="325" cy="512" rx="225" ry="22" fill="#0B5A41" fill-opacity="0.14"/>
+  <!-- Lid outer rim + bezel -->
+  <path d="M276 232 Q278 214 294 210 L538 190 Q555 189 552 208 L512 448 L254 440 Z" fill="url(#lap-bezel)"/>
+  <!-- Inner bright screen -->
+  <path d="M286 234 L538 202 L502 440 L264 434 Z" fill="url(#lap-screen)"/>
+  <!-- Subtle UI curves inside screen -->
+  <path d="M294 378 C 345 340, 412 355, 488 292" stroke="#12805C" stroke-opacity="0.18" stroke-width="4" stroke-linecap="round"/>
+  <rect x="304" y="254" width="66" height="10" rx="5" fill="#E2E8F0"/>
+  <rect x="304" y="272" width="44" height="7" rx="3.5" fill="#FBEDEF"/>
+  <!-- Silver metallic bottom base deck -->
+  <polygon points="254,440 512,448 345,496 92,474" fill="url(#lap-deck)"/>
+  <!-- Keyboard cutout -->
+  <polygon points="248,446 444,454 366,479 182,468" fill="#1E293B"/>
+  <!-- Trackpad -->
+  <polygon points="208,472 288,477 255,489 178,483" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1"/>
+  <!-- Front lip / side ports -->
+  <polygon points="92,474 345,496 342,508 94,484" fill="url(#lap-edge)"/>
+  <polygon points="345,496 512,448 510,458 342,508" fill="#94A3B8"/>
+  <rect x="444" y="468" width="14" height="4" rx="2" fill="#334155" transform="skewY(-14)"/>
+  <rect x="466" y="473" width="12" height="4" rx="2" fill="#334155" transform="skewY(-14)"/>
+</svg>

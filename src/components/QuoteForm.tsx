@@ -326,7 +326,7 @@ export function QuoteForm({
             id={`${uid}-name`}
             type="text"
             autoComplete="name"
-            placeholder="e.g. Ankita Pal"
+            placeholder="e.g. Jaykishan Das"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? `${uid}-name-err` : undefined}
             className={fieldClass(Boolean(errors.name))}

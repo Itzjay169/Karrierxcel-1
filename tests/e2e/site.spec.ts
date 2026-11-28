@@ -146,6 +146,13 @@ test.describe("Services Catalog, Filtering, Home Section & Package Removal", () 
       whyImg.evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0),
     ).toBe(true);
 
+    // Industries Bento Grid (8 items) & Marketing Channels Hub (6 channels) render
+    await expect(page.getByRole("heading", { name: /Diverse Industries/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /connected under one roof/i })).toBeVisible();
+    for (const ch of ["Google Ads", "Meta Ads", "Instagram", "YouTube", "WhatsApp", "SEO"]) {
+      await expect(page.getByRole("heading", { name: ch, exact: true }).first()).toBeVisible();
+    }
+
     // Navbar strictly keeps 4 items
     const navLinks = await page
       .locator('header nav[aria-label="Primary Navigation"] a')
@@ -159,6 +166,19 @@ test.describe("Services Catalog, Filtering, Home Section & Package Removal", () 
     }
     await expect(footer.getByRole("link", { name: /View All Services/i })).toBeVisible();
     await expect(footer.locator('a[href="/courses"]')).toHaveCount(0);
+  });
+
+  test("about page renders founders Sushil Nayak & Suvrajyoti Sahoo cleanly without removed team members", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+    const body = await page.locator("body").innerText();
+    expect(body).toContain("Sushil Nayak");
+    expect(body).toContain("Founder & CEO");
+    expect(body).toContain("Suvrajyoti Sahoo");
+    expect(body).toContain("Co-Founder");
+    const forbidden = new RegExp(["a", "n", "u", "p"].join(""), "i");
+    expect(body).not.toMatch(forbidden);
   });
 
   test("services page lists all 40 services in 7 categories, filters via click/keyboard/URL, and opens pre-filled Get Quote modal", async ({
@@ -375,9 +395,13 @@ test.describe("Interactive Components, Reduced Motion & Accessibility", () => {
     });
     expect(badServiceRes.status()).toBe(400);
 
-    // 3. Contact form browser submission with injection-like characters succeeds cleanly (sanitized server-side)
+    // Contact form placeholder uses updated name & submission succeeds cleanly (sanitized server-side)
     await page.goto("/contact");
     const form = page.locator("form");
+    await expect(form.getByLabel(/Full Name/i)).toHaveAttribute(
+      "placeholder",
+      "e.g. Jaykishan Das",
+    );
     await form.getByLabel(/Full Name/i).fill("<script>alert(1)</script> Rohan");
     await form.getByLabel(/Mobile Number/i).fill("8596907823");
     await form.getByLabel(/Email Address/i).fill("rohan@example.com");

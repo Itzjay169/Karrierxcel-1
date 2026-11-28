@@ -1,5 +1,6 @@
 import { SITE_CONFIG } from "@/data/content";
 import { SERVICES, SERVICE_CATEGORIES } from "@/data/services";
+import { TEAM_LEADERS } from "@/data/team";
 
 interface StructuredDataProps {
   nonce?: string;
@@ -18,27 +19,35 @@ export function StructuredData({ nonce }: StructuredDataProps) {
         logo: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.logo.src}`,
         email: SITE_CONFIG.contact.email,
         telephone: SITE_CONFIG.contact.phoneRaw,
+        founder: TEAM_LEADERS.map((leader) => ({
+          "@type": "Person",
+          name: leader.name,
+          jobTitle: leader.role,
+          worksFor: {
+            "@id": `${SITE_CONFIG.siteUrl}/#organization`,
+          },
+        })),
         sameAs: SITE_CONFIG.socialLinks.map((s) => s.href),
-            hasOfferCatalog: {
-              "@type": "OfferCatalog",
-              name: "Digital Marketing, Development & Automation Services",
-              itemListElement: SERVICE_CATEGORIES.map((cat) => ({
-                "@type": "OfferCatalog",
-                name: cat.label,
-                itemListElement: SERVICES.filter(
-                  (s) => s.categoryKey === cat.key,
-                ).map((svc) => ({
-                  "@type": "Service",
-                  name: svc.title,
-                  description: svc.description,
-                  url: `${SITE_CONFIG.siteUrl}/services/${svc.slug}`,
-                  provider: {
-                    "@type": "Organization",
-                    name: SITE_CONFIG.brandName,
-                  },
-                })),
-              })),
-            },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Digital Marketing, Development & Automation Services",
+          itemListElement: SERVICE_CATEGORIES.map((cat) => ({
+            "@type": "OfferCatalog",
+            name: cat.label,
+            itemListElement: SERVICES.filter(
+              (s) => s.categoryKey === cat.key,
+            ).map((svc) => ({
+              "@type": "Service",
+              name: svc.title,
+              description: svc.description,
+              url: `${SITE_CONFIG.siteUrl}/services/${svc.slug}`,
+              provider: {
+                "@type": "Organization",
+                name: SITE_CONFIG.brandName,
+              },
+            })),
+          })),
+        },
       },
       {
         "@type": "ProfessionalService",

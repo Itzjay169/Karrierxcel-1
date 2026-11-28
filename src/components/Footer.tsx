@@ -45,15 +45,15 @@ const SOCIAL_ICON_MAP: Record<string, React.ComponentType<{ className?: string }
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[var(--navy)] text-slate-200">
-      {/* Subtle Top Gradient Accent Strip + Wave Edge */}
+    <footer className="bg-green-cta relative overflow-hidden text-slate-100">
+      {/* Subtle Top Gradient Accent Strip */}
       <div
         aria-hidden="true"
-        className="h-1 w-full bg-gradient-to-r from-[var(--red-600)] via-[var(--gold)] to-[var(--teal)]"
+        className="h-1 w-full bg-gradient-to-r from-[var(--red-600)] via-[var(--gold)] to-[var(--green-500)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--navy-light)]/50 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--green-600)]/45 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-[1240px] px-4 py-14 sm:px-6 lg:px-8">

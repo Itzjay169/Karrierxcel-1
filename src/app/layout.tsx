@@ -35,11 +35,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: `${SITE_CONFIG.brandName} — Digital Marketing, Web Development & Growth Services`,
+    default: "KarrierXcel | Digital Marketing, Websites & Online Growth",
     template: `%s | ${SITE_CONFIG.brandName}`,
   },
   description:
-    "KarrierXcel delivers 40 structured services across Social Media Marketing, Paid Ads, Website Development, Graphic Design & Video Editing, SEO, and Lead Automation.",
+    "Full-service digital marketing agency in Cuttack, India offering Meta & Google Ads, SEO, web development, branding, WhatsApp automation, and skill training.",
   keywords: [
     "KarrierXcel",
     "social media marketing",

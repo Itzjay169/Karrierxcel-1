@@ -1,14 +1,25 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import {
   Target,
   Shield,
   Sparkles,
   TrendingUp,
 } from "lucide-react";
-import { AnimatedHeading } from "@/components/AnimatedHeading";
+
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  );
+}
+import { AboutCollage } from "@/components/AboutCollage";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
+import { AnimatedHeading } from "@/components/AnimatedHeading";
+import { InnerPageHero } from "@/components/InnerPageHero";
+import { LeaderAvatar } from "@/components/LeaderAvatar";
 import { MotionReveal } from "@/components/MotionReveal";
+import { ParticleCanvas } from "@/components/ParticleCanvas";
 import { TiltCard3D } from "@/components/TiltCard3D";
 import { WhyChooseUsSection } from "@/components/WhyChooseUsSection";
 import {
@@ -18,12 +29,13 @@ import {
   SITE_CONFIG,
   HERO_CONTENT,
 } from "@/data/content";
+import { TEAM_LEADERS } from "@/data/team";
 import { AboutClientSections } from "./AboutClientSections";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about KarrierXcel EdTech Private Limited in Jagatpur, Cuttack — our digital marketing, paid advertising, web development, SEO, and automation services.",
+    "Learn about KarrierXcel EdTech Private Limited in Jagatpur, Cuttack — led by Founder & CEO Sushil Nayak and Co-Founder Suvrajyoti Sahoo.",
   alternates: {
     canonical: `${SITE_CONFIG.siteUrl}/about`,
   },
@@ -39,27 +51,22 @@ const PILLAR_ICON_MAP = {
 export default function AboutPage() {
   return (
     <>
-      {/* Page Hero */}
-      <section className="bg-gradient-to-br from-[var(--ivory)] to-white py-14 sm:py-16">
-        <div className="mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
-          <AnimatedHeading
-            as="h1"
-            eyebrow="About KarrierXcel"
-            title={
-              <>
-                Making Practical Digital Education{" "}
-                <span className="text-[var(--brand-red)]">Accessible</span>
-              </>
-            }
-            subtitle={`${SITE_CONFIG.tagline} — From knowledge to career and earning excellence.`}
-          />
-        </div>
-      </section>
+      {/* Compact Matching 3D Inner Hero */}
+      <InnerPageHero
+        eyebrow="About KarrierXcel"
+        title={
+          <>
+            Making Practical Digital Growth{" "}
+            <span className="text-[var(--red-600)]">Accessible</span>
+          </>
+        }
+        subtitle={`${SITE_CONFIG.tagline} — From practical knowledge to lasting business and career growth across India.`}
+      />
 
-      {/* Company Story */}
+      {/* Company Story + Image B About Collage */}
       <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">
             <MotionReveal>
               <div>
                 <AnimatedHeading
@@ -77,20 +84,8 @@ export default function AboutPage() {
                 ))}
               </div>
             </MotionReveal>
-            <MotionReveal delayMs={100}>
-              <TiltCard3D tiltMaxDeg={3.5} className="mx-auto max-w-md rounded-2xl">
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-6 shadow-sm">
-                  <Image
-                    src="/images/bento-skill-learning.svg"
-                    alt="KarrierXcel interactive learning platform"
-                    width={480}
-                    height={380}
-                    loading="lazy"
-                    className="h-auto w-full object-contain"
-                  />
-                </div>
-              </TiltCard3D>
-            </MotionReveal>
+
+            <AboutCollage />
           </div>
         </div>
       </section>
@@ -111,9 +106,9 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <MotionReveal className="h-full">
               <TiltCard3D className="h-full rounded-2xl">
-                <div className="group card-hover-lift h-full rounded-2xl border border-[var(--border)] bg-white p-8 shadow-xs hover:border-[var(--navy-100)] hover:shadow-md">
+                <div className="group card-hover-lift h-full rounded-2xl border border-[var(--border)] bg-white p-8 shadow-xs hover:border-[var(--green-100)] hover:shadow-md">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--navy-100)] text-[var(--navy)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--green-100)] text-[var(--green-700)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
                       <Target className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <h3 className="text-lg font-bold text-[var(--ink)]">
@@ -128,9 +123,9 @@ export default function AboutPage() {
             </MotionReveal>
             <MotionReveal delayMs={80} className="h-full">
               <TiltCard3D className="h-full rounded-2xl">
-                <div className="group card-hover-lift h-full rounded-2xl border border-[var(--border)] bg-white p-8 shadow-xs hover:border-[var(--navy-100)] hover:shadow-md">
+                <div className="group card-hover-lift h-full rounded-2xl border border-[var(--border)] bg-white p-8 shadow-xs hover:border-[var(--green-100)] hover:shadow-md">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--navy-100)] text-[var(--navy)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--green-100)] text-[var(--green-700)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
                       <Sparkles className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <h3 className="text-lg font-bold text-[var(--ink)]">
@@ -164,8 +159,8 @@ export default function AboutPage() {
                   className="h-full"
                 >
                   <TiltCard3D className="h-full rounded-2xl">
-                    <div className="group card-hover-lift flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs hover:border-[var(--navy-100)] hover:shadow-md">
-                      <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--navy-100)] text-[var(--navy)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
+                    <div className="group card-hover-lift flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs hover:border-[var(--green-100)] hover:shadow-md">
+                      <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--green-100)] text-[var(--green-700)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </span>
                       <h3 className="text-base font-bold text-[var(--ink)]">
@@ -183,7 +178,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team Section (Cool Grey) */}
+      {/* Founders Section (2 Leaders side by side, stacked mobile) */}
       <section className="bg-[var(--cool-grey)] py-16 lg:py-20">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <AnimatedHeading
@@ -191,29 +186,36 @@ export default function AboutPage() {
             title={ABOUT_PAGE_CONTENT.teamTitle}
             subtitle={ABOUT_PAGE_CONTENT.teamSubtitle}
           />
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {ABOUT_PAGE_CONTENT.team.map((m, idx) => (
-              <MotionReveal key={m.name} delayMs={idx * 70} className="h-full">
-                <TiltCard3D className="h-full rounded-2xl">
-                  <div className="card-hover-lift h-full rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs hover:border-[var(--navy-100)] hover:shadow-md">
-                    <span
-                      aria-hidden="true"
-                      className="mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[var(--red-600)] via-[var(--gold)] to-[var(--navy)] p-[2px]"
-                    >
-                      <span className="inline-flex h-full w-full items-center justify-center rounded-full bg-white text-xl font-bold text-[var(--navy)]">
-                        {m.name
-                          .split(" ")
-                          .map((w) => w[0])
-                          .join("")}
-                      </span>
-                    </span>
-                    <h3 className="text-base font-bold text-[var(--ink)]">
-                      {m.name}
+          <div className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+            {TEAM_LEADERS.map((leader, idx) => (
+              <MotionReveal key={leader.id} delayMs={idx * 80} className="h-full">
+                <TiltCard3D className="h-full rounded-3xl">
+                  <div className="card-hover-lift flex h-full flex-col items-center rounded-3xl border border-[var(--border)] bg-white p-8 text-center shadow-sm hover:border-[var(--green-100)] hover:shadow-lg">
+                    <LeaderAvatar
+                      name={leader.name}
+                      initials={leader.initials}
+                      image={leader.image}
+                    />
+                    <h3 className="text-lg font-bold text-[var(--ink)]">
+                      {leader.name}
                     </h3>
-                    <p className="mt-0.5 text-xs font-semibold text-[var(--red-700)]">
-                      {m.role}
+                    <p className="mt-1 inline-flex rounded-full bg-[var(--red-100)] px-3 py-0.5 text-xs font-semibold text-[var(--red-700)]">
+                      {leader.role}
                     </p>
-                    <p className="mt-2 text-sm text-[var(--text)]">{m.bio}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--text)]">
+                      {leader.bio}
+                    </p>
+                    {leader.linkedinUrl && (
+                      <a
+                        href={leader.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${leader.name} on LinkedIn`}
+                        className="btn-press mt-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--green-700)] hover:border-[var(--green-700)] hover:bg-[var(--green-100)]"
+                      >
+                        <LinkedInIcon className="h-4 w-4" />
+                      </a>
+                    )}
                   </div>
                 </TiltCard3D>
               </MotionReveal>
@@ -229,9 +231,9 @@ export default function AboutPage() {
             {HERO_CONTENT.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="card-hover-lift rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-6 text-center hover:border-[var(--navy-100)] hover:shadow-md"
+                className="card-hover-lift rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-6 text-center hover:border-[var(--green-100)] hover:shadow-md"
               >
-                <p className="text-3xl font-bold text-[var(--navy)]">
+                <p className="text-3xl font-bold text-[var(--green-700)]">
                   <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                 </p>
                 <p className="mt-1 text-sm font-semibold text-[var(--ink)]">
@@ -246,9 +248,10 @@ export default function AboutPage() {
       {/* Why Choose Us */}
       <WhyChooseUsSection background="ivory" />
 
-      {/* CTA Band — Deep Navy */}
-      <section className="bg-navy-cta py-14 text-white">
-        <div className="mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
+      {/* CTA Band — Deep Emerald Green */}
+      <section className="bg-green-cta relative overflow-hidden py-14 text-white">
+        <ParticleCanvas density="light" />
+        <div className="relative z-10 mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
           <AnimatedHeading
             eyebrow={CTA_BAND.eyebrow}
             title={CTA_BAND.title}

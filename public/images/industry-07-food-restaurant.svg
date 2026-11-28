@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" fill="none">
+  <defs>
+    <radialGradient id="ind-glow" cx="55%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#B3263A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#B3263A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="490" cy="340" rx="320" ry="220" fill="url(#ind-glow)"/>
+  <circle cx="195" cy="145" r="9" fill="#B3263A" fill-opacity="0.28"/>
+  <circle cx="755" cy="130" r="14" fill="#C9A227" fill-opacity="0.22"/>
+  <circle cx="215" cy="465" r="12" fill="#C9A227" fill-opacity="0.25"/>
+  <ellipse cx="485" cy="510" rx="235" ry="26" fill="#0F172A" fill-opacity="0.09"/>
+  
+    <!-- Steam Wisps -->
+    <path d="M395 162 C382 135 415 118 400 88" stroke="#C9A227" stroke-width="8" stroke-linecap="round"/>
+    <path d="M465 148 C452 120 485 102 470 74" stroke="#B3263A" stroke-width="8" stroke-linecap="round"/>
+    <path d="M535 162 C522 135 555 118 540 88" stroke="#12805C" stroke-width="8" stroke-linecap="round"/>
+    <!-- Glossy Cloche Dome -->
+    <circle cx="465" cy="186" r="24" fill="#C9A227"/>
+    <path d="M250 370 C250 245 346 188 465 188 C584 188 680 245 680 370 Z" fill="#FFFFFF" stroke="#12805C" stroke-width="9"/>
+    <path d="M292 332 C308 265 362 222 435 215" stroke="#E5F6EE" stroke-width="14" stroke-linecap="round"/>
+    <!-- Serving Platter Tray -->
+    <rect x="215" y="370" width="500" height="44" rx="22" fill="#B3263A"/>
+    <ellipse cx="465" cy="432" rx="180" ry="18" fill="#0B5A41"/>
+    <!-- Floating Star Rating Pill -->
+    <rect x="525" y="185" width="150" height="62" rx="18" fill="#FAF8F5" stroke="#C9A227" stroke-width="4"/>
+    <polygon points="562,199 568,212 582,214 572,224 574,238 562,231 550,238 552,224 542,214 556,212" fill="#C9A227"/>
+    <rect x="596" y="210" width="56" height="12" rx="6" fill="#0F172A"/>
+  
+</svg>

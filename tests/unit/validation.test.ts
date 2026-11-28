@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildWhatsAppUrl, enquirySchema } from "@/lib/validation";
+import { INDUSTRIES_SERVED, CHANNELS_SECTION } from "@/data/content";
+import { TEAM_LEADERS } from "@/data/team";
 import {
   SERVICES,
   SERVICE_CATEGORIES,
@@ -18,6 +20,18 @@ describe("services catalog integrity", () => {
     expect(SERVICES.every((s) => s.image.startsWith("/images/"))).toBe(true);
     expect(SERVICE_CATEGORIES.every((c) => c.image.startsWith("/images/"))).toBe(true);
     expect(VALID_SERVICE_VALUES).toHaveLength(42);
+  });
+});
+
+describe("addon data manifests & founders integrity", () => {
+  it("defines 8 industries with /images/ assets, 6 channels, and 2 founders with zero stale leader names", () => {
+    expect(INDUSTRIES_SERVED).toHaveLength(8);
+    expect(INDUSTRIES_SERVED.every((i) => i.image.startsWith("/images/"))).toBe(true);
+    expect(CHANNELS_SECTION.channels).toHaveLength(6);
+    expect(CHANNELS_SECTION.channels.every((c) => c.image.startsWith("/images/"))).toBe(true);
+    expect(TEAM_LEADERS).toHaveLength(2);
+    expect(TEAM_LEADERS[0]).toMatchObject({ name: "Sushil Nayak", role: "Founder & CEO" });
+    expect(TEAM_LEADERS[1]).toMatchObject({ name: "Suvrajyoti Sahoo", role: "Co-Founder" });
   });
 });
 

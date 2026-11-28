@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" fill="none">
+  <defs>
+    <radialGradient id="ind-glow" cx="55%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#12805C" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#12805C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="490" cy="340" rx="320" ry="220" fill="url(#ind-glow)"/>
+  <circle cx="195" cy="145" r="9" fill="#12805C" fill-opacity="0.28"/>
+  <circle cx="755" cy="130" r="14" fill="#B3263A" fill-opacity="0.22"/>
+  <circle cx="215" cy="465" r="12" fill="#B3263A" fill-opacity="0.25"/>
+  <ellipse cx="485" cy="510" rx="235" ry="26" fill="#0F172A" fill-opacity="0.09"/>
+  
+    <!-- 3D Floating Cloud Badge -->
+    <path d="M315 215 C270 215 245 180 262 146 C276 116 322 110 348 134 C372 86 456 88 480 142 C518 140 546 172 536 208 C528 232 496 238 465 238 L315 238 Z" fill="#E5F6EE" stroke="#12805C" stroke-width="8"/>
+    <!-- 3D Sleek Laptop -->
+    <rect x="275" y="195" width="380" height="236" rx="24" fill="#0F172A"/>
+    <rect x="295" y="215" width="340" height="196" rx="14" fill="#FFFFFF"/>
+    <!-- Dashboard UI bars -->
+    <rect x="322" y="242" width="128" height="20" rx="10" fill="#B3263A"/>
+    <rect x="322" y="278" width="96" height="14" rx="7" fill="#E4E7EC"/>
+    <rect x="322" y="330" width="44" height="56" rx="10" fill="#12805C"/>
+    <rect x="380" y="302" width="44" height="84" rx="10" fill="#B3263A"/>
+    <rect x="438" y="282" width="44" height="104" rx="10" fill="#0B5A41"/>
+    <rect x="496" y="255" width="44" height="131" rx="10" fill="#C9A227"/>
+    <polygon points="220,432 710,432 670,478 260,478" fill="#CBD5E1"/>
+    <rect x="395" y="446" width="140" height="12" rx="6" fill="#94A3B8"/>
+  
+</svg>

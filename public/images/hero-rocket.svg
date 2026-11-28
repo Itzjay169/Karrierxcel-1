@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" fill="none">
+  <defs>
+    <linearGradient id="rk-body" x1="400" y1="125" x2="465" y2="275" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="rk-red" x1="425" y1="115" x2="465" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D6455A"/>
+      <stop offset="100%" stop-color="#8F1D2E"/>
+    </linearGradient>
+    <linearGradient id="rk-green-ring" x1="406" y1="162" x2="444" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2FAE84"/>
+      <stop offset="100%" stop-color="#0B5A41"/>
+    </linearGradient>
+    <radialGradient id="rk-glass" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0B1324"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(24 416 212)">
+    <!-- Left & Right crimson swept tail fins -->
+    <path d="M384 222 C360 236 355 262 365 280 L390 258 Z" fill="url(#rk-red)"/>
+    <path d="M448 222 C472 236 477 262 467 280 L442 258 Z" fill="url(#rk-red)"/>
+    <!-- Engine nozzle collar -->
+    <path d="M394 256 L438 256 L444 274 L388 274 Z" fill="#475569"/>
+    <ellipse cx="416" cy="274" rx="28" ry="6" fill="#0F172A"/>
+    <!-- Pearl-white aerodynamic fuselage -->
+    <path d="M416 112 C448 150 456 208 442 258 L390 258 C376 208 384 150 416 112 Z" fill="url(#rk-body)"/>
+    <!-- Soft specular highlight streak -->
+    <path d="M405 142 C394 176 394 216 401 250" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.85"/>
+    <!-- Crimson nosecone tip -->
+    <path d="M416 112 C429 127 438 143 442 156 L390 156 C394 143 403 127 416 112 Z" fill="url(#rk-red)"/>
+    <!-- Emerald green circular porthole frame -->
+    <circle cx="416" cy="184" r="20" fill="url(#rk-green-ring)"/>
+    <circle cx="416" cy="184" r="14" fill="url(#rk-glass)"/>
+    <ellipse cx="411" cy="179" rx="5" ry="3" transform="rotate(-35 411 179)" fill="#FFFFFF" fill-opacity="0.55"/>
+    <!-- Center crimson stabilizer fin -->
+    <path d="M416 218 C421 236 422 260 416 286 C410 260 411 236 416 218 Z" fill="#8F1D2E"/>
+  </g>
+</svg>

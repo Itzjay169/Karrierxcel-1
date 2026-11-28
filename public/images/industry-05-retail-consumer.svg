@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" fill="none">
+  <defs>
+    <radialGradient id="ind-glow" cx="55%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#B3263A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#B3263A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="490" cy="340" rx="320" ry="220" fill="url(#ind-glow)"/>
+  <circle cx="195" cy="145" r="9" fill="#B3263A" fill-opacity="0.28"/>
+  <circle cx="755" cy="130" r="14" fill="#12805C" fill-opacity="0.22"/>
+  <circle cx="215" cy="465" r="12" fill="#12805C" fill-opacity="0.25"/>
+  <ellipse cx="485" cy="510" rx="235" ry="26" fill="#0F172A" fill-opacity="0.09"/>
+  
+    <!-- Boutique Awning Backdrop -->
+    <rect x="255" y="180" width="385" height="270" rx="22" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="5"/>
+    <path d="M242 180 L654 180 L632 246 L264 246 Z" fill="#B3263A"/>
+    <rect x="305" y="180" width="48" height="66" fill="#FBEDEF"/>
+    <rect x="401" y="180" width="48" height="66" fill="#FBEDEF"/>
+    <rect x="497" y="180" width="48" height="66" fill="#FBEDEF"/>
+    <!-- Foreground 3D Shopping Bags -->
+    <path d="M368 250 C368 212 436 212 436 250" stroke="#0B5A41" stroke-width="12" stroke-linecap="round"/>
+    <rect x="330" y="250" width="145" height="196" rx="20" fill="#12805C"/>
+    <circle cx="402" cy="348" r="28" fill="#FFFFFF" fill-opacity="0.22"/>
+    <path d="M514 282 C514 248 574 248 574 282" stroke="#8F1D2E" stroke-width="12" stroke-linecap="round"/>
+    <rect x="480" y="282" width="132" height="172" rx="20" fill="#B3263A"/>
+    <circle cx="546" cy="368" r="24" fill="#C9A227"/>
+  
+</svg>

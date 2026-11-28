@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "motion/react";
-import { Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { NAV_ITEMS, SITE_CONFIG } from "@/data/content";
 import { useQuoteModal } from "./QuoteModalContext";
 
@@ -122,15 +122,17 @@ export function Navbar() {
     <>
       <header
         ref={headerRef}
-        className={`sticky top-0 z-40 w-full border-b transition-[transform,background-color,box-shadow,border-color] duration-300 ease-out ${
+        className={`sticky top-0 z-40 w-full transition-transform duration-300 ease-out ${
           hidden ? "-translate-y-full" : "translate-y-0"
-        } ${
-          scrolled
-            ? "border-[var(--border)] bg-white/92 shadow-md backdrop-blur-md"
-            : "border-transparent bg-transparent"
-        }`}
+        } ${scrolled ? "py-2 px-2 sm:px-4" : ""}`}
       >
-        <div className="mx-auto flex h-20 max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div
+          className={`mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-4 transition-all duration-300 sm:h-[72px] sm:px-6 ${
+            scrolled
+              ? "rounded-full border border-[var(--border)] bg-white/92 shadow-lg shadow-emerald-950/5 backdrop-blur-md lg:px-7"
+              : "bg-transparent lg:px-8"
+          }`}
+        >
           {/* Left: Logo */}
           <Link
             href="/"
@@ -191,10 +193,10 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href={SITE_CONFIG.contact.phoneHref}
-              className="hidden cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-[var(--ink)] transition-colors duration-200 hover:text-[var(--red-700)] lg:inline-flex"
+              className="hidden cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--green-100)] hover:text-[var(--green-700)] lg:inline-flex"
             >
               <Phone
-                className="h-4 w-4 text-[var(--red-600)]"
+                className="h-4 w-4 text-[var(--green-700)]"
                 aria-hidden="true"
               />
               <span>{SITE_CONFIG.contact.phoneDisplay}</span>
@@ -203,9 +205,15 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => openQuoteModal()}
-              className="btn-press btn-shimmer hidden cursor-pointer items-center justify-center rounded-full bg-[var(--red-600)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[var(--red-700)] hover:shadow-md sm:inline-flex"
+              className="group btn-press btn-shimmer bg-crimson-btn hidden cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white shadow-sm hover:shadow-md sm:inline-flex sm:px-5"
             >
-              Get Free Quote
+              <span>Get Free Quote</span>
+              <span
+                aria-hidden="true"
+                className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-white transition-transform duration-200 group-hover:rotate-45"
+              >
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
             </button>
 
             <button

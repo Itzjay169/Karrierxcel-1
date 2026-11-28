@@ -11,26 +11,34 @@
   --text: #475467;
   --brand-grey: #475467;
 
-  /* Primary: Muted Deep Crimson (accent only, max ~15-20% of screen) */
+  /* Primary: Muted Deep Crimson (accent only, separated cleanly from green by white) */
   --brand-red: #b3263a;
+  --red-500: #d6455a;
   --red-600: #b3263a;
   --red-700: #8f1d2e;
   --red-100: #fbedef;
 
-  /* Secondary: Deep Navy (footer, CTA bands, structural highlights) */
-  --navy: #14213d;
-  --navy-light: #243b6b;
-  --navy-100: #eaf0fb;
+  /* Secondary: Muted Deep Emerald Green (replaces navy site-wide across footer, CTA bands, stat badges) */
+  --green-500: #2fae84;
+  --green-600: #12805c;
+  --green-700: #0b5a41;
+  --green-800: #073b2a;
+  --green-100: #e5f6ee;
 
-  /* Accent: Warm Gold (sparing highlights; dark-gold text token for light surfaces) */
+  /* Compatibility aliases mapped to deep green so existing references align automatically */
+  --navy: #0b5a41;
+  --navy-light: #12805c;
+  --navy-100: #e5f6ee;
+
+  /* Accent: Warm Gold (sparkles & subtle rings; high-contrast text token for light surfaces) */
   --gold: #c9a227;
   --gold-100: #fbf5e0;
   --gold-text: #7d620e;
 
-  /* Support: Teal (positive highlights & progress) */
-  --teal: #1f8a8a;
-  --teal-text: #166b6b;
-  --teal-100: #e6f4f4;
+  /* Support Teal/Green */
+  --teal: #12805c;
+  --teal-text: #0b5a41;
+  --teal-100: #e5f6ee;
 
   /* Sticky layout helper synced by Navbar scroll direction */
   --nav-offset: 80px;
@@ -40,9 +48,15 @@
   --color-background: var(--white);
   --color-foreground: var(--ink);
   --color-brand-red: var(--brand-red);
+  --color-red-500: var(--red-500);
   --color-red-600: var(--red-600);
   --color-red-700: var(--red-700);
   --color-red-100: var(--red-100);
+  --color-green-500: var(--green-500);
+  --color-green-600: var(--green-600);
+  --color-green-700: var(--green-700);
+  --color-green-800: var(--green-800);
+  --color-green-100: var(--green-100);
   --color-navy: var(--navy);
   --color-navy-light: var(--navy-light);
   --color-navy-100: var(--navy-100);
@@ -100,8 +114,8 @@
 
 /* Fluid scale helpers */
 .heading-hero {
-  font-size: clamp(2rem, 3.6vw + 1rem, 3.5rem);
-  line-height: 1.12;
+  font-size: clamp(2.125rem, 3.6vw + 1rem, 3.5rem);
+  line-height: 1.1;
   letter-spacing: -0.025em;
 }
 
@@ -116,13 +130,26 @@
   line-height: 1.3;
 }
 
-/* Soft mesh & gradient surfaces */
+/* Soft mesh & gradient surfaces (Deep Emerald Green CTA + Footer bands) */
+.bg-green-cta,
 .bg-navy-cta {
-  background: linear-gradient(135deg, #14213d 0%, #1c2e54 55%, #243b6b 100%);
+  background: linear-gradient(135deg, #073b2a 0%, #0b5a41 55%, #12805c 100%);
+}
+
+.bg-green-badge {
+  background: linear-gradient(135deg, #0b5a41 0%, #12805c 100%);
+}
+
+.bg-crimson-btn {
+  background: linear-gradient(135deg, #b3263a 0%, #d6455a 100%);
+}
+
+.bg-crimson-btn:hover {
+  background: linear-gradient(135deg, #8f1d2e 0%, #b3263a 100%);
 }
 
 .text-gradient-brand {
-  background: linear-gradient(110deg, #b3263a 0%, #8f1d2e 45%, #14213d 100%);
+  background: linear-gradient(110deg, #b3263a 0%, #8f1d2e 60%, #b3263a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -168,17 +195,7 @@
   animation-play-state: paused;
 }
 
-/* Testimonial auto-scroll track fallback & helpers */
-@keyframes testimonial-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-/* Ambient Hero / 3D floating keyframes (transform-only for 60fps) */
+/* Ambient Hero / 3D / Channels / Collage keyframes (transform & opacity only) */
 @keyframes kx-float-slow {
   0%,
   100% {
@@ -196,6 +213,89 @@
   }
   50% {
     transform: translate3d(6px, 8px, 0) rotate(3deg);
+  }
+}
+
+@keyframes kx-rocket-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(3px, -11px, 0);
+  }
+}
+
+@keyframes kx-flame-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scaleY(1.1) scaleX(0.95);
+    opacity: 1;
+  }
+}
+
+@keyframes kx-smoke-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(-4px, -6px, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes kx-sparkle-twinkle {
+  0%,
+  100% {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.15) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes kx-hub-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kx-hub-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes kx-pulse-line {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes kx-ken-burns {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
   }
 }
 
@@ -237,6 +337,16 @@
   }
 }
 
+@keyframes kx-border-shift {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
 .animate-float-slow {
   animation: kx-float-slow 5.5s ease-in-out infinite;
 }
@@ -245,12 +355,59 @@
   animation: kx-float-alt 6.5s ease-in-out infinite;
 }
 
+.animate-rocket-bob {
+  animation: kx-rocket-bob 4.8s ease-in-out infinite;
+}
+
+.animate-flame-flicker {
+  transform-origin: center top;
+  animation: kx-flame-flicker 0.65s ease-in-out infinite;
+}
+
+.animate-smoke-drift {
+  animation: kx-smoke-drift 6s ease-in-out infinite;
+}
+
+.animate-sparkle-twinkle {
+  animation: kx-sparkle-twinkle 3.2s ease-in-out infinite;
+}
+
+.animate-hub-spin {
+  animation: kx-hub-spin 24s linear infinite;
+}
+
+.animate-hub-spin-reverse {
+  animation: kx-hub-spin-reverse 32s linear infinite;
+}
+
+.animate-pulse-line {
+  animation: kx-pulse-line 2.4s linear infinite;
+}
+
+.animate-ken-burns {
+  animation: kx-ken-burns 18s ease-in-out infinite;
+}
+
 .animate-blob-drift {
   animation: kx-blob-drift 14s ease-in-out infinite;
 }
 
 .animate-form-shake {
   animation: kx-shake 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pause decorative motion outside viewport or when tab is hidden */
+[data-paused="true"] .animate-float-slow,
+[data-paused="true"] .animate-float-alt,
+[data-paused="true"] .animate-rocket-bob,
+[data-paused="true"] .animate-flame-flicker,
+[data-paused="true"] .animate-smoke-drift,
+[data-paused="true"] .animate-sparkle-twinkle,
+[data-paused="true"] .animate-hub-spin,
+[data-paused="true"] .animate-hub-spin-reverse,
+[data-paused="true"] .animate-pulse-line,
+[data-paused="true"] .animate-ken-burns {
+  animation-play-state: paused !important;
 }
 
 /* 3D perspective utilities */
@@ -292,6 +449,28 @@
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Subtle always-on badge shimmer sweep (only when motion allowed) */
+.badge-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.badge-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  animation: kx-shimmer 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
 /* Touch-safe hover effects: prevent sticky hovers on touch devices */
 @media (hover: hover) and (pointer: fine) {
   .link-underline-slide:hover::after,
@@ -326,16 +505,22 @@
   .card-hover-lift:hover {
     transform: translateY(-4px);
   }
+
+  .industry-card-hover:hover {
+    transform: translateY(-6px);
+  }
 }
 
-.card-hover-lift {
+.card-hover-lift,
+.industry-card-hover {
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms ease,
-    border-color 220ms ease;
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease,
+    border-color 240ms ease;
 }
 
-.card-hover-lift:active {
+.card-hover-lift:active,
+.industry-card-hover:active {
   transform: scale(0.99);
 }
 
@@ -367,6 +552,23 @@
   border-radius: 56% 44% 48% 52% / 44% 52% 48% 56%;
 }
 
+/* Dotted grid helpers for About collage and accents */
+.bg-dots-green {
+  background-image: radial-gradient(
+    rgba(11, 90, 65, 0.25) 2.2px,
+    transparent 2.2px
+  );
+  background-size: 16px 16px;
+}
+
+.bg-dots-red {
+  background-image: radial-gradient(
+    rgba(179, 38, 58, 0.28) 2px,
+    transparent 2px
+  );
+  background-size: 16px 16px;
+}
+
 /* Scrollbar clean hide for horizontal category pills on mobile */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -392,8 +594,17 @@
   .animate-marquee-reverse,
   .animate-float-slow,
   .animate-float-alt,
+  .animate-rocket-bob,
+  .animate-flame-flicker,
+  .animate-smoke-drift,
+  .animate-sparkle-twinkle,
+  .animate-hub-spin,
+  .animate-hub-spin-reverse,
+  .animate-pulse-line,
+  .animate-ken-burns,
   .animate-blob-drift,
-  .animate-form-shake {
+  .animate-form-shake,
+  .badge-shimmer::after {
     animation: none !important;
   }
 

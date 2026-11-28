@@ -1,13 +1,13 @@
 # Assets Inventory — KarrierXcel
 
-All image assets are stored locally in `public/images/` (flat directory). No external hotlinking is used. Every asset below is either provided by the client, original artwork generated for KarrierXcel, or vector illustrations authored directly inside the project.
+All image assets live locally inside one consolidated folder: `public/images/`. Zero external hotlinking is used. Every manifest in `src/data/*.json` maps keys to files in `public/images/` so any graphic can be swapped without editing TypeScript, and `npm run check:images` validates existence, format, and file size caps before every build.
 
 ## Logo & Open Graph
 
 | File | Source / Licence | Notes |
 |---|---|---|
-| `public/images/logo.png` | Provided by client (KarrierXcel) | 793×713 PNG logo |
-| `public/images/og-image.png` | Original project asset (1200×630 PNG) | Social sharing Open Graph banner |
+| `public/images/logo.png` | Provided by client (KarrierXcel) | 793×713 PNG logo (Navbar, Footer, Marketing Hub Center) |
+| `public/images/og-image.png` | Original project asset (1200×630 PNG) | Social sharing Open Graph banner (`+91 85969 07823`) |
 
 ## Favicons & Icons
 
@@ -21,50 +21,73 @@ All image assets are stored locally in `public/images/` (flat directory). No ext
 | `src/app/icon.png` | Derived from `logo.png` | Next.js App Router icon (32px) |
 | `src/app/apple-icon.png` | Derived from `logo.png` | Next.js App Router Apple icon (180px) |
 
-## Editorial & Brand Illustrations (`public/images/`)
+## Hero 3D Layered Scene (`src/data/hero-images.json`)
 
-| File | Origin / Licence | Description & Notes |
+All 14 layers (`< 150 KB` each; `< 20 KB` combined) are original vector 3D SVGs created specifically for KarrierXcel in the Crimson (`#B3263A`) + Emerald Green (`#0B5A41` / `#12805C`) + Warm Gold (`#C9A227`) theme:
+
+| Key | File | Notes |
 |---|---|---|
-| `why-choose-us-woman.webp` | Original AI-generated bespoke illustration for KarrierXcel (`960×720` WebP, 23 KB) | Friendly young woman at modern desk workspace |
-| `hero-illustration.webp` | KarrierXcel brand WebP (44 KB) | Hero focal artwork inside interactive 3D stage |
-| `course-freelancing.webp` | KarrierXcel brand WebP (41 KB) | Used in "Freelancers & Solopreneurs" industry card |
-| `bento-expert-trainers.svg` | KarrierXcel (SVGO optimised) | Industry mentors illustration |
-| `bento-skill-learning.svg` | KarrierXcel (SVGO optimised) | Practical learning illustration |
-| `bento-timely-payouts.svg` | KarrierXcel (SVGO optimised) | 24–72h payouts illustration |
-| `bento-verified-certification.svg` | KarrierXcel (SVGO optimised) | Verified digital certificates illustration |
-| `faq-illustration.svg` | KarrierXcel (SVGO optimised) | FAQ section editorial visual |
-| `topic-digital-marketing.svg` | KarrierXcel (SVGO optimised) | Digital marketing capability tile |
-| `topic-ecommerce.svg` | KarrierXcel (SVGO optimised) | E-Commerce capability tile |
-| `topic-instagram-mastery.svg` | KarrierXcel (SVGO optimised) | Instagram growth capability tile |
-| `topic-sales.svg` | KarrierXcel (SVGO optimised) | Consultative sales capability tile |
-| `topic-stock-marketing.svg` | KarrierXcel (SVGO optimised) | Financial literacy capability tile |
-| `topic-video-editing.svg` | KarrierXcel (SVGO optimised) | Video editing capability tile |
+| `laptop` | `public/images/hero-laptop.svg` | Sleek angled silver 3D laptop base |
+| `rocket` | `public/images/hero-rocket.svg` | Pearl-white rocket with crimson nose/fins & green porthole |
+| `flame` | `public/images/hero-flame.svg` | Flickering launch flame plume |
+| `smoke` | `public/images/hero-smoke.svg` | Billowing mint-green & blush-rose smoke clouds |
+| `tile-target` | `public/images/hero-tile-target.svg` | Floating 3D Target/Bullseye tile |
+| `tile-megaphone` | `public/images/hero-tile-megaphone.svg` | Floating 3D Megaphone tile |
+| `tile-globe` | `public/images/hero-tile-globe.svg` | Floating 3D Globe tile |
+| `tile-chart` | `public/images/hero-tile-chart.svg` | Floating 3D Ascending Chart tile |
+| `paper-plane` | `public/images/hero-plane.svg` | Crimsons origami paper plane |
+| `plane-path` | `public/images/hero-plane-path.svg` | Emerald dashed loop curve |
+| `sparkles` | `public/images/hero-sparkles.svg` | 4-point concave sparkles |
+| `dots` | `public/images/hero-dots.svg` | 4×6 crimson dotted accent grid |
+| `glow` | `public/images/hero-glow.svg` | Soft ivory/mint/rose radial aura |
+| `poster` | `public/images/hero-poster.svg` | Static composed poster for `prefers-reduced-motion` / no-JS |
 
-## Per-Service & Category Artwork (`public/images/`)
+## Industries We Serve 3D Illustrations (`src/data/industries-images.json`)
 
-All **7 category illustrations** (`category-*.svg`) and **40 individual service illustrations** (`01-*.svg` through `40-*.svg`) are **original semi-3D vector SVGs** authored specifically for KarrierXcel in the refined palette (`#B3263A` Crimson, `#14213D` Navy, `#C9A227` Gold, `#1F8A8A` Teal on `#FAF8F5` / `#FFFFFF` / `#F3F5F9`), zero external dependencies, all `< 250 KB`, and mapped centrally via `src/data/services-images.json`.
+All **8 transparent SVG illustrations** (`900×600`, `< 150 KB` each) are original layered vector art authored for KarrierXcel:
 
-| Group | Files | Licence / Origin |
+| Industry Key | File | Origin |
 |---|---|---|
-| Category headers & Home cards (7) | `category-social-media-marketing.svg`, `category-paid-advertising.svg`, `category-website-development.svg`, `category-graphic-design-video.svg`, `category-seo-online-marketing.svg`, `category-automation-lead-management.svg`, `category-additional-services.svg` | Original vector SVGs created for KarrierXcel |
-| Social Media Marketing (6) | `01-facebook-page-management.svg` … `06-social-media-growth-strategy.svg` | Original vector SVGs created for KarrierXcel |
-| Paid Advertising Services (7) | `07-facebook-ads-setup-management.svg` … `13-retargeting-remarketing-ads.svg` | Original vector SVGs created for KarrierXcel |
-| Website & Development (5) | `14-business-website-design.svg` … `18-website-redesign-maintenance.svg` | Original vector SVGs created for KarrierXcel |
-| Graphic Design & Video Editing (5) | `19-canva-graphic-design.svg` … `23-reels-shorts-editing.svg` | Original vector SVGs created for KarrierXcel |
-| SEO & Online Marketing (5) | `24-search-engine-optimization-seo.svg` … `28-content-marketing.svg` | Original vector SVGs created for KarrierXcel |
-| Automation & Lead Management (6) | `29-whatsapp-business-automation.svg` … `34-lead-follow-up-automation.svg` | Original vector SVGs created for KarrierXcel |
-| Additional Services (6) | `35-ai-chatbot-development.svg` … `40-online-reputation-management.svg` | Original vector SVGs created for KarrierXcel |
+| `e-commerce` | `public/images/industry-01-e-commerce.svg` | Original project SVG |
+| `real-estate` | `public/images/industry-02-real-estate.svg` | Original project SVG |
+| `education` | `public/images/industry-03-education.svg` | Original project SVG |
+| `saas-technology` | `public/images/industry-04-saas-technology.svg` | Original project SVG |
+| `retail-consumer` | `public/images/industry-05-retail-consumer.svg` | Original project SVG |
+| `healthcare` | `public/images/industry-06-healthcare.svg` | Original project SVG |
+| `food-restaurant` | `public/images/industry-07-food-restaurant.svg` | Original project SVG |
+| `and-many-more` | `public/images/industry-08-and-many-more.svg` | Original project SVG |
 
-## Removed / Replaced Assets
+## Marketing Channels 3D Tiles (`src/data/channels-images.json`)
 
-- Deleted `public/assets/` directory (images consolidated to `public/images/`).
-- Deleted `public/icons/` directory (icons consolidated to `public/images/`).
-- Deleted unused files: `banner-wave.webp`, `bento-refer-earn.svg`, `circle-accent.svg`, `eclipse-accent.svg`, `hero-pattern.webp`, `milestone-courses.svg`, `milestone-learners.svg`, `milestone-satisfaction.svg`.
-- Deleted old category `service-cat-*.webp` placeholders (replaced by category SVGs).
-- Deleted unused package visuals after package section removal.
+All **6 3D extruded tile SVGs** (`< 150 KB` each) + center hub PNG (`logo.png`) are original assets:
 
-## Notes
+| Channel Key | File | Origin |
+|---|---|---|
+| `google-ads` | `public/images/channel-google-ads.svg` | Original 3D extruded SVG tile |
+| `meta-ads` | `public/images/channel-meta-ads.svg` | Original 3D extruded SVG tile |
+| `instagram` | `public/images/channel-instagram.svg` | Original 3D extruded SVG tile |
+| `youtube` | `public/images/channel-youtube.svg` | Original 3D extruded SVG tile |
+| `whatsapp` | `public/images/channel-whatsapp.svg` | Original 3D extruded SVG tile |
+| `seo` | `public/images/channel-seo.svg` | Original 3D extruded SVG tile |
+| `hub-logo` | `public/images/logo.png` | Client KarrierXcel logo PNG |
 
-1. **No unlicensed third-party stock or hotlinked images** — all files live in `public/images/`.
-2. **Swap-friendly architecture** — clients can replace any file in `public/images/` or update `src/data/services-images.json` (`.svg`, `.webp`, `.jpg`, `.jpeg`, `.png`, `< 250 KB`) without editing TypeScript.
-3. **Client confirmation recommended** — confirm commercial ownership of legacy `karrierxcel.com` illustration files if carrying over brand graphics across domains.
+## About Us Collage Photos (`src/data/about-images.json`)
+
+| Slot Key | File | Dimensions & Size | Origin |
+|---|---|---|---|
+| `main` | `public/images/about-main.webp` | `900×900` WebP (83 KB) | Original AI-generated bespoke studio editorial photo (`generate_image`) |
+| `small-1` | `public/images/about-small-1.webp` | `600×450` WebP (28 KB) | Original AI-generated bespoke studio editorial photo (`generate_image`) |
+| `small-2` | `public/images/about-small-2.webp` | `600×450` WebP (49 KB) | Original AI-generated bespoke studio editorial photo (`generate_image`) |
+| `small-3` | `public/images/about-small-3.webp` | `600×450` WebP (38 KB) | Original AI-generated bespoke studio editorial photo (`generate_image`) |
+
+## Team Founders (`src/data/team-images.json`)
+
+| Founder Key | Target Filename when Supplied | Status |
+|---|---|---|
+| `sushil-nayak` | `public/images/team-sushil-nayak.webp` (`800×800`) | Awaiting client headshot (displays `"SN"` gradient ring initials) |
+| `suvrajyoti-sahoo` | `public/images/team-suvrajyoti-sahoo.webp` (`800×800`) | Awaiting client headshot (displays `"SS"` gradient ring initials) |
+
+## Editorial & Per-Service Illustrations (`src/data/services-images.json`)
+
+- Editorial visuals in `public/images/`: `why-choose-us-woman.webp`, `faq-illustration.svg`, `hero-illustration.webp`, `course-freelancing.webp`, `bento-*.svg`, `topic-*.svg`.
+- **7 category headers** (`category-*.svg`) and **40 service illustrations** (`01-*.svg` … `40-*.svg`) in `public/images/`, all `< 250 KB`, validated by `npm run check:images`.

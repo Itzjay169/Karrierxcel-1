@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <filter id="ch-sh" x="-15%" y="-15%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#B3263A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-4 60 60)" filter="url(#ch-sh)">
+    <rect x="14" y="14" width="92" height="92" rx="22" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1.5"/>
+    <rect x="31" y="68" width="10" height="16" rx="4" fill="#12805C"/>
+    <rect x="46" y="57" width="10" height="27" rx="4" fill="#B3263A"/>
+    <rect x="61" y="45" width="10" height="39" rx="4" fill="#12805C"/>
+    <rect x="76" y="34" width="10" height="50" rx="4" fill="#B3263A"/>
+  </g>
+</svg>

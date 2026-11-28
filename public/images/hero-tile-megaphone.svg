@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <filter id="m-sh" x="-15%" y="-15%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0B5A41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-8 60 60)" filter="url(#m-sh)">
+    <rect x="14" y="14" width="92" height="92" rx="22" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1.5"/>
+    <g transform="rotate(-18 58 60)">
+      <path d="M32 54 L68 42 L68 78 L32 66 Z" fill="#12805C"/>
+      <ellipse cx="68" cy="60" rx="6" ry="18" fill="#0B5A41"/>
+      <rect x="26" y="54" width="10" height="12" rx="4" fill="#B3263A"/>
+      <path d="M36 66 L41 82 L49 82 L44 67 Z" fill="#0F172A"/>
+      <path d="M79 49 L89 44 M81 60 L93 60 M79 71 L89 76" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

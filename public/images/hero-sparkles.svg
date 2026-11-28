@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" fill="none">
+  <!-- 4-point concave stars alternating crimson, emerald, and gold -->
+  <path d="M544 48 L549 62 L563 67 L549 72 L544 86 L539 72 L525 67 L539 62 Z" fill="#0B5A41"/>
+  <path d="M56 154 L60 163 L69 167 L60 171 L56 180 L52 171 L43 167 L52 163 Z" fill="#B3263A"/>
+  <path d="M126 254 L130 264 L140 268 L130 272 L126 282 L122 272 L112 268 L122 264 Z" fill="#0F172A"/>
+  <path d="M474 300 L482 318 L500 326 L482 334 L474 352 L466 334 L448 326 L466 318 Z" fill="#C9A227" stroke="#8F1D2E" stroke-width="1.5"/>
+  <path d="M492 380 L496 389 L505 393 L496 397 L492 406 L488 397 L479 393 L488 389 Z" fill="#12805C"/>
+  <path d="M578 468 L582 477 L591 481 L582 485 L578 494 L574 485 L565 481 L574 477 Z" fill="#B3263A"/>
+  <path d="M242 200 L245 206 L251 209 L245 212 L242 218 L239 212 L233 209 L239 206 Z" fill="#12805C" fill-opacity="0.7"/>
+</svg>

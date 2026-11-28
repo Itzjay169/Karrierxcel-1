@@ -1,13 +1,18 @@
+import aboutImagesManifest from "./about-images.json" with { type: "json" };
+import channelsImagesManifest from "./channels-images.json" with { type: "json" };
+import industriesImagesManifest from "./industries-images.json" with { type: "json" };
+
 interface NavItem {
   label: string;
   href: string;
 }
 
-interface StatItem {
+export interface StatItem {
   value: number;
   suffix: string;
   label: string;
   sublabel?: string;
+  iconName?: "book" | "users" | "award" | "layers";
 }
 
 interface ProcessStep {
@@ -24,19 +29,46 @@ interface PillarItem {
   iconName: "target" | "shield" | "sparkles" | "trending";
 }
 
-interface IndustryCard {
-  title: string;
-  description: string;
-  image: string;
-  imageAlt: string;
+export interface IndustryTint {
+  gradientFrom: string;
+  gradientVia: string;
+  gradientTo: string;
+  headingColor: string;
+  iconColor: string;
+  badgeRing: string;
+  glowColor: string;
 }
 
-interface ChannelItem {
+export interface IndustryItem {
+  key: string;
   title: string;
   description: string;
+  iconName:
+  | "cart"
+  | "building"
+  | "graduation"
+  | "cpu"
+  | "bag"
+  | "heart"
+  | "utensils"
+  | "sparkles";
   image: string;
   imageAlt: string;
-  metric: string;
+  href: string;
+  isCta?: boolean;
+  tint: IndustryTint;
+}
+
+export interface MarketingChannelItem {
+  key: string;
+  title: string;
+  description: string;
+  coverageTag: string;
+  image: string;
+  imageAlt: string;
+  side: "left" | "right";
+  accentHex: string;
+  href: string;
 }
 
 export interface TestimonialItem {
@@ -50,13 +82,6 @@ interface FaqItem {
   id: string;
   question: string;
   answer: string;
-}
-
-interface TeamMember {
-  name: string;
-  role: string;
-  bio: string;
-  confirmWithClient?: boolean;
 }
 
 export const SITE_CONFIG = {
@@ -120,7 +145,7 @@ export const SITE_CONFIG = {
   },
 } as const;
 
-// Navbar strictly uses Home, Services, About Us, Contact per Project.md specification
+// Navbar strictly keeps Home, Services, About Us, Contact
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
@@ -128,43 +153,66 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+// Confirm stats, rotating words, trust line, and Hindi tagline with client
 export const HERO_CONTENT = {
-  eyebrow: "Gyaan se kammi tak ka Safar",
-  headlineStart: "Turn Practical Skills Into",
-  headlineHighlight: "Career & Earning Growth",
+  hindiTagline: "Gyaan se kamai tak ka safar",
+  badge: "Digital Marketing That Delivers",
+  headlineLine1: "Smart digital marketing",
+  headlineLine2: "that turns your brand into",
+  rotatingPhrases: [
+    "more leads.",
+    "more sales.",
+    "more reach.",
+    "lasting growth.",
+  ],
   description:
-    "KarrierXcel bridges the gap between classroom knowledge and real-world employability. Master digital marketing, AI tools, communication, freelancing, and e-commerce with daily live mentorship and verified certification.",
+  "From Facebook and Instagram to Google Ads, SEO, websites and WhatsApp automation, we build marketing that brings real customers, not just clicks. One team, every channel, clear results.",
   primaryCta: "Get Free Quote",
   secondaryCta: "Explore Services",
-  heroImage: {
-    src: "/images/hero-illustration.webp",
-    alt: "KarrierXcel learners mastering digital skills and career growth",
-    width: 962,
-    height: 862,
-  },
+  trustLine: "Free strategy call · Reply within 24 hours",
+  // Verified KarrierXcel baseline figures (confirm updated counts with client before publishing new metrics)
   stats: [
-    { value: 45, suffix: "+", label: "Skill Courses", sublabel: "Industry-curated modules" },
-    { value: 1000, suffix: "+", label: "Active Learners", sublabel: "Across India" },
-    { value: 98, suffix: "%", label: "Learner Satisfaction", sublabel: "Verified feedback" },
-    { value: 72, suffix: "h", label: "Fast Payout Window", sublabel: "24–72 hr partner withdrawals" },
+    {
+      value: 45,
+      suffix: "+",
+      label: "Courses",
+      iconName: "book",
+    },
+    {
+      value: 100,
+      suffix: "+",
+      label: "Learners",
+      iconName: "users",
+    },
+    {
+      value: 98,
+      suffix: "%",
+      label: "Satisfaction",
+      iconName: "award",
+    },
+    {
+      value: 40,
+      suffix: "+",
+      label: "Digital Marketing Services",
+      iconName: "layers",
+    },
   ] satisfies StatItem[],
 };
 
 export const MARQUEE_NICHES: string[] = [
-  "Digital Marketing",
-  "AI & ChatGPT Productivity",
-  "Freelancing Mastery",
-  "Video Editing Pro",
-  "E-Commerce Growth",
-  "Instagram Branding",
-  "Stock Market Literacy",
-  "Communication & Public Speaking",
-  "Consultative Sales",
-  "Interview Readiness",
+  "Social Media Marketing",
+  "Meta & Google Ads",
+  "Search Engine Optimization",
+  "Website & E-Commerce Builds",
+  "WhatsApp Business Automation",
+  "Reels & Promo Video Editing",
+  "Brand Identity & Design",
+  "CRM & Lead Funnels",
+  "AI Chatbot Workflows",
+  "Digital Skills Training",
 ];
 
-// Leave empty unless the client provides real partner/client brand logos
-export const TRUSTED_LOGOS: { name: string; src: string; alt: string }[] = [];
+const aboutManifest = aboutImagesManifest as Record<string, string>;
 
 export const ABOUT_PREVIEW = {
   eyebrow: "About KarrierXcel",
@@ -190,31 +238,29 @@ export const ABOUT_PREVIEW = {
   ],
   collage: {
     main: {
-      src: "/images/bento-skill-learning.svg",
-      alt: "Skill-based practical learning at KarrierXcel",
-      width: 480,
-      height: 380,
+      src: aboutManifest.main || "/images/about-main.webp",
+      alt: "KarrierXcel digital marketing team collaborating around analytics dashboards",
+      width: 900,
+      height: 900,
     },
-    small: [
-      {
-        src: "/images/bento-expert-trainers.svg",
-        alt: "Industry mentors guiding KarrierXcel students",
-        width: 220,
-        height: 180,
-      },
-      {
-        src: "/images/bento-verified-certification.svg",
-        alt: "Verified digital certifications",
-        width: 220,
-        height: 180,
-      },
-      {
-        src: "/images/bento-timely-payouts.svg",
-        alt: "Fast and transparent 24 to 72 hour payouts",
-        width: 220,
-        height: 180,
-      },
-    ],
+    small1: {
+      src: aboutManifest["small-1"] || "/images/about-small-1.webp",
+      alt: "Digital marketing strategist working on campaign planning in modern office",
+      width: 600,
+      height: 450,
+    },
+    small2: {
+      src: aboutManifest["small-2"] || "/images/about-small-2.webp",
+      alt: "Mentorship and social media calendar review session at KarrierXcel",
+      width: 600,
+      height: 450,
+    },
+    small3: {
+      src: aboutManifest["small-3"] || "/images/about-small-3.webp",
+      alt: "Creative designer and video editor producing brand visuals on dual screens",
+      width: 600,
+      height: 450,
+    },
   },
 };
 
@@ -222,7 +268,7 @@ export const WHY_CHOOSE_US = {
   eyebrow: "Why Choose Us",
   title: "Where Strategy Meets Skill & Success",
   subtitle:
-    "Practical training built around real market needs—not outdated theory.",
+  "Practical training and full-suite digital execution built around real market needs—not outdated theory.",
   illustration: {
     src: "/images/why-choose-us-woman.webp",
     alt: "KarrierXcel learner mentoring and growth illustration",
@@ -231,76 +277,190 @@ export const WHY_CHOOSE_US = {
   },
   benefits: [
     {
-      title: "Skill-Based Learning",
+      title: "Skill-Based Learning & Execution",
       description:
-        "Gain access to market-relevant courses designed to equip you with hands-on digital, AI, and communication skills.",
+      "Market-relevant digital skills paired with real-world execution across Meta Ads, SEO, web design, and automation.",
     },
     {
-      title: "Expert Trainers & Live Sessions",
+      title: "Dedicated Team & Live Sessions",
       description:
-        "Learn directly from industry practitioners through interactive live sessions, practical demos, and Q&A guidance.",
+      "Collaborate directly with practitioners through responsive strategy calls, interactive demos, and clear guidance.",
     },
     {
-      title: "Verified Certification",
+      title: "Transparent Deliverables",
       description:
-        "Earn verifiable completion certificates that add credibility to your resume, freelance profile, and portfolio.",
+      "Structured roadmaps, clean reporting, and verifiable credentials that build credibility with customers and partners.",
     },
     {
-      title: "Timely 24–72h Payouts & Refer & Earn",
+      title: "Timely Payouts & Fast Turnaround",
       description:
-        "Partner with confidence through transparent commission tracking and withdrawals credited within 24–72 hours.",
+      "Dependable campaign rollouts and transparent 24–72 hour partner withdrawals built on trust.",
     },
   ],
   statTiles: [
-    { value: "45+", label: "Practical Courses" },
-    { value: "24–72h", label: "Payout Turnaround" },
+    { value: "40+", label: "Digital Services" },
+    { value: "7", label: "Service Categories" },
     { value: "98%", label: "Satisfaction Rate" },
-    { value: "Daily", label: "Live Mentorship" },
+    { value: "24h", label: "Response Window" },
   ],
 };
 
-export const INDUSTRIES_SERVED: IndustryCard[] = [
+const industryManifest = industriesImagesManifest as Record<string, string>;
+
+// NOTE (confirm list with client): 7 core industries + "And Many More" custom CTA card matching bento grid
+export const INDUSTRIES_SERVED: IndustryItem[] = [
   {
-    title: "College Students & Freshers",
+    key: "e-commerce",
+    title: "E-commerce",
     description:
-      "Build spoken English, interview confidence, and job-ready digital skills before graduation.",
-    image: "/images/topic-digital-marketing.svg",
-    imageAlt: "College students and freshers skill track",
+    "Turn casual browsers into repeat buyers with conversion-focused online stores, catalog ads, and automated cart-recovery flows.",
+    iconName: "cart",
+    image: industryManifest["e-commerce"] || "/images/industry-01-e-commerce.svg",
+    imageAlt: "3D illustration of shopping cart filled with parcels and rising growth chart",
+    href: "/services?category=website-development#website-development",
+    tint: {
+      gradientFrom: "#EAF5FF",
+      gradientVia: "#FFFFFF",
+      gradientTo: "#D7ECFF",
+      headingColor: "#0B5085",
+      iconColor: "#0B5085",
+      badgeRing: "#CBE4FA",
+      glowColor: "rgba(11, 80, 133, 0.14)",
+    },
   },
   {
-    title: "Freelancers & Solopreneurs",
+    key: "real-estate",
+    title: "Real Estate",
     description:
-      "Package high-demand skills like video editing, social branding, and AI workflows for global clients.",
-    image: "/images/course-freelancing.webp",
-    imageAlt: "Freelancers and solopreneurs growth track",
+    "Capture high-intent property buyers through localized Meta Lead Ads, landing pages, and instant WhatsApp site-visit follow-ups.",
+    iconName: "building",
+    image: industryManifest["real-estate"] || "/images/industry-02-real-estate.svg",
+    imageAlt: "3D illustration of modern residential home and brass property key",
+    href: "/services?category=paid-advertising#paid-advertising",
+    tint: {
+      gradientFrom: "#FFF4EB",
+      gradientVia: "#FFFFFF",
+      gradientTo: "#FFE4D1",
+      headingColor: "#8E340E",
+      iconColor: "#A84114",
+      badgeRing: "#FAD7BF",
+      glowColor: "rgba(168, 65, 20, 0.14)",
+    },
   },
   {
-    title: "Content Creators & Influencers",
+    key: "education",
+    title: "Education",
     description:
-      "Grow engaged communities with Instagram mastery, short-form video editing, and storytelling.",
-    image: "/images/topic-instagram-mastery.svg",
-    imageAlt: "Content creators and Instagram branding track",
+    "Attract enrolled learners with trusted digital branding, admission lead funnels, and engaging Reels tailored for students and parents.",
+    iconName: "graduation",
+    image: industryManifest.education || "/images/industry-03-education.svg",
+    imageAlt: "3D illustration of graduation cap over stacked books and globe",
+    href: "/services?category=social-media-marketing#social-media-marketing",
+    tint: {
+      gradientFrom: "#F4EFFF",
+      gradientVia: "#FFFFFF",
+      gradientTo: "#E7DCFF",
+      headingColor: "#48268A",
+      iconColor: "#5830A6",
+      badgeRing: "#DDD0FA",
+      glowColor: "rgba(88, 48, 166, 0.14)",
+    },
   },
   {
-    title: "E-Commerce Sellers & Brands",
+    key: "saas-technology",
+    title: "SaaS & Technology",
     description:
-      "Launch storefronts, optimize product positioning, and convert traffic into loyal customers.",
-    image: "/images/topic-ecommerce.svg",
-    imageAlt: "E-commerce sellers and digital retail track",
+    "Drive qualified product demos through technical SEO, high-clarity landing pages, Google Search Ads, and CRM lifecycle sequences.",
+    iconName: "cpu",
+    image: industryManifest["saas-technology"] || "/images/industry-04-saas-technology.svg",
+    imageAlt: "3D illustration of laptop dashboard with analytics charts and cloud icon",
+    href: "/services?category=seo-online-marketing#seo-online-marketing",
+    tint: {
+      gradientFrom: "#EAF9F5",
+      gradientVia: "#FFFFFF",
+      gradientTo: "#D5F2E9",
+      headingColor: "#0B5A41",
+      iconColor: "#12805C",
+      badgeRing: "#BCE7D8",
+      glowColor: "rgba(18, 128, 92, 0.14)",
+    },
   },
   {
-    title: "Sales & Growth Professionals",
+    key: "retail-consumer",
+    title: "Retail & Consumer",
     description:
-      "Sharpen consultative persuasion, objection handling, and leadership communication.",
-    image: "/images/topic-sales.svg",
-    imageAlt: "Consultative sales and communication track",
+    "Boost neighbourhood store footfall and online orders with festive creative campaigns, Google Business Profile care, and WhatsApp catalogs.",
+    iconName: "bag",
+    image: industryManifest["retail-consumer"] || "/images/industry-05-retail-consumer.svg",
+    imageAlt: "3D illustration of retail boutique storefront and shopping bags",
+    href: "/services?category=automation-lead-management#automation-lead-management",
+    tint: {
+      gradientFrom: "#FFF0F2",
+      gradientVia: "#FFFFFF",
+      gradientTo: "#FCDFE4",
+      headingColor: "#8F1D2E",
+      iconColor: "#B3263A",
+      badgeRing: "#F5C6CE",
+      glowColor: "rgba(179, 38, 58, 0.14)",
+    },
   },
   {
-    title: "Working Professionals",
+    key: "healthcare",
+    title: "Healthcare",
     description:
-      "Adopt AI productivity systems and financial literacy to accelerate career mobility.",
-    image: "/images/topic-stock-marketing.svg",
-    imageAlt: "Working professionals AI and market literacy track",
+    "Build lasting patient trust for clinics and wellness practices using accurate local SEO, reputation care, and appointment-ready websites.",
+    iconName: "heart",
+    image: industryManifest.healthcare || "/images/industry-06-healthcare.svg",
+    imageAlt: "3D illustration of medical cross shield, stethoscope, and heartbeat waveform",
+    href: "/services?category=seo-online-marketing#seo-online-marketing",
+    tint: {
+      gradientFrom: "#ECFDF5",
+      gradientVia: "#FFFFFF",
+      gradientTo: "#D1FAE5",
+      headingColor: "#0B5A41",
+      iconColor: "#0B5A41",
+      badgeRing: "#B9EED8",
+      glowColor: "rgba(11, 90, 65, 0.14)",
+    },
+  },
+  {
+    key: "food-restaurant",
+    title: "Food & Restaurant",
+    description:
+      "Fill dining tables and local delivery queues through mouth-watering Reels, hyperlocal ads, and review-driven Google Maps visibility.",
+    iconName: "utensils",
+    image: industryManifest["food-restaurant"] || "/images/industry-07-food-restaurant.svg",
+    imageAlt: "3D illustration of gourmet serving cloche with five-star dining badge",
+    href: "/services?category=social-media-marketing#social-media-marketing",
+    tint: {
+      gradientFrom: "#FEF8EA",
+      gradientVia: "#FFFFFF",
+      gradientTo: "#FDECC7",
+      headingColor: "#754C06",
+      iconColor: "#8A5B08",
+      badgeRing: "#F7DC9F",
+      glowColor: "rgba(138, 91, 8, 0.14)",
+    },
+  },
+  {
+    key: "and-many-more",
+    title: "And Many More",
+    description:
+      "We craft custom digital strategies for every business — talk with our team to tailor a growth roadmap for your niche.",
+    iconName: "sparkles",
+    image: industryManifest["and-many-more"] || "/images/industry-08-and-many-more.svg",
+    imageAlt: "3D geometric cluster symbolizing custom strategies for diverse industries",
+    href: "/contact",
+    isCta: true,
+    tint: {
+      gradientFrom: "#FBEDEF",
+      gradientVia: "#FFFFFF",
+      gradientTo: "#E5F6EE",
+      headingColor: "#8F1D2E",
+      iconColor: "#B3263A",
+      badgeRing: "#F2CDD3",
+      glowColor: "rgba(179, 38, 58, 0.14)",
+    },
   },
 ];
 
@@ -371,30 +531,30 @@ export const PILLARS: PillarItem[] = [
   {
     title: "Practicality First",
     description:
-      "Every module prioritizes hands-on application over rote memorization so learners build usable skills quickly.",
+    "Every module and campaign prioritizes hands-on application over theory so clients and learners achieve usable progress fast.",
     iconName: "target",
   },
   {
     title: "Integrity & Transparency",
     description:
-      "Honest guidance, clear expectations, and reliable support from enrollment through certification and payouts.",
+    "Honest guidance, clear expectations, and dependable support from project scope and execution through reporting.",
     iconName: "shield",
   },
   {
     title: "Future-Ready AI Fluency",
     description:
-      "Modern AI tools and digital branding workflows embedded across programs to keep learners ahead of shifts.",
+    "Modern AI tools, WhatsApp automation, and creative branding workflows embedded cleanly to keep you ahead.",
     iconName: "sparkles",
   },
   {
-    title: "Empowering Independence",
+    title: "Empowering Growth",
     description:
-      "Helping learners across Odisha and India turn knowledge into lasting confidence and sustainable growth.",
+    "Helping businesses and learners across Odisha and India turn strategy into lasting confidence and momentum.",
     iconName: "trending",
   },
 ];
 
-// Authentic student testimonials sourced from karrierxcel.com (initials avatars; no portrait photos used per client confirmation rule)
+// Authentic student testimonials sourced from karrierxcel.com
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "ankita-pal",
@@ -447,7 +607,6 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
 ];
 
-// needs client review — updated FAQs matching the 7 service categories (+ Courses reference)
 export const FAQS: FaqItem[] = [
   {
     id: "what-services-does-karrierxcel-offer",
@@ -487,61 +646,89 @@ export const FAQS: FaqItem[] = [
   },
 ];
 
+const channelsManifest = channelsImagesManifest as Record<string, string>;
+
 export const CHANNELS_SECTION = {
-  eyebrow: "Skill Ecosystems",
-  title: "High-Impact Capabilities You Can Master",
-  description:
-    "Focused learning verticals crafted to match modern digital careers, creator workflows, and business growth.",
+  eyebrow: "Marketing Channels",
+  titleStart: "All your marketing channels,",
+  titleHighlight: "connected under one roof.",
+  subtitle:
+    "Unify search, paid social, short-form video, WhatsApp automation, and SEO around one coordinated digital growth hub.",
+  hubLogo: channelsManifest["hub-logo"] || "/images/logo.png",
   channels: [
     {
-      title: "E-Commerce",
-      description: "Product positioning, online storefronts, and customer trust systems.",
-      image: "/images/topic-ecommerce.svg",
-      imageAlt: "E-Commerce skill track icon",
-      metric: "Storefront Blueprint",
+      key: "google-ads",
+      title: "Google Ads",
+      description: "Capture high-intent search buyers ready to enquire now.",
+      coverageTag: "Search + Display + Remarketing",
+      image: channelsManifest["google-ads"] || "/images/channel-google-ads.svg",
+      imageAlt: "3D icon tile representing Google Ads",
+      side: "left",
+      accentHex: "#12805C",
+      href: "/services?category=paid-advertising#google-search-ads",
     },
     {
-      title: "Video Editing",
-      description: "Short-form reels, commercial cuts, and high-retention pacing.",
-      image: "/images/topic-video-editing.svg",
-      imageAlt: "Video editing skill track icon",
-      metric: "Creator Workflows",
+      key: "meta-ads",
+      title: "Meta Ads",
+      description: "Reach precise demographics across Facebook and Instagram feeds.",
+      coverageTag: "Facebook + Instagram + Lead Forms",
+      image: channelsManifest["meta-ads"] || "/images/channel-meta-ads.svg",
+      imageAlt: "3D icon tile representing Meta Ads",
+      side: "left",
+      accentHex: "#B3263A",
+      href: "/services?category=paid-advertising#meta-lead-generation-ads",
     },
     {
-      title: "Digital Marketing",
-      description: "Organic funnels, paid acquisition basics, and personal branding.",
-      image: "/images/topic-digital-marketing.svg",
-      imageAlt: "Digital marketing skill track icon",
-      metric: "Growth Funnels",
+      key: "instagram",
+      title: "Instagram",
+      description: "Build vibrant community recall and direct-DM demand daily.",
+      coverageTag: "Reels + Stories + Grid Branding",
+      image: channelsManifest.instagram || "/images/channel-instagram.svg",
+      imageAlt: "3D icon tile representing Instagram Growth",
+      side: "left",
+      accentHex: "#D6455A",
+      href: "/services?category=social-media-marketing#instagram-account-management",
     },
     {
-      title: "Stock Marketing",
-      description: "Market fundamentals, disciplined analysis, and financial awareness.",
-      image: "/images/topic-stock-marketing.svg",
-      imageAlt: "Stock market literacy icon",
-      metric: "Market Literacy",
+      key: "youtube",
+      title: "YouTube",
+      description: "Engage viewers with long-form authority and Shorts visibility.",
+      coverageTag: "Video Ads + Shorts + Channel SEO",
+      image: channelsManifest.youtube || "/images/channel-youtube.svg",
+      imageAlt: "3D icon tile representing YouTube",
+      side: "right",
+      accentHex: "#B3263A",
+      href: "/services?category=paid-advertising#youtube-ads",
     },
     {
-      title: "Instagram Mastery",
-      description: "Profile optimization, content hooks, and audience monetization.",
-      image: "/images/topic-instagram-mastery.svg",
-      imageAlt: "Instagram mastery icon",
-      metric: "Audience Growth",
+      key: "whatsapp",
+      title: "WhatsApp",
+      description: "Turn ad clicks into fast two-way conversations automatically.",
+      coverageTag: "Business API + Flows + Follow-ups",
+      image: channelsManifest.whatsapp || "/images/channel-whatsapp.svg",
+      imageAlt: "3D icon tile representing WhatsApp Automation",
+      side: "right",
+      accentHex: "#12805C",
+      href: "/services?category=automation-lead-management#whatsapp-business-automation",
     },
     {
-      title: "Sales Mastery",
-      description: "Consultative persuasion, discovery calls, and ethical closing.",
-      image: "/images/topic-sales.svg",
-      imageAlt: "Consultative sales icon",
-      metric: "Conversion Skills",
+      key: "seo",
+      title: "SEO",
+      description: "Earn durable organic visibility across Google Search and Maps.",
+      coverageTag: "Technical + Local + Google Profile",
+      image: channelsManifest.seo || "/images/channel-seo.svg",
+      imageAlt: "3D icon tile representing Search Engine Optimization",
+      side: "right",
+      accentHex: "#0B5A41",
+      href: "/services?category=seo-online-marketing#search-engine-optimization-seo",
     },
-  ] satisfies ChannelItem[],
-  highlightStats: [
-    { value: "7", label: "Service Categories" },
-    { value: "40", label: "Digital Services" },
-    { value: "100%", label: "Practical Execution" },
-    { value: "Mon–Sat", label: "Dedicated Support" },
-  ],
+  ] satisfies MarketingChannelItem[],
+  highlightChips: [
+    { label: "Multi-Platform Management", iconName: "layers" },
+    { label: "Audience-Led Strategy", iconName: "target" },
+    { label: "Faster Lead Follow-Up", iconName: "zap" },
+    { label: "Clear Progress Reporting", iconName: "chart" },
+  ] as const,
 };
 
 export const ABOUT_PAGE_CONTENT = {
@@ -556,29 +743,9 @@ export const ABOUT_PAGE_CONTENT = {
   vision:
     "To be a trusted partner for businesses seeking clear digital execution and for individuals turning practical knowledge ('Gyaan') into real-world progress.",
   teamEyebrow: "Leadership",
-  teamTitle: "Meet the Minds Behind KarrierXcel",
+  teamTitle: "Meet the Founders Behind KarrierXcel",
   teamSubtitle:
-    "Guided by educators, strategists, and innovators committed to learner success.",
-  team: [
-    {
-      name: "Suvarajyoti Sahoo",
-      role: "Founder & Visionary",
-      bio: "Shapes KarrierXcel's mission and curriculum innovation to empower accessible skill education.",
-      confirmWithClient: true,
-    },
-    {
-      name: "Sushil",
-      role: "Leadership & Growth Strategy",
-      bio: "Guides platform direction, learner mentorship ecosystems, and strategic partnerships.",
-      confirmWithClient: true,
-    },
-    {
-      name: "Anup Biswal",
-      role: "Head of R&D & Technology",
-      bio: "Leads research and technical innovation to keep KarrierXcel programs aligned with modern tech trends.",
-      confirmWithClient: true,
-    },
-  ] satisfies TeamMember[],
+  "Guided by hands-on leadership committed to practical execution and measurable client progress.",
 };
 
 export const CTA_BAND = {

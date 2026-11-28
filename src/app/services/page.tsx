@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
+import { InnerPageHero } from "@/components/InnerPageHero";
+import { ParticleCanvas } from "@/components/ParticleCanvas";
 import { ProcessStepper } from "@/components/ProcessStepper";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { SITE_CONFIG, CTA_BAND } from "@/data/content";
@@ -30,24 +32,17 @@ export default async function ServicesPage({
 
   return (
     <>
-      {/* Page Hero */}
-      <section className="bg-gradient-to-br from-[var(--ivory)] to-white py-14 sm:py-16">
-        <div className="mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
-          <AnimatedHeading
-            as="h1"
-            eyebrow="Our Services"
-            title={
-              <>
-                Complete Digital Services to{" "}
-                <span className="text-[var(--brand-red)]">
-                  Grow Your Brand
-                </span>
-              </>
-            }
-            subtitle={`From social media marketing and paid advertising to website development, design, SEO, and lead automation — ${SERVICES.length} focused services across ${SERVICE_CATEGORIES.length} categories.`}
-          />
-        </div>
-      </section>
+      {/* Compact Matching 3D Inner Hero */}
+      <InnerPageHero
+        eyebrow="Our Services"
+        title={
+          <>
+            Complete Digital Services to{" "}
+            <span className="text-[var(--red-600)]">Grow Your Brand</span>
+          </>
+        }
+        subtitle={`From social media marketing and paid advertising to website development, design, SEO, and lead automation — ${SERVICES.length} focused services across ${SERVICE_CATEGORIES.length} categories.`}
+      />
 
       {/* Sticky Category Filter + 40 Services Grid */}
       <ServicesGrid initialCategory={validCategory} />
@@ -76,9 +71,10 @@ export default async function ServicesPage({
         </div>
       </section>
 
-      {/* CTA Band — Deep Navy */}
-      <section className="bg-navy-cta py-14 text-white">
-        <div className="mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
+      {/* CTA Band — Deep Emerald Green */}
+      <section className="bg-green-cta relative overflow-hidden py-14 text-white">
+        <ParticleCanvas density="light" />
+        <div className="relative z-10 mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
           <AnimatedHeading
             eyebrow={CTA_BAND.eyebrow}
             title={CTA_BAND.title}
