@@ -9,7 +9,7 @@ declare global {
 /**
  * Resolves the HMAC secret for CSRF tokens without embedding any hardcoded fallback string.
  */
-export function getCsrfSecret(): string {
+function getCsrfSecret(): string {
   const envSecret = process.env.CSRF_SECRET?.trim();
   if (envSecret && envSecret.length >= 16) {
     return envSecret;
@@ -110,6 +110,13 @@ export function isAllowedOrigin(
   requestOrigin: string,
 ): boolean {
   const allowedOrigins = new Set<string>([requestOrigin]);
+
+  const forwardedHost = headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const forwardedProto =
+    headers.get("x-forwarded-proto")?.split(",")[0]?.trim() || "https";
+  if (forwardedHost) {
+    allowedOrigins.add(`${forwardedProto}://${forwardedHost}`);
+  }
 
   const publicSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (publicSiteUrl) {

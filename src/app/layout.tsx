@@ -64,7 +64,7 @@ export const metadata: Metadata = {
       "Social Media Marketing, Paid Advertising, Website Development, Design & Video, SEO, and Automation services tailored for growing businesses.",
     images: [
       {
-        url: "/assets/og-image.png",
+        url: "/images/og-image.png",
         width: 1200,
         height: 630,
         alt: `${SITE_CONFIG.brandName} — Digital Marketing, Web & Automation Services`,
@@ -76,16 +76,16 @@ export const metadata: Metadata = {
     title: `${SITE_CONFIG.brandName} — Digital Marketing, Web Development & Growth Services`,
     description:
       "Full-suite digital services spanning Social Media, Paid Ads, Websites, Design & Video, SEO, and Lead Automation.",
-    images: ["/assets/og-image.png"],
+    images: ["/images/og-image.png"],
   },
   icons: {
     icon: [
-      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512x512.png", sizes: "512x512", type: "image/png" },
+      { url: "/images/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/images/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/images/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/images/icon-512x512.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/images/apple-touch-icon.png", sizes: "180x180" }],
   },
   alternates: {
     canonical: SITE_CONFIG.siteUrl,

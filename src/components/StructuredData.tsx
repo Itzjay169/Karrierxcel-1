@@ -47,7 +47,7 @@ export function StructuredData({ nonce }: StructuredDataProps) {
         description:
           "Full-service digital marketing agency offering social media marketing, paid advertising, website development, SEO, graphic design, and marketing automation in Cuttack, Odisha.",
         url: SITE_CONFIG.siteUrl,
-        image: `${SITE_CONFIG.siteUrl}/assets/og-image.png`,
+        image: `${SITE_CONFIG.siteUrl}/images/og-image.png`,
         telephone: SITE_CONFIG.contact.phoneRaw,
         email: SITE_CONFIG.contact.email,
         address: {

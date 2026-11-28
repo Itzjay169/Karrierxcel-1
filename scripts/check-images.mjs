@@ -2,7 +2,7 @@
 /**
  * Prebuild / CI validator for editable per-service images manifest.
  * Verifies:
- *  1. All 7 categories and 40 services from src/data/services.ts exist in public/assets/services/services-images.json
+ *  1. All 7 categories and 40 services from src/data/services.ts exist in src/data/services-images.json
  *  2. Every referenced file exists under public/
  *  3. Each image file is strictly under 250 KB (256,000 bytes)
  *  4. Only allowed formats (.svg, .webp, .jpg, .jpeg, .png) are referenced
@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const MANIFEST_PATH = path.join(ROOT, "public", "assets", "services", "services-images.json");
+const MANIFEST_PATH = path.join(ROOT, "src", "data", "services-images.json");
 const SERVICES_TS_PATH = path.join(ROOT, "src", "data", "services.ts");
 const ALLOWED_EXTS = new Set([".svg", ".webp", ".jpg", ".jpeg", ".png"]);
 const MAX_BYTES = 250 * 1024; // 250 KB

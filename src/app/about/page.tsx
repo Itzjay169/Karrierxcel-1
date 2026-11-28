@@ -81,7 +81,7 @@ export default function AboutPage() {
               <TiltCard3D tiltMaxDeg={3.5} className="mx-auto max-w-md rounded-2xl">
                 <div className="rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-6 shadow-sm">
                   <Image
-                    src="/assets/images/bento-skill-learning.svg"
+                    src="/images/bento-skill-learning.svg"
                     alt="KarrierXcel interactive learning platform"
                     width={480}
                     height={380}

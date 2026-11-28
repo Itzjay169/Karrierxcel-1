@@ -9,7 +9,7 @@
  */
 
 import type { LucideIcon } from "lucide-react";
-import servicesImagesManifest from "../../public/assets/services/services-images.json" with { type: "json" };
+import servicesImagesManifest from "./services-images.json" with { type: "json" };
 import {
   BarChart3,
   BookOpen,
@@ -63,7 +63,7 @@ export type ServiceCategoryKey =
   | "automation-lead-management"
   | "additional-services";
 
-export interface ServiceCategory {
+interface ServiceCategory {
   key: ServiceCategoryKey;
   label: string;
   /** One-line intro for the category — needs client review */
@@ -876,5 +876,3 @@ export const VALID_SERVICE_VALUES = [
   ...SERVICES.map((s) => s.title),
   ...EXTRA_SERVICE_OPTIONS,
 ] as const;
-
-export type ValidServiceValue = (typeof VALID_SERVICE_VALUES)[number];

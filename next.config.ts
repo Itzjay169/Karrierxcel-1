@@ -50,21 +50,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/assets/(.*)",
+        source: "/images/(.*)",
         headers: [
           {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-      // Overrides /assets/(.*) for editable client service visuals so replacements revalidate quickly
-      {
-        source: "/assets/services/(.*)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=3600, must-revalidate",
           },
         ],
       },

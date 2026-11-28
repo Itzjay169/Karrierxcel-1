@@ -14,7 +14,7 @@
 | Styling | Tailwind CSS 4 (CSS-first config) |
 | Forms | React Hook Form + Zod |
 | Icons | Lucide React |
-| Email | Nodemailer (SMTP) |
+| Email | Web3Forms (primary), Resend, or Nodemailer (SMTP) |
 | Security | CSP with nonces, HSTS, CSRF double-submit, rate limiting, honeypot |
 
 ## Getting Started
@@ -64,6 +64,7 @@ cp .env.example .env.local
 
 | Variable | Required | Description |
 |---|---|---|
+| `WEB3FORMS_ACCESS_KEY` | Recommended | Web3Forms access key for enquiry email delivery (get it from [web3forms.com](https://web3forms.com)) |
 | `CSRF_SECRET` | Recommended | Random 32+ char secret for CSRF token signing in production |
 | `SMTP_HOST` | SMTP Option | SMTP server hostname (e.g. `smtp.gmail.com`) |
 | `SMTP_PORT` | SMTP Option | SMTP port (`465` for SSL, `587` for STARTTLS) |
@@ -121,19 +122,18 @@ All copy, stats, testimonials, and service definitions live in `src/data/content
 
 ### How to change a service image
 
-All 7 category visuals and 40 individual service illustrations live in `public/assets/services/` and are mapped dynamically via `public/assets/services/services-images.json`.
+All 7 category visuals and 40 individual service illustrations live in `public/images/` and are mapped dynamically via `src/data/services-images.json`.
 
 #### Option 1: Keep the same file name (fastest)
 1. Prepare a clean `800×600` (4:3 aspect ratio) image under **250 KB** (`.svg`, `.webp`, `.jpg`, `.jpeg`, or `.png`).
-2. Replace the existing file inside `public/assets/services/<category>/<nn>-<slug>.svg` keeping the exact same file name.
+2. Replace the existing file inside `public/images/` keeping the exact same file name.
 
-#### Option 2: Swap to a `.webp`, `.jpg`, `.jpeg`, or `.png` file
-1. Place your new image inside the matching category subfolder (for example: `public/assets/services/social-media-marketing/02-instagram-account-management.webp`).
-2. Update the matching key in `public/assets/services/services-images.json`:
+#### Option 2: Swap to a different format
+1. Place your new image inside `public/images/` (for example: `public/images/02-instagram-account-management.webp`).
+2. Update the matching key in `src/data/services-images.json`:
    ```json
-   "instagram-account-management": "/assets/services/social-media-marketing/02-instagram-account-management.webp"
+   "instagram-account-management": "/images/02-instagram-account-management.webp"
    ```
-3. Run `npm run check:images` (which also runs automatically during `prebuild`) to verify all 7 category + 40 service files exist, stay under 250 KB, and use allowed extensions.
 
 No component or TypeScript code edits are needed when replacing or updating image files.
 

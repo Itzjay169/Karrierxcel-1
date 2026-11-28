@@ -2,9 +2,9 @@ import { z } from "zod";
 import { stripCrlf } from "./security";
 import { VALID_SERVICE_VALUES } from "@/data/services";
 
-export const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
+const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 
-export const ENQUIRY_SOURCES = [
+const ENQUIRY_SOURCES = [
   "quote-modal",
   "home-brief",
   "contact-page",
@@ -66,11 +66,10 @@ export const enquirySchema = z
   .strict();
 
 export type EnquiryInput = z.input<typeof enquirySchema>;
-export type EnquiryPayload = z.output<typeof enquirySchema>;
 
-export interface WhatsAppPayload {
+interface WhatsAppPayload {
   name: string;
-  mobile: string;
+  mobile?: string;
   email?: string;
   company?: string;
   service: string;
@@ -85,10 +84,11 @@ export function buildWhatsAppUrl(
   whatsappDigits = "918596907823",
 ): string {
   const cleanDigits = whatsappDigits.replace(/\D/g, "");
+  const cleanMobile = payload.mobile ? stripCrlf(payload.mobile) : "";
   const lines = [
     "Hello KarrierXcel Team, I would like a free consultation / quote.",
     `Name: ${stripCrlf(payload.name)}`,
-    `Mobile: +91 ${stripCrlf(payload.mobile)}`,
+    cleanMobile ? `Mobile: +91 ${cleanMobile}` : "",
     payload.email ? `Email: ${stripCrlf(payload.email)}` : "",
     payload.company ? `Organization/Website: ${stripCrlf(payload.company)}` : "",
     `Interested In: ${stripCrlf(payload.service)}`,

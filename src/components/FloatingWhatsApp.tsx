@@ -6,14 +6,11 @@ export function FloatingWhatsApp() {
   const href = buildWhatsAppUrl(
     {
       name: "Website Visitor",
-      mobile: "8596907823",
       service: "Multiple Services / Not Sure",
-      brief: "Hi KarrierXcel, I visited your website and would like to know more about your services.",
+      brief:
+        "Hi KarrierXcel, I visited your website and would like to know more about your services.",
     },
     SITE_CONFIG.contact.whatsappDigits,
-  ).replace(
-    encodeURIComponent("Mobile: +91 8596907823\n"),
-    "",
   );
 
   return (

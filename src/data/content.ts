@@ -1,16 +1,16 @@
-export interface NavItem {
+interface NavItem {
   label: string;
   href: string;
 }
 
-export interface StatItem {
+interface StatItem {
   value: number;
   suffix: string;
   label: string;
   sublabel?: string;
 }
 
-export interface ProcessStep {
+interface ProcessStep {
   step: string;
   title: string;
   subtitle: string;
@@ -18,20 +18,20 @@ export interface ProcessStep {
   deliverables: string[];
 }
 
-export interface PillarItem {
+interface PillarItem {
   title: string;
   description: string;
   iconName: "target" | "shield" | "sparkles" | "trending";
 }
 
-export interface IndustryCard {
+interface IndustryCard {
   title: string;
   description: string;
   image: string;
   imageAlt: string;
 }
 
-export interface ChannelItem {
+interface ChannelItem {
   title: string;
   description: string;
   image: string;
@@ -46,24 +46,17 @@ export interface TestimonialItem {
   quote: string;
 }
 
-export interface FaqItem {
+interface FaqItem {
   id: string;
   question: string;
   answer: string;
 }
 
-export interface TeamMember {
+interface TeamMember {
   name: string;
   role: string;
   bio: string;
   confirmWithClient?: boolean;
-}
-
-export interface TrustedLogo {
-  name: string;
-  src: string;
-  width: number;
-  height: number;
 }
 
 export const SITE_CONFIG = {
@@ -73,7 +66,7 @@ export const SITE_CONFIG = {
   taglineEnglish: "From Knowledge to Career & Earning Excellence",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://www.karrierxcel.com",
   logo: {
-    src: "/assets/logo.png",
+    src: "/images/logo.png",
     width: 793,
     height: 713,
     alt: "KarrierXcel logo — Gyaan se kammi tak ka Safar",
@@ -144,7 +137,7 @@ export const HERO_CONTENT = {
   primaryCta: "Get Free Quote",
   secondaryCta: "Explore Services",
   heroImage: {
-    src: "/assets/images/hero-illustration.webp",
+    src: "/images/hero-illustration.webp",
     alt: "KarrierXcel learners mastering digital skills and career growth",
     width: 962,
     height: 862,
@@ -171,7 +164,7 @@ export const MARQUEE_NICHES: string[] = [
 ];
 
 // Leave empty unless the client provides real partner/client brand logos
-export const TRUSTED_LOGOS: TrustedLogo[] = [];
+export const TRUSTED_LOGOS: { name: string; src: string; alt: string }[] = [];
 
 export const ABOUT_PREVIEW = {
   eyebrow: "About KarrierXcel",
@@ -197,26 +190,26 @@ export const ABOUT_PREVIEW = {
   ],
   collage: {
     main: {
-      src: "/assets/images/bento-skill-learning.svg",
+      src: "/images/bento-skill-learning.svg",
       alt: "Skill-based practical learning at KarrierXcel",
       width: 480,
       height: 380,
     },
     small: [
       {
-        src: "/assets/images/bento-expert-trainers.svg",
+        src: "/images/bento-expert-trainers.svg",
         alt: "Industry mentors guiding KarrierXcel students",
         width: 220,
         height: 180,
       },
       {
-        src: "/assets/images/bento-verified-certification.svg",
+        src: "/images/bento-verified-certification.svg",
         alt: "Verified digital certifications",
         width: 220,
         height: 180,
       },
       {
-        src: "/assets/images/bento-timely-payouts.svg",
+        src: "/images/bento-timely-payouts.svg",
         alt: "Fast and transparent 24 to 72 hour payouts",
         width: 220,
         height: 180,
@@ -231,7 +224,7 @@ export const WHY_CHOOSE_US = {
   subtitle:
     "Practical training built around real market needs—not outdated theory.",
   illustration: {
-    src: "/assets/images/why-choose-us-woman.webp",
+    src: "/images/why-choose-us-woman.webp",
     alt: "KarrierXcel learner mentoring and growth illustration",
     width: 960,
     height: 720,
@@ -271,42 +264,42 @@ export const INDUSTRIES_SERVED: IndustryCard[] = [
     title: "College Students & Freshers",
     description:
       "Build spoken English, interview confidence, and job-ready digital skills before graduation.",
-    image: "/assets/images/topic-digital-marketing.svg",
+    image: "/images/topic-digital-marketing.svg",
     imageAlt: "College students and freshers skill track",
   },
   {
     title: "Freelancers & Solopreneurs",
     description:
       "Package high-demand skills like video editing, social branding, and AI workflows for global clients.",
-    image: "/assets/images/course-freelancing.webp",
+    image: "/images/course-freelancing.webp",
     imageAlt: "Freelancers and solopreneurs growth track",
   },
   {
     title: "Content Creators & Influencers",
     description:
       "Grow engaged communities with Instagram mastery, short-form video editing, and storytelling.",
-    image: "/assets/images/topic-instagram-mastery.svg",
+    image: "/images/topic-instagram-mastery.svg",
     imageAlt: "Content creators and Instagram branding track",
   },
   {
     title: "E-Commerce Sellers & Brands",
     description:
       "Launch storefronts, optimize product positioning, and convert traffic into loyal customers.",
-    image: "/assets/images/topic-ecommerce.svg",
+    image: "/images/topic-ecommerce.svg",
     imageAlt: "E-commerce sellers and digital retail track",
   },
   {
     title: "Sales & Growth Professionals",
     description:
       "Sharpen consultative persuasion, objection handling, and leadership communication.",
-    image: "/assets/images/topic-sales.svg",
+    image: "/images/topic-sales.svg",
     imageAlt: "Consultative sales and communication track",
   },
   {
     title: "Working Professionals",
     description:
       "Adopt AI productivity systems and financial literacy to accelerate career mobility.",
-    image: "/assets/images/topic-stock-marketing.svg",
+    image: "/images/topic-stock-marketing.svg",
     imageAlt: "Working professionals AI and market literacy track",
   },
 ];
@@ -503,42 +496,42 @@ export const CHANNELS_SECTION = {
     {
       title: "E-Commerce",
       description: "Product positioning, online storefronts, and customer trust systems.",
-      image: "/assets/images/topic-ecommerce.svg",
+      image: "/images/topic-ecommerce.svg",
       imageAlt: "E-Commerce skill track icon",
       metric: "Storefront Blueprint",
     },
     {
       title: "Video Editing",
       description: "Short-form reels, commercial cuts, and high-retention pacing.",
-      image: "/assets/images/topic-video-editing.svg",
+      image: "/images/topic-video-editing.svg",
       imageAlt: "Video editing skill track icon",
       metric: "Creator Workflows",
     },
     {
       title: "Digital Marketing",
       description: "Organic funnels, paid acquisition basics, and personal branding.",
-      image: "/assets/images/topic-digital-marketing.svg",
+      image: "/images/topic-digital-marketing.svg",
       imageAlt: "Digital marketing skill track icon",
       metric: "Growth Funnels",
     },
     {
       title: "Stock Marketing",
       description: "Market fundamentals, disciplined analysis, and financial awareness.",
-      image: "/assets/images/topic-stock-marketing.svg",
+      image: "/images/topic-stock-marketing.svg",
       imageAlt: "Stock market literacy icon",
       metric: "Market Literacy",
     },
     {
       title: "Instagram Mastery",
       description: "Profile optimization, content hooks, and audience monetization.",
-      image: "/assets/images/topic-instagram-mastery.svg",
+      image: "/images/topic-instagram-mastery.svg",
       imageAlt: "Instagram mastery icon",
       metric: "Audience Growth",
     },
     {
       title: "Sales Mastery",
       description: "Consultative persuasion, discovery calls, and ethical closing.",
-      image: "/assets/images/topic-sales.svg",
+      image: "/images/topic-sales.svg",
       imageAlt: "Consultative sales icon",
       metric: "Conversion Skills",
     },

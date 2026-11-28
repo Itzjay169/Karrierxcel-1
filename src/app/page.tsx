@@ -545,7 +545,7 @@ export default function HomePage() {
                 align="left"
               />
               <Image
-                src="/assets/images/faq-illustration.svg"
+                src="/images/faq-illustration.svg"
                 alt="FAQ illustration"
                 width={420}
                 height={352}

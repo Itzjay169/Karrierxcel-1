@@ -8,7 +8,7 @@ All responses include the following security headers (configured in `next.config
 |---|---|
 | `Strict-Transport-Security` | `max-age=63072000; includeSubDomains; preload` |
 | `X-Content-Type-Options` | `nosniff` |
-| `X-Frame-Options` | `SAMEORIGIN` |
+| `X-Frame-Options` | `DENY` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
 | `Permissions-Policy` | Camera, microphone, geolocation denied |
 | `Cross-Origin-Opener-Policy` | `same-origin` |
@@ -30,8 +30,8 @@ A fresh cryptographic nonce is generated per request.
 Double-submit cookie pattern:
 
 1. Client fetches `/api/csrf` → receives a signed token + httpOnly cookie
-2. Client sends the token in the request body
-3. Server verifies HMAC-SHA256 signature and TTL (10 minutes)
+2. Client sends the token in the `x-csrf-token` request header
+3. Server verifies timing-safe double-submit equality, HMAC-SHA256 signature, and TTL (10 minutes)
 
 Implementation: `src/lib/security.ts`
 
@@ -75,7 +75,7 @@ If you discover a security vulnerability, please email **info.karrierxcel@gmail.
 ## Checklist Before Go-Live
 
 - [ ] Set strong `CSRF_SECRET` in production environment
-- [ ] Configure SMTP credentials
+- [ ] Configure `WEB3FORMS_ACCESS_KEY` (or Resend / SMTP credentials)
 - [ ] Set up SPF, DKIM, DMARC DNS records
 - [ ] Enable Cloudflare Turnstile (optional but recommended)
 - [ ] Verify HTTPS redirect is active

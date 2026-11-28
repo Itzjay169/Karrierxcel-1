@@ -139,7 +139,7 @@ test.describe("Services Catalog, Filtering, Home Section & Package Removal", () 
     expect(bodyText).not.toMatch(/Gyaan Lite|Gyaan Plus\+|Gyaan Xpert/i);
 
     // Why Choose Us renders updated friendly woman illustration
-    const whyImg = page.locator('img[src*="why-choose-us-woman.webp"]');
+    const whyImg = page.locator('img[src*="why-choose-us-woman"]');
     await whyImg.scrollIntoViewIfNeeded();
     await expect(whyImg).toBeVisible();
     await expect.poll(() =>

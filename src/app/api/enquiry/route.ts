@@ -98,7 +98,7 @@ async function deliverEnquiryEmail(payload: {
 
   const htmlBody = `
     <div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
-      <div style="background:#d7161e;color:#ffffff;padding:20px 24px;">
+      <div style="background:#B3263A;color:#ffffff;padding:20px 24px;">
         <h2 style="margin:0;font-size:18px;">New Website Enquiry — KarrierXcel</h2>
       </div>
       <div style="padding:24px;color:#111827;font-size:14px;line-height:1.6;">
@@ -115,6 +115,49 @@ async function deliverEnquiryEmail(payload: {
     </div>
   `;
 
+  // Priority 1: Web3Forms API
+  const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
+  if (web3formsKey) {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: web3formsKey,
+        name: safeName,
+        email: safeEmail || toEmail,
+        subject,
+        message: textBody,
+        from_name: "KarrierXcel Website",
+        replyto: safeEmail || undefined,
+        // Additional structured fields for Web3Forms dashboard
+        mobile: `+91 ${safeMobile}`,
+        company: safeCompany || "Not provided",
+        service: safeService,
+        source: safeSource,
+        brief: safeBrief || "Not provided",
+      }),
+    });
+
+    const rawResponse = await res.text();
+    let result: { success?: boolean; message?: string } = {};
+    try {
+      result = JSON.parse(rawResponse) as { success?: boolean; message?: string };
+    } catch {
+      throw new Error(`Web3Forms returned non-JSON (${res.status})`);
+    }
+
+    if (!res.ok || !result.success) {
+      throw new Error(
+        `Web3Forms rejected (${res.status}): ${result.message || "unknown error"}`,
+      );
+    }
+    return "web3forms";
+  }
+
+  // Priority 2: Resend API
   const resendKey = process.env.RESEND_API_KEY?.trim();
   if (resendKey) {
     const res = await fetch("https://api.resend.com/emails", {
@@ -140,6 +183,7 @@ async function deliverEnquiryEmail(payload: {
     return "resend";
   }
 
+  // Priority 3: SMTP via Nodemailer
   const smtpHost = process.env.SMTP_HOST?.trim();
   const smtpUser = process.env.SMTP_USER?.trim();
   const smtpPass = process.env.SMTP_PASS?.trim();
@@ -168,7 +212,7 @@ async function deliverEnquiryEmail(payload: {
     return "smtp";
   }
 
-  console.info("[enquiry] Validated enquiry received (SMTP/Resend not configured)", {
+  console.info("[enquiry] Validated enquiry received (no email provider configured)", {
     source: safeSource,
     service: safeService,
   });

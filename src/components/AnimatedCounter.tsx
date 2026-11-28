@@ -14,12 +14,12 @@ export function AnimatedCounter({
   durationMs = 750,
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
+  const hasAnimatedRef = useRef(false);
   const [displayValue, setDisplayValue] = useState(value);
-  const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
-    if (!node || hasAnimated) {
+    if (!node || hasAnimatedRef.current) {
       return;
     }
 
@@ -36,11 +36,11 @@ export function AnimatedCounter({
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        if (!entry?.isIntersecting) {
+        if (!entry?.isIntersecting || hasAnimatedRef.current) {
           return;
         }
+        hasAnimatedRef.current = true;
         observer.disconnect();
-        setHasAnimated(true);
 
         const startTime = performance.now();
         const tick = (now: number) => {
@@ -68,7 +68,7 @@ export function AnimatedCounter({
         cancelAnimationFrame(rafId);
       }
     };
-  }, [durationMs, hasAnimated, value]);
+  }, [durationMs, value]);
 
   return (
     <span ref={ref} className="tabular-nums">
