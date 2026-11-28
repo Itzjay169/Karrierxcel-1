@@ -22,38 +22,46 @@ export function MotionReveal({
       return;
     }
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
     let timer: ReturnType<typeof setTimeout> | undefined;
-    // Defer initial hide only for offscreen below-the-fold sections
-    const initTimer = setTimeout(() => {
-      setVisible(false);
-    }, 0);
+    let revealed = false;
 
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      observer.disconnect();
+      if (delayMs > 0) {
+        timer = setTimeout(() => setVisible(true), delayMs);
+      } else {
+        setVisible(true);
+      }
+    };
+
+    // Use IntersectionObserver's boundingClientRect (no forced synchronous layout reflow)
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          timer = setTimeout(() => setVisible(true), delayMs);
-          observer.disconnect();
+        const entry = entries[0];
+        if (!entry) return;
+        const viewHeight =
+          entry.rootBounds?.height || window.innerHeight || 800;
+        if (
+          entry.isIntersecting ||
+          entry.boundingClientRect.top <= viewHeight * 0.98
+        ) {
+          reveal();
+        } else {
+          setVisible(false);
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
+      { threshold: 0.02, rootMargin: "0px 0px 40px 0px" },
     );
 
     observer.observe(el);
 
     return () => {
-      clearTimeout(initTimer);
       if (timer) clearTimeout(timer);
       observer.disconnect();
     };

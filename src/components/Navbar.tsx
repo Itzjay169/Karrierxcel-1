@@ -11,12 +11,20 @@ import { useQuoteModal } from "./QuoteModalContext";
 export function Navbar() {
   const pathname = usePathname();
   const { openQuoteModal } = useQuoteModal();
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const hamburgerBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    if (mobileOpen) {
+      setMobileOpen(false);
+    }
+  }
 
   useEffect(() => {
     const onScroll = () => {
@@ -26,13 +34,6 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Close drawer on route change
-  useEffect(() => {
-    if (mobileOpen) {
-      requestAnimationFrame(() => setMobileOpen(false));
-    }
-  }, [pathname, mobileOpen]);
 
   // Body scroll lock, Esc close, and focus trap inside mobile drawer
   useEffect(() => {
@@ -82,13 +83,14 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-40 w-full border-b transition-all duration-200 ${
-        scrolled
-          ? "border-[var(--border)] bg-white/95 shadow-md backdrop-blur-md"
-          : "border-transparent bg-white/95 backdrop-blur-sm"
-      }`}
-    >
+    <>
+      <header
+        className={`sticky top-0 z-40 w-full border-b transition-all duration-200 ${
+          scrolled
+            ? "border-[var(--border)] bg-white/95 shadow-md backdrop-blur-md"
+            : "border-transparent bg-white/95 backdrop-blur-sm"
+        }`}
+      >
       <div className="mx-auto flex h-20 max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Left: Logo */}
         <Link
@@ -168,8 +170,9 @@ export function Navbar() {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer rendered outside backdrop-blur header so fixed positioning spans the full viewport */}
       {mobileOpen && (
         <div
           className="fixed inset-0 z-50 bg-gray-950/50 backdrop-blur-xs md:hidden"
@@ -266,6 +269,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

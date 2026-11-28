@@ -64,14 +64,16 @@ cp .env.example .env.local
 
 | Variable | Required | Description |
 |---|---|---|
-| `CSRF_SECRET` | ✅ | Random 32+ char secret for CSRF token signing |
-| `SMTP_HOST` | ✅ | SMTP server hostname |
-| `SMTP_PORT` | ✅ | SMTP port (587 for TLS) |
-| `SMTP_USER` | ✅ | SMTP username / email |
-| `SMTP_PASS` | ✅ | SMTP password / app password |
-| `SMTP_FROM` | ✅ | Sender "From" address |
-| `ENQUIRY_TO` | ✅ | Recipient email for enquiry forms |
-| `NEXT_PUBLIC_SITE_URL` | — | Public site URL (default: https://karrierxcel.com) |
+| `CSRF_SECRET` | Recommended | Random 32+ char secret for CSRF token signing in production |
+| `SMTP_HOST` | SMTP Option | SMTP server hostname (e.g. `smtp.gmail.com`) |
+| `SMTP_PORT` | SMTP Option | SMTP port (`465` for SSL, `587` for STARTTLS) |
+| `SMTP_SECURE` | SMTP Option | `true` for TLS on port 465 |
+| `SMTP_USER` | SMTP Option | SMTP username / email |
+| `SMTP_PASS` | SMTP Option | SMTP password / app password |
+| `ENQUIRY_FROM_EMAIL` | Optional | Sender "From" address (defaults to `info.karrierxcel@gmail.com`) |
+| `ENQUIRY_TO_EMAIL` | Optional | Recipient email for enquiry forms (defaults to `info.karrierxcel@gmail.com`) |
+| `RESEND_API_KEY` | Resend Option | Resend HTTP API key (takes precedence over SMTP if set) |
+| `NEXT_PUBLIC_SITE_URL` | — | Public site URL (default: `https://www.karrierxcel.com`) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | — | Cloudflare Turnstile site key (optional CAPTCHA) |
 | `TURNSTILE_SECRET_KEY` | — | Cloudflare Turnstile secret key |
 

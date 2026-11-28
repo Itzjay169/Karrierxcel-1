@@ -88,9 +88,9 @@ export function Footer() {
 
           {/* Column 2: Services */}
           <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-[var(--ink)]">
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-[var(--ink)]">
               Services &amp; Bundles
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               {featuredServices.map((service) => (
                 <li key={service.id}>
@@ -107,9 +107,9 @@ export function Footer() {
 
           {/* Column 3: Explore */}
           <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-[var(--ink)]">
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-[var(--ink)]">
               Explore
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
@@ -142,9 +142,9 @@ export function Footer() {
 
           {/* Column 4: Get in Touch */}
           <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-[var(--ink)]">
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-[var(--ink)]">
               Get in Touch
-            </h3>
+            </h2>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
                 <MapPin

@@ -105,23 +105,11 @@ export function QuoteForm({
     }
   };
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const res = await fetch("/api/csrf", {
-          credentials: "same-origin",
-          cache: "no-store",
-        });
-        if (!res.ok || cancelled) return;
-        const data = (await res.json()) as { csrfToken?: string };
-        if (!cancelled) setCsrfToken(data.csrfToken ?? "");
-      } catch {
-        /* ignore */
-      }
-    })();
-    return () => { cancelled = true; };
-  }, []);
+  const ensureCsrf = () => {
+    if (!csrfToken) {
+      void fetchCsrfToken();
+    }
+  };
 
   useEffect(() => {
     if (!turnstileSiteKey || !turnstileRef.current) {
@@ -144,7 +132,8 @@ export function QuoteForm({
     }
 
     const scriptId = "cf-turnstile-script";
-    if (!document.getElementById(scriptId)) {
+    const existingScript = document.getElementById(scriptId);
+    if (!existingScript) {
       const script = document.createElement("script");
       script.id = scriptId;
       script.src =
@@ -153,6 +142,9 @@ export function QuoteForm({
       script.defer = true;
       script.onload = renderWidget;
       document.head.appendChild(script);
+    } else {
+      existingScript.addEventListener("load", renderWidget);
+      return () => existingScript.removeEventListener("load", renderWidget);
     }
   }, [turnstileSiteKey]);
 
@@ -268,6 +260,7 @@ export function QuoteForm({
 
   return (
     <form
+      onFocusCapture={ensureCsrf}
       onSubmit={(e) => { void handleSubmit(onSubmit)(e); }}
       noValidate
       className={compact ? "space-y-3.5" : "space-y-4"}

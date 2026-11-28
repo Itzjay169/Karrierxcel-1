@@ -3,7 +3,9 @@ import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { MotionReveal } from "@/components/MotionReveal";
-import { SERVICES, PROCESS_STEPS, FAQS, CTA_BAND, SITE_CONFIG } from "@/data/content";
+import { ProcessStepper } from "@/components/ProcessStepper";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { SERVICES, CTA_BAND, SITE_CONFIG } from "@/data/content";
 import { ServicesClientSections } from "./ServicesClientSections";
 
 export const metadata: Metadata = {
@@ -68,7 +70,7 @@ export default function ServicesPage() {
                         {svc.title}
                       </h2>
                       {svc.priceTag && (
-                        <p className="mt-1 text-sm font-semibold text-[var(--brand-red)]">
+                        <p className="mt-1 text-sm font-semibold text-[var(--red-600)]">
                           {svc.priceTag}
                         </p>
                       )}
@@ -113,51 +115,20 @@ export default function ServicesPage() {
               How It Works — 5 Clear Steps
             </h2>
           </div>
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {PROCESS_STEPS.map((step) => (
-              <MotionReveal key={step.step}>
-                <div className="rounded-2xl border border-[var(--border)] bg-white p-5 shadow-xs">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--red-600)] text-sm font-bold text-white">
-                    {step.step}
-                  </span>
-                  <h3 className="mt-3 text-base font-bold text-[var(--ink)]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1 text-xs text-[var(--text)]">
-                    {step.subtitle}
-                  </p>
-                </div>
-              </MotionReveal>
-            ))}
-          </div>
+          <ProcessStepper />
         </div>
       </section>
 
       {/* FAQ Section */}
       <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+          <div className="mb-10 text-center">
             <SectionEyebrow label="FAQ" />
             <h2 className="heading-section mt-3 font-bold text-[var(--ink)]">
               Frequently Asked Questions
             </h2>
           </div>
-          <div className="mt-10 space-y-3">
-            {FAQS.map((faq) => (
-              <details
-                key={faq.id}
-                className="group rounded-xl border border-[var(--border)] bg-white shadow-xs"
-              >
-                <summary className="flex cursor-pointer items-center justify-between gap-3 px-5 py-4 text-sm font-semibold text-[var(--ink)] transition hover:text-[var(--red-700)] [&::-webkit-details-marker]:hidden">
-                  <span>{faq.question}</span>
-                  <span className="text-[var(--red-600)] transition group-open:rotate-180">▾</span>
-                </summary>
-                <p className="px-5 pb-5 text-sm leading-relaxed text-[var(--text)]">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion />
         </div>
       </section>
 

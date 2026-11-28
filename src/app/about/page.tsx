@@ -9,6 +9,7 @@ import {
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { MotionReveal } from "@/components/MotionReveal";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
+import { WhyChooseUsSection } from "@/components/WhyChooseUsSection";
 import {
   ABOUT_PAGE_CONTENT,
   PILLARS,
@@ -90,25 +91,47 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="bg-[var(--bg-soft)] py-16 lg:py-20">
+      <section
+        className="bg-[var(--bg-soft)] py-16 lg:py-20"
+        aria-labelledby="mission-vision-heading"
+      >
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 text-center">
+            <SectionEyebrow label="Purpose & Direction" />
+            <h2
+              id="mission-vision-heading"
+              className="heading-section mt-3 font-bold text-[var(--ink)]"
+            >
+              Mission &amp; Vision
+            </h2>
+          </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <MotionReveal>
-              <div className="rounded-2xl border border-[var(--border)] bg-white p-8 shadow-xs">
-                <h3 className="text-lg font-bold text-[var(--ink)]">
-                  🎯 Our Mission
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text)]">
+            <MotionReveal className="h-full">
+              <div className="h-full rounded-2xl border border-[var(--border)] bg-white p-8 shadow-xs">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--red-100)] text-[var(--red-600)]">
+                    <Target className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-lg font-bold text-[var(--ink)]">
+                    Our Mission
+                  </h3>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[var(--text)]">
                   {ABOUT_PAGE_CONTENT.mission}
                 </p>
               </div>
             </MotionReveal>
-            <MotionReveal delayMs={80}>
-              <div className="rounded-2xl border border-[var(--border)] bg-white p-8 shadow-xs">
-                <h3 className="text-lg font-bold text-[var(--ink)]">
-                  🌟 Our Vision
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text)]">
+            <MotionReveal delayMs={80} className="h-full">
+              <div className="h-full rounded-2xl border border-[var(--border)] bg-white p-8 shadow-xs">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--red-100)] text-[var(--red-600)]">
+                    <Sparkles className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-lg font-bold text-[var(--ink)]">
+                    Our Vision
+                  </h3>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[var(--text)]">
                   {ABOUT_PAGE_CONTENT.vision}
                 </p>
               </div>
@@ -130,8 +153,8 @@ export default function AboutPage() {
             {PILLARS.map((pillar) => {
               const Icon = PILLAR_ICON_MAP[pillar.iconName];
               return (
-                <MotionReveal key={pillar.title}>
-                  <div className="flex flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
+                <MotionReveal key={pillar.title} className="h-full">
+                  <div className="flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
                     <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--red-100)] text-[var(--red-600)]">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
@@ -163,9 +186,9 @@ export default function AboutPage() {
           </div>
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {ABOUT_PAGE_CONTENT.team.map((m) => (
-              <MotionReveal key={m.name}>
-                <div className="rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs">
-                  <span className="mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[var(--red-100)] text-xl font-bold text-[var(--red-600)]">
+              <MotionReveal key={m.name} className="h-full">
+                <div className="h-full rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs">
+                  <span className="mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[var(--red-100)] text-xl font-bold text-[var(--red-700)]">
                     {m.name
                       .split(" ")
                       .map((w) => w[0])
@@ -174,7 +197,7 @@ export default function AboutPage() {
                   <h3 className="text-base font-bold text-[var(--ink)]">
                     {m.name}
                   </h3>
-                  <p className="mt-0.5 text-xs font-semibold text-[var(--brand-red)]">
+                  <p className="mt-0.5 text-xs font-semibold text-[var(--red-600)]">
                     {m.role}
                   </p>
                   <p className="mt-2 text-sm text-[var(--text)]">{m.bio}</p>
@@ -186,7 +209,7 @@ export default function AboutPage() {
       </section>
 
       {/* Stats */}
-      <section className="bg-white py-16 lg:py-20">
+      <section className="bg-white py-16 lg:py-20" aria-label="Key milestones">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
             {HERO_CONTENT.stats.map((stat) => (
@@ -194,7 +217,7 @@ export default function AboutPage() {
                 key={stat.label}
                 className="rounded-2xl border border-[var(--border)] bg-[var(--bg-soft)] p-6 text-center"
               >
-                <p className="text-3xl font-bold text-[var(--brand-red)]">
+                <p className="text-3xl font-bold text-[var(--red-700)]">
                   <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                 </p>
                 <p className="mt-1 text-sm font-semibold text-[var(--ink)]">
@@ -205,6 +228,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Why Choose Us */}
+      <WhyChooseUsSection background="soft" />
 
       {/* CTA Band */}
       <section className="bg-gradient-to-r from-[var(--red-600)] to-[var(--red-700)] py-14 text-white">

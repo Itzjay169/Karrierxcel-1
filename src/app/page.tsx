@@ -2,7 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Check,
+  CheckCircle2,
   ChevronRight,
+  Mail,
+  MapPin,
+  Phone,
   Target,
   Shield,
   Sparkles,
@@ -12,13 +17,13 @@ import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { MotionReveal } from "@/components/MotionReveal";
 import { QuoteForm } from "@/components/QuoteForm";
+import { WhyChooseUsSection } from "@/components/WhyChooseUsSection";
 import { HomeClientSections } from "./HomeClientSections";
 import {
   HERO_CONTENT,
   MARQUEE_NICHES,
   SERVICES,
   ABOUT_PREVIEW,
-  WHY_CHOOSE_US,
   INDUSTRIES_SERVED,
   PILLARS,
   TESTIMONIALS,
@@ -40,20 +45,20 @@ export default function HomePage() {
   return (
     <>
       {/* ===================== HERO ===================== */}
-      <section className="relative overflow-hidden bg-white pb-16 pt-8 sm:pt-12 lg:pb-20 lg:pt-16">
+      <section className="relative overflow-hidden bg-white pb-14 pt-6 sm:pt-8 lg:pb-16 lg:pt-10">
         <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-10 px-4 sm:px-6 lg:flex-row lg:gap-12 lg:px-8">
           <div className="flex flex-1 flex-col items-start text-left">
             <SectionEyebrow label={HERO_CONTENT.eyebrow} align="left" />
-            <h1 className="heading-hero mt-4 font-extrabold text-[var(--ink)]">
+            <h1 className="heading-hero mt-3 font-extrabold text-[var(--ink)]">
               {HERO_CONTENT.headlineStart}{" "}
               <span className="text-[var(--brand-red)]">
                 {HERO_CONTENT.headlineHighlight}
               </span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text)] sm:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--text)] sm:text-lg">
               {HERO_CONTENT.description}
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <HomeClientSections variant="hero-cta" />
               <Link
                 href="/services"
@@ -71,7 +76,7 @@ export default function HomePage() {
                   key={stat.label}
                   className="rounded-xl border border-[var(--border)] bg-white p-4 text-center shadow-xs"
                 >
-                  <p className="text-2xl font-bold text-[var(--brand-red)]">
+                  <p className="text-2xl font-bold text-[var(--red-600)]">
                     <AnimatedCounter
                       value={stat.value}
                       suffix={stat.suffix}
@@ -161,7 +166,7 @@ export default function HomePage() {
                     {svc.title}
                   </h3>
                   {svc.priceTag && (
-                    <p className="mt-1 text-sm font-semibold text-[var(--brand-red)]">
+                    <p className="mt-1 text-sm font-semibold text-[var(--red-600)]">
                       {svc.priceTag}
                     </p>
                   )}
@@ -183,13 +188,28 @@ export default function HomePage() {
           {/* CTA Banner beneath Services */}
           <MotionReveal>
             <div className="mt-14 rounded-2xl bg-gradient-to-r from-[var(--red-600)] to-[var(--red-700)] px-8 py-10 text-center text-white shadow-lg sm:px-12">
-              <h3 className="text-xl font-bold sm:text-2xl">
+              <h3 className="text-xl font-bold text-white sm:text-2xl">
                 Let&apos;s grow your skills &amp; career together
               </h3>
               <p className="mx-auto mt-2 max-w-lg text-sm text-white/90">
                 Talk to a KarrierXcel advisor for personalized course
                 recommendations, bundle guidance, or Refer &amp; Earn inquiries.
               </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                {[
+                  "Daily Live Mentorship",
+                  "Verified Certification",
+                  "24–72h Fast Payouts",
+                ].map((badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    {badge}
+                  </span>
+                ))}
+              </div>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
                 <HomeClientSections variant="services-cta" />
               </div>
@@ -218,7 +238,7 @@ export default function HomePage() {
                   {ABOUT_PREVIEW.values.map((v) => (
                     <div key={v.title} className="flex items-start gap-3">
                       <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--red-100)] text-[var(--red-600)]">
-                        ✓
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                       <div>
                         <p className="text-sm font-bold text-[var(--ink)]">
@@ -235,8 +255,8 @@ export default function HomePage() {
             </MotionReveal>
 
             <MotionReveal delayMs={120}>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="col-span-2">
+              <div className="grid grid-cols-3 gap-3">
+                <div className="col-span-3">
                   <Image
                     src={ABOUT_PREVIEW.collage.main.src}
                     alt={ABOUT_PREVIEW.collage.main.alt}
@@ -254,7 +274,7 @@ export default function HomePage() {
                     width={img.width}
                     height={img.height}
                     loading="lazy"
-                    className="h-auto w-full rounded-xl border border-[var(--border)] bg-white object-contain p-3 shadow-xs"
+                    className="h-28 w-full rounded-xl border border-[var(--border)] bg-white object-contain p-3 shadow-xs sm:h-32"
                   />
                 ))}
               </div>
@@ -264,63 +284,7 @@ export default function HomePage() {
       </section>
 
       {/* ===================== WHY CHOOSE US ===================== */}
-      <section className="bg-white py-16 lg:py-20">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <SectionEyebrow label={WHY_CHOOSE_US.eyebrow} />
-            <h2 className="heading-section mt-3 font-bold text-[var(--ink)]">
-              {WHY_CHOOSE_US.title}
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-base text-[var(--text)]">
-              {WHY_CHOOSE_US.subtitle}
-            </p>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-            <MotionReveal>
-              <Image
-                src={WHY_CHOOSE_US.illustration.src}
-                alt={WHY_CHOOSE_US.illustration.alt}
-                width={WHY_CHOOSE_US.illustration.width}
-                height={WHY_CHOOSE_US.illustration.height}
-                loading="lazy"
-                className="mx-auto w-full max-w-md"
-              />
-            </MotionReveal>
-
-            <div className="space-y-5">
-              {WHY_CHOOSE_US.benefits.map((b, idx) => (
-                <MotionReveal key={b.title} delayMs={idx * 80}>
-                  <div className="rounded-xl border border-[var(--border)] bg-white p-5 shadow-xs transition hover:border-[var(--red-100)] hover:shadow-sm">
-                    <h3 className="text-base font-bold text-[var(--ink)]">
-                      {b.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-[var(--text)]">
-                      {b.description}
-                    </p>
-                  </div>
-                </MotionReveal>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {WHY_CHOOSE_US.statTiles.map((tile) => (
-              <div
-                key={tile.label}
-                className="rounded-xl bg-[var(--bg-soft)] p-4 text-center"
-              >
-                <p className="text-xl font-bold text-[var(--brand-red)]">
-                  {tile.value}
-                </p>
-                <p className="mt-1 text-xs font-semibold text-[var(--ink)]">
-                  {tile.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WhyChooseUsSection background="white" />
 
       {/* ===================== INDUSTRIES WE SERVE ===================== */}
       <section className="bg-[var(--bg-soft)] py-16 lg:py-20">
@@ -383,25 +347,72 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PILLARS.map((pillar) => {
-              const Icon = PILLAR_ICON_MAP[pillar.iconName];
-              return (
-                <MotionReveal key={pillar.title}>
-                  <div className="flex flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
-                    <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--red-100)] text-[var(--red-600)]">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </span>
-                    <h3 className="text-base font-bold text-[var(--ink)]">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-[var(--text)]">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </MotionReveal>
-              );
-            })}
+          <div className="mt-12 grid grid-cols-1 items-center gap-6 lg:grid-cols-3">
+            {/* Left 2 Pillars */}
+            <div className="space-y-6">
+              {PILLARS.slice(0, 2).map((pillar) => {
+                const Icon = PILLAR_ICON_MAP[pillar.iconName];
+                return (
+                  <MotionReveal key={pillar.title}>
+                    <div className="flex flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--red-100)] hover:shadow-md lg:items-start lg:text-left">
+                      <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--red-100)] text-[var(--red-700)]">
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      </span>
+                      <h3 className="text-base font-bold text-[var(--ink)]">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-2 text-sm text-[var(--text)]">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  </MotionReveal>
+                );
+              })}
+            </div>
+
+            {/* Central Logo Emblem */}
+            <MotionReveal>
+              <div className="mx-auto flex max-w-xs flex-col items-center justify-center rounded-3xl border border-[var(--red-100)] bg-white p-8 text-center shadow-md">
+                <div className="flex h-28 w-28 items-center justify-center rounded-2xl bg-[var(--bg-soft)] p-4">
+                  <Image
+                    src={SITE_CONFIG.logo.src}
+                    alt={SITE_CONFIG.logo.alt}
+                    width={SITE_CONFIG.logo.width}
+                    height={SITE_CONFIG.logo.height}
+                    loading="lazy"
+                    className="h-auto w-24 object-contain"
+                  />
+                </div>
+                <p className="mt-4 font-[family-name:var(--font-display)] text-base font-bold text-[var(--ink)]">
+                  {SITE_CONFIG.brandName}
+                </p>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[var(--red-600)]">
+                  {SITE_CONFIG.tagline}
+                </p>
+              </div>
+            </MotionReveal>
+
+            {/* Right 2 Pillars */}
+            <div className="space-y-6">
+              {PILLARS.slice(2, 4).map((pillar) => {
+                const Icon = PILLAR_ICON_MAP[pillar.iconName];
+                return (
+                  <MotionReveal key={pillar.title}>
+                    <div className="flex flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--red-100)] hover:shadow-md lg:items-start lg:text-left">
+                      <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--red-100)] text-[var(--red-700)]">
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      </span>
+                      <h3 className="text-base font-bold text-[var(--ink)]">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-2 text-sm text-[var(--text)]">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  </MotionReveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -431,7 +442,7 @@ export default function HomePage() {
                   </p>
                   <footer className="mt-4 flex items-center gap-3">
                     <span
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--red-100)] text-sm font-bold text-[var(--red-600)]"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--red-100)] text-sm font-bold text-[var(--red-700)]"
                       aria-hidden="true"
                     >
                       {t.name
@@ -524,7 +535,7 @@ export default function HomePage() {
                 key={s.label}
                 className="rounded-xl bg-[var(--bg-soft)] p-4 text-center"
               >
-                <p className="text-lg font-bold text-[var(--brand-red)]">
+                <p className="text-lg font-bold text-[var(--red-700)]">
                   {s.value}
                 </p>
                 <p className="mt-0.5 text-xs font-semibold text-[var(--ink)]">
@@ -549,22 +560,24 @@ export default function HomePage() {
                 Not sure which course or bundle is right for you? Drop us a
                 brief and our advisor will recommend the perfect plan.
               </p>
-              <div className="mt-6 space-y-3">
+              <div className="mt-6 space-y-3.5">
                 <a
                   href={SITE_CONFIG.contact.emailHref}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--red-700)]"
+                  className="flex items-center gap-2.5 text-sm font-semibold text-[var(--ink)] transition hover:text-[var(--red-700)]"
                 >
-                  ✉ {SITE_CONFIG.contact.email}
+                  <Mail className="h-4 w-4 shrink-0 text-[var(--red-600)]" aria-hidden="true" />
+                  <span>{SITE_CONFIG.contact.email}</span>
                 </a>
-                <br />
                 <a
                   href={SITE_CONFIG.contact.phoneHref}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--red-700)]"
+                  className="flex items-center gap-2.5 text-sm font-semibold text-[var(--ink)] transition hover:text-[var(--red-700)]"
                 >
-                  📞 {SITE_CONFIG.contact.phoneDisplay}
+                  <Phone className="h-4 w-4 shrink-0 text-[var(--red-600)]" aria-hidden="true" />
+                  <span>{SITE_CONFIG.contact.phoneDisplay}</span>
                 </a>
-                <p className="text-sm text-[var(--text)]">
-                  📍 {SITE_CONFIG.contact.address}
+                <p className="flex items-center gap-2.5 text-sm text-[var(--text)]">
+                  <MapPin className="h-4 w-4 shrink-0 text-[var(--red-600)]" aria-hidden="true" />
+                  <span>{SITE_CONFIG.contact.address}</span>
                 </p>
               </div>
             </div>
