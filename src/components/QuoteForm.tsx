@@ -1,0 +1,520 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
+import { SERVICES, SITE_CONFIG } from "@/data/content";
+import {
+  buildWhatsAppUrl,
+  EnquiryInput,
+  enquirySchema,
+} from "@/lib/validation";
+
+interface QuoteFormProps {
+  defaultService?: string;
+  source?: "quote-modal" | "home-brief" | "contact-page";
+  onSuccess?: () => void;
+  compact?: boolean;
+}
+
+const SERVICE_OPTIONS = [
+  ...SERVICES.map((s) => s.title),
+  "General Career Counselling",
+  "Refer & Earn Partnership",
+];
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          callback: (token: string) => void;
+          "expired-callback": () => void;
+        },
+      ) => string;
+      reset: (widgetId?: string) => void;
+    };
+  }
+}
+
+export function QuoteForm({
+  defaultService = "",
+  source = "quote-modal",
+  onSuccess,
+  compact = false,
+}: QuoteFormProps) {
+  const uid = useId();
+  const [csrfToken, setCsrfToken] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [submitStatus, setSubmitStatus] = useState<{
+    type: "idle" | "success" | "error";
+    message: string;
+  }>({ type: "idle", message: "" });
+
+  const turnstileRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetId = useRef<string | undefined>(undefined);
+  const turnstileSiteKey =
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || "";
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    getValues,
+    trigger,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<EnquiryInput>({
+    resolver: zodResolver(enquirySchema),
+    defaultValues: {
+      name: "",
+      mobile: "",
+      email: "",
+      company: "",
+      service: defaultService || SERVICE_OPTIONS[0],
+      brief: "",
+      source,
+      website: "",
+      turnstileToken: "",
+    },
+  });
+
+  useEffect(() => {
+    if (defaultService) {
+      setValue("service", defaultService);
+    }
+  }, [defaultService, setValue]);
+
+  const fetchCsrfToken = async (): Promise<string> => {
+    try {
+      const res = await fetch("/api/csrf", {
+        method: "GET",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      if (!res.ok) return "";
+      const data = (await res.json()) as { csrfToken?: string };
+      const token = data.csrfToken ?? "";
+      setCsrfToken(token);
+      return token;
+    } catch {
+      return "";
+    }
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/csrf", {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        if (!res.ok || cancelled) return;
+        const data = (await res.json()) as { csrfToken?: string };
+        if (!cancelled) setCsrfToken(data.csrfToken ?? "");
+      } catch {
+        /* ignore */
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    if (!turnstileSiteKey || !turnstileRef.current) {
+      return;
+    }
+
+    const renderWidget = () => {
+      if (!window.turnstile || !turnstileRef.current) return;
+      if (turnstileWidgetId.current) return;
+      turnstileWidgetId.current = window.turnstile.render(turnstileRef.current, {
+        sitekey: turnstileSiteKey,
+        callback: (token) => setTurnstileToken(token),
+        "expired-callback": () => setTurnstileToken(""),
+      });
+    };
+
+    if (window.turnstile) {
+      renderWidget();
+      return;
+    }
+
+    const scriptId = "cf-turnstile-script";
+    if (!document.getElementById(scriptId)) {
+      const script = document.createElement("script");
+      script.id = scriptId;
+      script.src =
+        "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      script.onload = renderWidget;
+      document.head.appendChild(script);
+    }
+  }, [turnstileSiteKey]);
+
+  const onSubmit = async (values: EnquiryInput) => {
+    setSubmitStatus({ type: "idle", message: "" });
+
+    try {
+      const token = csrfToken || (await fetchCsrfToken());
+      if (!token) {
+        setSubmitStatus({
+          type: "error",
+          message:
+            "Security session could not be initialized. Please refresh and try again.",
+        });
+        return;
+      }
+
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          "x-csrf-token": token,
+        },
+        body: JSON.stringify({
+          ...values,
+          source,
+          turnstileToken,
+        }),
+      });
+
+      const body = (await res.json()) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !body.ok) {
+        setSubmitStatus({
+          type: "error",
+          message:
+            body.error ||
+            "Unable to submit your enquiry right now. Please try WhatsApp.",
+        });
+        return;
+      }
+
+      setSubmitStatus({
+        type: "success",
+        message:
+          body.message ||
+          "Thank you! Our KarrierXcel advisor will contact you shortly.",
+      });
+      reset({
+        name: "",
+        mobile: "",
+        email: "",
+        company: "",
+        service: defaultService || SERVICE_OPTIONS[0],
+        brief: "",
+        source,
+        website: "",
+        turnstileToken: "",
+      });
+      setTurnstileToken("");
+      if (turnstileWidgetId.current && window.turnstile) {
+        window.turnstile.reset(turnstileWidgetId.current);
+      }
+      void fetchCsrfToken();
+      if (onSuccess) {
+        onSuccess();
+      }
+    } catch {
+      setSubmitStatus({
+        type: "error",
+        message:
+          "Network error while sending your enquiry. Please try again or reach us on WhatsApp.",
+      });
+    }
+  };
+
+  const handleSendWhatsApp = async () => {
+    const valid = await trigger([
+      "name",
+      "mobile",
+      "email",
+      "company",
+      "service",
+      "brief",
+    ]);
+    if (!valid) {
+      return;
+    }
+
+    const current = getValues();
+    const url = buildWhatsAppUrl(
+      {
+        name: current.name,
+        mobile: current.mobile,
+        email: current.email,
+        company: current.company,
+        service: current.service,
+        brief: current.brief,
+      },
+      SITE_CONFIG.contact.whatsappDigits,
+    );
+
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  const inputClass =
+    "w-full rounded-xl border border-[var(--border)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-gray-400 transition focus:border-[var(--red-600)] focus:outline-none focus:ring-2 focus:ring-[var(--red-100)]";
+
+  return (
+    <form
+      onSubmit={(e) => { void handleSubmit(onSubmit)(e); }}
+      noValidate
+      className={compact ? "space-y-3.5" : "space-y-4"}
+    >
+      {/* Honeypot field to trap automated bots */}
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor={`${uid}-website`}>Leave this field empty</label>
+        <input
+          id={`${uid}-website`}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register("website")}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor={`${uid}-name`}
+            className="mb-1 block text-xs font-semibold text-[var(--ink)]"
+          >
+            Full Name <span className="text-[var(--red-600)]">*</span>
+          </label>
+          <input
+            id={`${uid}-name`}
+            type="text"
+            autoComplete="name"
+            placeholder="e.g. Ankita Pal"
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? `${uid}-name-err` : undefined}
+            className={inputClass}
+            {...register("name")}
+          />
+          {errors.name && (
+            <p
+              id={`${uid}-name-err`}
+              role="alert"
+              className="mt-1 text-xs font-medium text-[var(--red-700)]"
+            >
+              {errors.name.message}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor={`${uid}-mobile`}
+            className="mb-1 block text-xs font-semibold text-[var(--ink)]"
+          >
+            Mobile Number <span className="text-[var(--red-600)]">*</span>
+          </label>
+          <div className="flex">
+            <span className="inline-flex items-center rounded-l-xl border border-r-0 border-[var(--border)] bg-[var(--bg-soft)] px-3 text-xs font-semibold text-[var(--ink)]">
+              +91
+            </span>
+            <input
+              id={`${uid}-mobile`}
+              type="tel"
+              inputMode="numeric"
+              maxLength={10}
+              autoComplete="tel-national"
+              placeholder="9337845485"
+              aria-invalid={Boolean(errors.mobile)}
+              aria-describedby={errors.mobile ? `${uid}-mobile-err` : undefined}
+              className={`${inputClass} rounded-l-none`}
+              {...register("mobile")}
+            />
+          </div>
+          {errors.mobile && (
+            <p
+              id={`${uid}-mobile-err`}
+              role="alert"
+              className="mt-1 text-xs font-medium text-[var(--red-700)]"
+            >
+              {errors.mobile.message}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor={`${uid}-email`}
+            className="mb-1 block text-xs font-semibold text-[var(--ink)]"
+          >
+            Email Address
+          </label>
+          <input
+            id={`${uid}-email`}
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? `${uid}-email-err` : undefined}
+            className={inputClass}
+            {...register("email")}
+          />
+          {errors.email && (
+            <p
+              id={`${uid}-email-err`}
+              role="alert"
+              className="mt-1 text-xs font-medium text-[var(--red-700)]"
+            >
+              {errors.email.message}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor={`${uid}-company`}
+            className="mb-1 block text-xs font-semibold text-[var(--ink)]"
+          >
+            College / Company / Website
+          </label>
+          <input
+            id={`${uid}-company`}
+            type="text"
+            placeholder="Optional"
+            aria-invalid={Boolean(errors.company)}
+            className={inputClass}
+            {...register("company")}
+          />
+          {errors.company && (
+            <p
+              role="alert"
+              className="mt-1 text-xs font-medium text-[var(--red-700)]"
+            >
+              {errors.company.message}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div>
+        <label
+          htmlFor={`${uid}-service`}
+          className="mb-1 block text-xs font-semibold text-[var(--ink)]"
+        >
+          Service / Program Interested In{" "}
+          <span className="text-[var(--red-600)]">*</span>
+        </label>
+        <select
+          id={`${uid}-service`}
+          aria-invalid={Boolean(errors.service)}
+          aria-describedby={errors.service ? `${uid}-service-err` : undefined}
+          className={inputClass}
+          {...register("service")}
+        >
+          {SERVICE_OPTIONS.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+        {errors.service && (
+          <p
+            id={`${uid}-service-err`}
+            role="alert"
+            className="mt-1 text-xs font-medium text-[var(--red-700)]"
+          >
+            {errors.service.message}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <label
+          htmlFor={`${uid}-brief`}
+          className="mb-1 block text-xs font-semibold text-[var(--ink)]"
+        >
+          Brief About Your Goal or Project
+        </label>
+        <textarea
+          id={`${uid}-brief`}
+          rows={compact ? 3 : 4}
+          placeholder="Tell us what skills, course bundle, or growth support you are looking for..."
+          aria-invalid={Boolean(errors.brief)}
+          className={inputClass}
+          {...register("brief")}
+        />
+        {errors.brief && (
+          <p
+            role="alert"
+            className="mt-1 text-xs font-medium text-[var(--red-700)]"
+          >
+            {errors.brief.message}
+          </p>
+        )}
+      </div>
+
+      {turnstileSiteKey && (
+        <div className="pt-1">
+          <div ref={turnstileRef} />
+        </div>
+      )}
+
+      {submitStatus.type !== "idle" && (
+        <div
+          role={submitStatus.type === "error" ? "alert" : "status"}
+          className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm ${
+            submitStatus.type === "success"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+              : "border-red-200 bg-[var(--bg-soft)] text-[var(--red-700)]"
+          }`}
+        >
+          {submitStatus.type === "success" && (
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+          )}
+          <span>{submitStatus.message}</span>
+        </div>
+      )}
+
+      <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--red-600)] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--red-700)] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span>Sending...</span>
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" aria-hidden="true" />
+              <span>Send</span>
+            </>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={handleSendWhatsApp}
+          disabled={isSubmitting}
+          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-900 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <MessageCircle
+            className="h-4 w-4 text-emerald-700"
+            aria-hidden="true"
+          />
+          <span>Send via WhatsApp</span>
+        </button>
+      </div>
+    </form>
+  );
+}

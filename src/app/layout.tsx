@@ -1,0 +1,128 @@
+import type { Metadata, Viewport } from "next";
+import { Poppins, Inter } from "next/font/google";
+import { connection } from "next/server";
+import { headers } from "next/headers";
+import "./globals.css";
+import { SITE_CONFIG } from "@/data/content";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { QuoteModal } from "@/components/QuoteModal";
+import { QuoteModalProvider } from "@/components/QuoteModalContext";
+import { StructuredData } from "@/components/StructuredData";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-poppins",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ed1c24",
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.siteUrl),
+  title: {
+    default: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.taglineEnglish}`,
+    template: `%s | ${SITE_CONFIG.brandName}`,
+  },
+  description:
+    "KarrierXcel bridges classroom knowledge and real-world employability. Master digital marketing, AI tools, communication, freelancing, and e-commerce with daily live mentorship and verified certification in Cuttack, Odisha.",
+  keywords: [
+    "KarrierXcel",
+    "digital skills training",
+    "AI productivity",
+    "career acceleration",
+    "online courses India",
+    "spoken English",
+    "freelancing course",
+    "Cuttack Odisha",
+    "digital marketing course",
+    "Gyaan series",
+  ],
+  authors: [{ name: SITE_CONFIG.brandName }],
+  creator: SITE_CONFIG.developerCredit.name,
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: SITE_CONFIG.siteUrl,
+    siteName: SITE_CONFIG.brandName,
+    title: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.taglineEnglish}`,
+    description:
+      "Master digital marketing, AI tools, communication, freelancing, and e-commerce with daily live mentorship and verified certification.",
+    images: [
+      {
+        url: "/assets/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_CONFIG.brandName} — Digital Skills, AI & Career Acceleration`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.taglineEnglish}`,
+    description:
+      "Master digital marketing, AI tools, communication, freelancing, and e-commerce with daily live mentorship.",
+    images: ["/assets/og-image.png"],
+  },
+  icons: {
+    icon: [
+      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512x512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  alternates: {
+    canonical: SITE_CONFIG.siteUrl,
+  },
+};
+
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  await connection();
+
+  const headersList = await headers();
+  const nonce = headersList.get("x-nonce") ?? undefined;
+
+  return (
+    <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
+      <body className="flex min-h-dvh flex-col antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--red-600)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+
+        <QuoteModalProvider>
+          <Navbar />
+          <QuoteModal />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <FloatingWhatsApp />
+        </QuoteModalProvider>
+
+        <StructuredData nonce={nonce} />
+      </body>
+    </html>
+  );
+}
