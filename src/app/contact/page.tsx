@@ -14,7 +14,7 @@ import { SITE_CONFIG } from "@/data/content";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with KarrierXcel for course enquiries, career counselling, partnership opportunities, or support. Located in Jagatpur, Cuttack, Odisha.",
+    "Contact KarrierXcel for social media marketing, paid advertising, website development, SEO, design, automation service quotes, or Gyaan package enquiries in Cuttack, Odisha.",
   alternates: {
     canonical: `${SITE_CONFIG.siteUrl}/contact`,
   },
@@ -69,8 +69,9 @@ export default function ContactPage() {
             Get in <span className="text-[var(--brand-red)]">Touch</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base text-[var(--text)]">
-            Have questions about our courses, bundles, or partnerships? We&apos;d
-            love to hear from you.
+            Have questions about our digital marketing, web development, SEO,
+            automation services, or skill packages? We&apos;d love to hear from
+            you.
           </p>
         </div>
       </section>

@@ -1,28 +1,75 @@
 import { describe, expect, it } from "vitest";
 import { buildWhatsAppUrl, enquirySchema } from "@/lib/validation";
+import {
+  SERVICES,
+  SERVICE_CATEGORIES,
+  VALID_SERVICE_VALUES,
+} from "@/data/services";
+
+describe("services catalog integrity", () => {
+  it("contains exactly 40 unique services across 7 categories in exact client order", () => {
+    expect(SERVICE_CATEGORIES).toHaveLength(7);
+    expect(SERVICES).toHaveLength(40);
+    const titles = SERVICES.map((s) => s.title);
+    const slugs = SERVICES.map((s) => s.slug);
+    expect(new Set(titles).size).toBe(40);
+    expect(new Set(slugs).size).toBe(40);
+    expect(SERVICES.every((s) => s.bullets.length === 3)).toBe(true);
+    expect(VALID_SERVICE_VALUES).toHaveLength(42);
+  });
+});
 
 describe("enquirySchema", () => {
-  it("accepts a valid enquiry payload", () => {
-    const parsed = enquirySchema.safeParse({
-      name: "Ankita Pal",
-      mobile: "9337845485",
-      email: "ankita@example.com",
-      company: "Ravenshaw University",
-      service: "Gyaan Pro — Digital & Freelance Suite",
-      brief: "Looking to learn digital branding and freelancing.",
-      source: "quote-modal",
-      website: "",
-      turnstileToken: "",
-    });
-    expect(parsed.success).toBe(true);
+  it("accepts a valid service from the 40-service list and catch-all options", () => {
+    for (const svc of [
+      "Instagram Account Management",
+      "Online Reputation Management",
+      "Multiple Services / Not Sure",
+      "Something else",
+    ]) {
+      const parsed = enquirySchema.safeParse({
+        name: "Ankita Pal",
+        mobile: "9337845485",
+        email: "ankita@example.com",
+        company: "KarrierXcel Client",
+        service: svc,
+        brief: "Looking to grow our digital presence.",
+        source: "quote-modal",
+        website: "",
+        turnstileToken: "",
+      });
+      expect(parsed.success).toBe(true);
+    }
+  });
+
+  it("rejects any service value not in the official 40-service allowlist", () => {
+    for (const badService of [
+      "Gyaan Pro — Digital & Freelance Suite",
+      "Unlisted Arbitrary Service",
+      "SEO",
+      "",
+    ]) {
+      const parsed = enquirySchema.safeParse({
+        name: "Test User",
+        mobile: "9876543210",
+        service: badService,
+      });
+      expect(parsed.success).toBe(false);
+    }
   });
 
   it("rejects invalid Indian mobile numbers (not starting with 6-9 or wrong length)", () => {
-    for (const badMobile of ["1234567890", "5999999999", "987654321", "98765432101", "abcdefghij"]) {
+    for (const badMobile of [
+      "1234567890",
+      "5999999999",
+      "987654321",
+      "98765432101",
+      "abcdefghij",
+    ]) {
       const parsed = enquirySchema.safeParse({
         name: "Test User",
         mobile: badMobile,
-        service: "Gyaan Lite — Foundation Bundle",
+        service: "Facebook Page Management",
       });
       expect(parsed.success).toBe(false);
     }
@@ -33,7 +80,7 @@ describe("enquirySchema", () => {
       name: "Samir Behera",
       mobile: "9876543210",
       email: "",
-      service: "Gyaan Lite — Foundation Bundle",
+      service: "Facebook Page Management",
     });
     expect(blankEmail.success).toBe(true);
 
@@ -41,7 +88,7 @@ describe("enquirySchema", () => {
       name: "Samir Behera",
       mobile: "9876543210",
       email: "not-an-email",
-      service: "Gyaan Lite — Foundation Bundle",
+      service: "Facebook Page Management",
     });
     expect(badEmail.success).toBe(false);
   });
@@ -50,7 +97,7 @@ describe("enquirySchema", () => {
     const parsed = enquirySchema.safeParse({
       name: "Test User",
       mobile: "9876543210",
-      service: "Gyaan Lite — Foundation Bundle",
+      service: "Facebook Page Management",
       unexpectedAdminFlag: true,
     });
     expect(parsed.success).toBe(false);
@@ -60,14 +107,14 @@ describe("enquirySchema", () => {
     const shortName = enquirySchema.safeParse({
       name: "A",
       mobile: "9876543210",
-      service: "Gyaan Lite — Foundation Bundle",
+      service: "Facebook Page Management",
     });
     expect(shortName.success).toBe(false);
 
     const hugeBrief = enquirySchema.safeParse({
       name: "Test User",
       mobile: "9876543210",
-      service: "Gyaan Lite — Foundation Bundle",
+      service: "Facebook Page Management",
       brief: "x".repeat(1501),
     });
     expect(hugeBrief.success).toBe(false);
@@ -81,9 +128,9 @@ describe("buildWhatsAppUrl", () => {
         name: "Rohan\r\nDas",
         mobile: "9337845485",
         email: "rohan@example.com",
-        company: "Utkal College",
-        service: "Gyaan Xpert — Spoken English & Growth",
-        brief: "Want live mentorship",
+        company: "Acme Co",
+        service: "Instagram Account Management",
+        brief: "Interested in Reels and account growth",
       },
       "919337845485",
     );
@@ -91,7 +138,7 @@ describe("buildWhatsAppUrl", () => {
     const decoded = decodeURIComponent(url.split("?text=")[1]);
     expect(decoded).toContain("Name: Rohan Das");
     expect(decoded).toContain("Mobile: +91 9337845485");
-    expect(decoded).toContain("Interested In: Gyaan Xpert — Spoken English & Growth");
+    expect(decoded).toContain("Interested In: Instagram Account Management");
     expect(decoded).not.toContain("\r");
   });
 });

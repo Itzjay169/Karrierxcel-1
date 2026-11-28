@@ -34,22 +34,22 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.taglineEnglish}`,
+    default: `${SITE_CONFIG.brandName} — Digital Marketing, Web Development & Growth Services`,
     template: `%s | ${SITE_CONFIG.brandName}`,
   },
   description:
-    "KarrierXcel bridges classroom knowledge and real-world employability. Master digital marketing, AI tools, communication, freelancing, and e-commerce with daily live mentorship and verified certification in Cuttack, Odisha.",
+    "KarrierXcel delivers 40 structured services across Social Media Marketing, Paid Ads, Website Development, Graphic Design & Video Editing, SEO, and Lead Automation, alongside Gyaan skill packages.",
   keywords: [
     "KarrierXcel",
-    "digital skills training",
-    "AI productivity",
-    "career acceleration",
-    "online courses India",
-    "spoken English",
-    "freelancing course",
+    "social media marketing",
+    "paid advertising services",
+    "website design and development",
+    "graphic design and video editing",
+    "SEO and local SEO",
+    "WhatsApp business automation",
+    "CRM and lead management",
     "Cuttack Odisha",
-    "digital marketing course",
-    "Gyaan series",
+    "Gyaan packages",
   ],
   authors: [{ name: SITE_CONFIG.brandName }],
   creator: SITE_CONFIG.developerCredit.name,
@@ -58,23 +58,23 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_CONFIG.siteUrl,
     siteName: SITE_CONFIG.brandName,
-    title: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.taglineEnglish}`,
+    title: `${SITE_CONFIG.brandName} — Digital Marketing, Web Development & Growth Services`,
     description:
-      "Master digital marketing, AI tools, communication, freelancing, and e-commerce with daily live mentorship and verified certification.",
+      "Social Media Marketing, Paid Advertising, Website Development, Design & Video, SEO, and Automation services tailored for growing businesses.",
     images: [
       {
         url: "/assets/og-image.png",
         width: 1200,
         height: 630,
-        alt: `${SITE_CONFIG.brandName} — Digital Skills, AI & Career Acceleration`,
+        alt: `${SITE_CONFIG.brandName} — Digital Marketing, Web & Automation Services`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.taglineEnglish}`,
+    title: `${SITE_CONFIG.brandName} — Digital Marketing, Web Development & Growth Services`,
     description:
-      "Master digital marketing, AI tools, communication, freelancing, and e-commerce with daily live mentorship.",
+      "Full-suite digital services spanning Social Media, Paid Ads, Websites, Design & Video, SEO, and Lead Automation.",
     images: ["/assets/og-image.png"],
   },
   icons: {

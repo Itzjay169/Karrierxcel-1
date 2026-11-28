@@ -22,7 +22,7 @@ import { AboutClientSections } from "./AboutClientSections";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about KarrierXcel EdTech Private Limited — our story, mission, leadership, and commitment to bridging knowledge and real-world earning in Cuttack, Odisha.",
+    "Learn about KarrierXcel EdTech Private Limited in Jagatpur, Cuttack — our digital marketing, web development, SEO, and automation services alongside practical skill packages.",
   alternates: {
     canonical: `${SITE_CONFIG.siteUrl}/about`,
   },

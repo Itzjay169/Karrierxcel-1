@@ -10,7 +10,7 @@ export interface StatItem {
   sublabel?: string;
 }
 
-export interface ServiceItem {
+export interface CoursePackageItem {
   id: string;
   slug: string;
   title: string;
@@ -189,8 +189,8 @@ export const MARQUEE_NICHES: string[] = [
 // Leave empty unless the client provides real partner/client brand logos
 export const TRUSTED_LOGOS: TrustedLogo[] = [];
 
-// Services & Programs derived from karrierxcel.com offerings — mark confirmWithClient for client sign-off
-export const SERVICES: ServiceItem[] = [
+// Existing Gyaan Courses & Skill Bundles — kept on Home "Our Packages" & /courses route
+export const COURSE_PACKAGES: CoursePackageItem[] = [
   {
     id: "gyaan-lite",
     slug: "gyaan-lite-foundation",
@@ -389,24 +389,24 @@ export const SERVICES: ServiceItem[] = [
 
 export const ABOUT_PREVIEW = {
   eyebrow: "About KarrierXcel",
-  title: "Bridging Knowledge and Real-World Earning",
+  title: "Bridging Strategy, Digital Execution & Skill Growth",
   description:
-    "Rooted in Cuttack, Odisha and serving learners nationwide, KarrierXcel transforms theoretical curiosity into practical capability through accessible mentorship, daily live sessions, and structured skill roadmaps.",
+    "Rooted in Cuttack, Odisha and serving clients and learners nationwide, KarrierXcel combines hands-on digital marketing, paid advertising, website development, SEO, and automation services with structured career-building programs.",
   values: [
     {
       title: "Goal-Oriented",
       description:
-        "Every bundle is mapped to tangible outcomes—from interview readiness to freelance client delivery.",
+        "Every campaign, website build, and automation workflow is aligned with clear business outcomes.",
     },
     {
       title: "Transparent",
       description:
-        "Clear curriculum breakdowns, verified certifications, and dependable 24–72 hour partner payouts.",
+        "Clear scopes of work, straightforward reporting, and dependable communication at every milestone.",
     },
     {
-      title: "Result-Driven",
+      title: "Execution-Driven",
       description:
-        "Hands-on practice, daily live training, and practical feedback designed to build genuine confidence.",
+        "Practical digital execution spanning social media, paid ads, creative design, SEO, and lead management.",
     },
   ],
   collage: {
@@ -528,62 +528,62 @@ export const INDUSTRIES_SERVED: IndustryCard[] = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "01",
-    title: "Goal Discovery",
-    subtitle: "Understand your starting point",
+    title: "Discovery & Audit",
+    subtitle: "Understand your brand & goals",
     description:
-      "Speak with a KarrierXcel advisor via call or WhatsApp to map your current background, interests, and career goals.",
+      "Speak with a KarrierXcel specialist via call or WhatsApp to review your current website, social profiles, audience, and business objectives.",
     deliverables: [
-      "1-on-1 skill & goal consultation",
-      "Recommended Gyaan bundle or skill track",
-      "Clear timeline & learning roadmap",
+      "Initial consultation & requirements brief",
+      "Audit of existing website, social, or ad accounts",
+      "Recommended service mix across categories",
     ],
   },
   {
     step: "02",
-    title: "Guided Enrollment",
-    subtitle: "Unlock instant platform access",
+    title: "Strategy & Scope",
+    subtitle: "Clear roadmap & deliverables",
     description:
-      "Select the right package—from Gyaan Lite to Gyaan Premium—and gain structured access to modules and community channels.",
+      "We outline exact deliverables across social media, paid advertising, website development, design, SEO, or automation before starting work.",
     deliverables: [
-      "Instant access to curated video curriculum",
-      "Onboarding into live session schedules",
-      "Dedicated Telegram & WhatsApp community updates",
+      "Channel priorities & campaign architecture",
+      "Defined timelines & asset checklists",
+      "Transparent scope & milestone sign-off",
     ],
   },
   {
     step: "03",
-    title: "Live Mentorship & Practice",
-    subtitle: "Learn by doing every day",
+    title: "Creative & Technical Build",
+    subtitle: "Design, content & systems setup",
     description:
-      "Attend daily live sessions with experienced mentors, ask questions in real time, and apply skills through guided exercises.",
+      "Our team produces on-brand graphics, Reels, landing pages, SEO fixes, and CRM or WhatsApp automation flows tailored to your brand.",
     deliverables: [
-      "Daily live interactive training workshops",
-      "Real-world digital branding & AI assignments",
-      "Continuous mentor feedback",
+      "Canva graphics, banners, branding & Reels editing",
+      "Website, WordPress, or landing page development",
+      "Pixel, analytics, WhatsApp & CRM integrations",
     ],
   },
   {
     step: "04",
-    title: "Certification & Portfolio",
-    subtitle: "Validate your new capabilities",
+    title: "Launch & Optimisation",
+    subtitle: "Execute & refine consistently",
     description:
-      "Complete practical milestones to earn verified KarrierXcel certificates and build proof of work you can share with employers or clients.",
+      "Campaigns, content calendars, search updates, and lead follow-up sequences go live with ongoing testing and audience refinement.",
     deliverables: [
-      "Verified course completion certificates",
-      "Interview & client-pitch preparation",
-      "Personal brand positioning review",
+      "Facebook, Instagram, Google & YouTube ad launches",
+      "Consistent social publishing & community replies",
+      "Creative iteration & targeting adjustments",
     ],
   },
   {
     step: "05",
-    title: "Career & Income Launch",
-    subtitle: "From Gyaan to Kamai",
+    title: "Reporting & Growth",
+    subtitle: "Clear insights & next steps",
     description:
-      "Put your skills to work—whether landing roles, taking freelance projects, growing a business, or participating in Refer & Earn.",
+      "Receive straightforward progress reports covering traffic, enquiries, and campaign activity so you can expand what works best.",
     deliverables: [
-      "Freelance & career launch guidance",
-      "Optional Refer & Earn partner track",
-      "Transparent 24–72 hr payout support",
+      "Plain-language monthly activity summaries",
+      "Lead pipeline & conversion hygiene checks",
+      "Ongoing maintenance & expansion planning",
     ],
   },
 ];
@@ -668,42 +668,43 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
 ];
 
+// needs client review — updated FAQs matching the 7 service categories (+ Courses reference)
 export const FAQS: FaqItem[] = [
   {
-    id: "what-is-karrierxcel",
-    question: "What is KarrierXcel?",
+    id: "what-services-does-karrierxcel-offer",
+    question: "What digital services does KarrierXcel offer?",
     answer:
-      "KarrierXcel (KarrierXcel EdTech Private Limited) is a skill-based online and mentored learning platform based in Cuttack, Odisha. Guided by our motto 'Gyaan se kammi tak ka Safar', we help students, freelancers, and professionals master practical digital, AI, communication, and career skills.",
+      "KarrierXcel offers 40 structured services across 7 categories: Social Media Marketing, Paid Advertising Services (Meta, Google Search/Display & YouTube Ads), Website & Development, Graphic Design & Video Editing, SEO & Online Marketing, Automation & Lead Management (WhatsApp, CRM, Email & Funnels), plus Additional Services including AI chatbots, e-commerce, influencer, affiliate, and reputation management.",
   },
   {
-    id: "why-choose-karrierxcel",
-    question: "Why choose KarrierXcel over traditional theory courses?",
+    id: "how-to-choose-services",
+    question: "How do I know which service or combination is right for my business?",
     answer:
-      "Instead of purely academic lectures, KarrierXcel focuses on hands-on skill tracks, daily live interactive training, expert mentorship, verified completion certificates, and practical monetization frameworks including freelancing and Refer & Earn.",
+      "You do not need to figure it out alone. Click 'Get Free Quote' anywhere on the site, select 'Multiple Services / Not Sure' if you want guidance, and tell us briefly about your business. Our team will recommend a practical starting mix based on your stage and goals.",
   },
   {
-    id: "how-to-join",
-    question: "How can I join a course or request a consultation?",
+    id: "can-i-bundle-services",
+    question: "Can I combine website design, social media, and lead automation together?",
     answer:
-      "Simply click 'Get Free Quote' anywhere on the site, submit your mobile number and area of interest, or send your brief directly on WhatsApp (+91 9337845485). Our advisor will recommend the right Gyaan package for your goals.",
+      "Yes. Many businesses combine services from multiple categories — for example, Business Website Design or Landing Page Design alongside Meta Lead Generation Ads and WhatsApp Business Automation or CRM setup — so enquiries flow smoothly from ad click to follow-up.",
   },
   {
-    id: "which-package",
-    question: "Which Gyaan package is best for beginners?",
+    id: "how-does-getting-a-quote-work",
+    question: "How do I request a quote or book a consultation?",
     answer:
-      "Beginners starting with confidence, public speaking, and interview preparation often start with Gyaan Lite or Gyaan Plus+. Learners wanting spoken English, freelancing, digital marketing, and AI workflows usually choose Gyaan Pro, Gyaan Xpert, or Gyaan Premium.",
+      "Click 'Get Quote' on any service card (which pre-selects that exact service for you), submit the short enquiry form, or use 'Send via WhatsApp' to message us directly at +91 9337845485. We respond between 09:00 AM and 08:00 PM (Mon–Sat).",
   },
   {
-    id: "certificates",
-    question: "Do I receive a certificate after completing a program?",
+    id: "existing-gyaan-courses",
+    question: "Are the Gyaan skill packages and courses still available?",
     answer:
-      "Yes. Upon completing your course modules and assignments, you receive verified certification from KarrierXcel that strengthens your resume, LinkedIn profile, and freelance proposals.",
+      "Yes. All Gyaan Lite, Gyaan Plus+, Gyaan Pro, Gyaan Xpert, and Gyaan Premium skill packages remain available in our 'Our Packages' section on the home page and on the dedicated Courses page.",
   },
   {
-    id: "payouts-support",
-    question: "How do Refer & Earn payouts and student support work?",
+    id: "working-hours-and-support",
+    question: "How does ongoing support and maintenance work after launch?",
     answer:
-      "Partner commissions are processed transparently with payouts credited within 24–72 hours of a valid withdrawal request. For enrollment, curriculum, or partner support, reach us between 09:00 AM and 08:00 PM via +91 9337845485 or info.karrierxcel@gmail.com.",
+      "We offer dedicated Website Redesign & Maintenance, Google Business Profile Management, ongoing ad monitoring, and scheduled WhatsApp/CRM check-ins. For support or enquiries, call +91 9337845485 or email info.karrierxcel@gmail.com.",
   },
 ];
 
@@ -766,15 +767,15 @@ export const CHANNELS_SECTION = {
 
 export const ABOUT_PAGE_CONTENT = {
   storyEyebrow: "Our Story",
-  storyTitle: "Making Practical Digital Education Accessible Across India",
+  storyTitle: "Practical Digital Services & Skill Growth Across India",
   storyParagraphs: [
-    "At KarrierXcel, we believe learning should be accessible, engaging, and built for tomorrow's economy. Headquartered in Jagatpur, Cuttack, Odisha, KarrierXcel EdTech Private Limited was founded with one clear purpose: bridging the gap between traditional education and real-world employability.",
-    "Whether you are a college student preparing for interviews, a creator learning video editing and digital branding, or a professional adopting AI productivity tools, our programs pair structured self-paced lessons with daily live mentorship so you never learn alone.",
+    "Headquartered in Jagatpur, Cuttack, Odisha, KarrierXcel EdTech Private Limited helps businesses strengthen their digital presence while continuing to empower learners across India. From Social Media Marketing, Paid Advertising, and SEO to Website Development, Graphic Design, Video Editing, and WhatsApp/CRM Automation, our team builds cohesive growth systems under one roof.",
+    "Alongside our 40 digital marketing, design, web, and automation services for businesses, we continue supporting students, creators, and professionals through our structured Gyaan skill packages.",
   ],
   mission:
-    "To bridge the gap between knowledge and practical skills by delivering hands-on projects, daily live mentorship, and career-focused programs that empower financial and professional independence.",
+    "To deliver reliable, transparent digital marketing, web development, creative, and lead-automation services for growing businesses while bridging practical digital capability across India.",
   vision:
-    "To become India's most trusted career-acceleration ecosystem where every learner can transform knowledge ('Gyaan') into confident, ethical, and measurable growth.",
+    "To be a trusted partner for businesses seeking clear digital execution and for individuals turning practical knowledge ('Gyaan') into real-world progress.",
   teamEyebrow: "Leadership",
   teamTitle: "Meet the Minds Behind KarrierXcel",
   teamSubtitle:
@@ -803,9 +804,9 @@ export const ABOUT_PAGE_CONTENT = {
 
 export const CTA_BAND = {
   eyebrow: "Start Your Journey",
-  title: "Ready to turn your skills into a growth engine?",
+  title: "Ready to grow your brand online?",
   description:
-    "Talk to a KarrierXcel advisor today for personalized course recommendations, bundle guidance, or partnership inquiries.",
+    "Talk to our team today for a tailored consultation across social media marketing, paid ads, website development, SEO, creative design, or automation.",
   primaryButton: "Get Free Quote",
   secondaryButton: "Call Now",
 };

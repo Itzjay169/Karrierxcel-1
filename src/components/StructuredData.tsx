@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from "@/data/content";
+import { SERVICES, SERVICE_CATEGORIES } from "@/data/services";
 
 interface StructuredDataProps {
   nonce?: string;
@@ -18,13 +19,33 @@ export function StructuredData({ nonce }: StructuredDataProps) {
         email: SITE_CONFIG.contact.email,
         telephone: SITE_CONFIG.contact.phoneRaw,
         sameAs: SITE_CONFIG.socialLinks.map((s) => s.href),
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Digital Marketing, Development & Automation Services",
+              itemListElement: SERVICE_CATEGORIES.map((cat) => ({
+                "@type": "OfferCatalog",
+                name: cat.label,
+                itemListElement: SERVICES.filter(
+                  (s) => s.categoryKey === cat.key,
+                ).map((svc) => ({
+                  "@type": "Service",
+                  name: svc.title,
+                  description: svc.description,
+                  url: `${SITE_CONFIG.siteUrl}/services/${svc.slug}`,
+                  provider: {
+                    "@type": "Organization",
+                    name: SITE_CONFIG.brandName,
+                  },
+                })),
+              })),
+            },
       },
       {
-        "@type": "EducationalOrganization",
+        "@type": "ProfessionalService",
         "@id": `${SITE_CONFIG.siteUrl}/#localbusiness`,
         name: SITE_CONFIG.brandName,
         description:
-          "Skill-based digital training, AI workflows, spoken English, and career acceleration platform in Jagatpur, Cuttack, Odisha.",
+          "Full-service digital marketing agency offering social media marketing, paid advertising, website development, SEO, graphic design, and marketing automation in Cuttack, Odisha.",
         url: SITE_CONFIG.siteUrl,
         image: `${SITE_CONFIG.siteUrl}/assets/og-image.png`,
         telephone: SITE_CONFIG.contact.phoneRaw,

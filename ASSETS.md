@@ -61,6 +61,18 @@ All image assets are stored locally in `public/assets/`. No external hotlinking 
 | `course-video-pro.webp` | karrierxcel.com SVG | ~8MB → 29KB |
 | `cta-illustration.webp` | karrierxcel.com SVG | ~12MB → 73KB |
 
+## Service Category Illustrations (Original White & Crimson Theme)
+
+| File | Source | Description |
+|---|---|---|
+| `service-cat-smm.webp` | Generated (WebP, 800×600) | Social Media Marketing illustration |
+| `service-cat-ads.webp` | Generated (WebP, 800×600) | Paid Advertising Services illustration |
+| `service-cat-web.webp` | Generated (WebP, 800×600) | Website & Development illustration |
+| `service-cat-design.webp` | Generated (WebP, 800×600) | Graphic Design & Video Editing illustration |
+| `service-cat-seo.webp` | Generated (WebP, 800×600) | SEO & Online Marketing illustration |
+| `service-cat-automation.webp` | Bespoke SVG → WebP (800×600) | Automation & Lead Management illustration |
+| `service-cat-additional.webp` | Bespoke SVG → WebP (800×600) | Additional AI & Growth Services illustration |
+
 ## ⚠ Important Notes
 
 1. **No person photos used** — Testimonial sections use initial-based avatars instead of real photos (pending client permission for student/team photos)

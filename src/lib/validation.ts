@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { stripCrlf } from "./security";
+import { VALID_SERVICE_VALUES } from "@/data/services";
 
 export const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 
@@ -8,6 +9,9 @@ export const ENQUIRY_SOURCES = [
   "home-brief",
   "contact-page",
 ] as const;
+
+/** Set of accepted service values for server-side validation */
+const validServiceSet = new Set<string>(VALID_SERVICE_VALUES);
 
 export const enquirySchema = z
   .object({
@@ -43,8 +47,12 @@ export const enquirySchema = z
     service: z
       .string()
       .trim()
-      .min(2, "Please select a program or service you are interested in.")
-      .max(120, "Service name must be 120 characters or fewer."),
+      .min(2, "Please select a service you are interested in.")
+      .max(120, "Service name must be 120 characters or fewer.")
+      .refine(
+        (val) => validServiceSet.has(val),
+        "Please select a valid service from the list.",
+      ),
     brief: z
       .string()
       .trim()

@@ -4,7 +4,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
-import { SERVICES, SITE_CONFIG } from "@/data/content";
+import { SITE_CONFIG } from "@/data/content";
+import {
+  getGroupedServiceOptions,
+  VALID_SERVICE_VALUES,
+} from "@/data/services";
 import {
   buildWhatsAppUrl,
   EnquiryInput,
@@ -18,11 +22,19 @@ interface QuoteFormProps {
   compact?: boolean;
 }
 
-const SERVICE_OPTIONS = [
-  ...SERVICES.map((s) => s.title),
-  "General Career Counselling",
-  "Refer & Earn Partnership",
-];
+const GROUPED_OPTIONS = getGroupedServiceOptions();
+const FIRST_SERVICE = VALID_SERVICE_VALUES[0];
+const VALID_SERVICE_SET = new Set<string>(VALID_SERVICE_VALUES);
+
+function resolveServiceOption(service?: string): string {
+  if (service && VALID_SERVICE_SET.has(service)) {
+    return service;
+  }
+  if (service) {
+    return "Something else";
+  }
+  return FIRST_SERVICE;
+}
 
 declare global {
   interface Window {
@@ -74,7 +86,7 @@ export function QuoteForm({
       mobile: "",
       email: "",
       company: "",
-      service: defaultService || SERVICE_OPTIONS[0],
+      service: resolveServiceOption(defaultService),
       brief: "",
       source,
       website: "",
@@ -84,7 +96,7 @@ export function QuoteForm({
 
   useEffect(() => {
     if (defaultService) {
-      setValue("service", defaultService);
+      setValue("service", resolveServiceOption(defaultService));
     }
   }, [defaultService, setValue]);
 
@@ -203,7 +215,7 @@ export function QuoteForm({
         mobile: "",
         email: "",
         company: "",
-        service: defaultService || SERVICE_OPTIONS[0],
+        service: resolveServiceOption(defaultService),
         brief: "",
         source,
         website: "",
@@ -402,7 +414,7 @@ export function QuoteForm({
           htmlFor={`${uid}-service`}
           className="mb-1 block text-xs font-semibold text-[var(--ink)]"
         >
-          Service / Program Interested In{" "}
+          Service Interested In{" "}
           <span className="text-[var(--red-600)]">*</span>
         </label>
         <select
@@ -412,11 +424,21 @@ export function QuoteForm({
           className={inputClass}
           {...register("service")}
         >
-          {SERVICE_OPTIONS.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
+          {GROUPED_OPTIONS.map((group) => (
+            <optgroup key={group.label} label={group.label}>
+              {group.options.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </optgroup>
           ))}
+          <optgroup label="Other">
+            <option value="Multiple Services / Not Sure">
+              Multiple Services / Not Sure
+            </option>
+            <option value="Something else">Something else</option>
+          </optgroup>
         </select>
         {errors.service && (
           <p
@@ -439,7 +461,7 @@ export function QuoteForm({
         <textarea
           id={`${uid}-brief`}
           rows={compact ? 3 : 4}
-          placeholder="Tell us what skills, course bundle, or growth support you are looking for..."
+          placeholder="Tell us about your project, goals, or the service you need..."
           aria-invalid={Boolean(errors.brief)}
           className={inputClass}
           {...register("brief")}

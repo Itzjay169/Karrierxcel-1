@@ -8,7 +8,8 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { NAV_ITEMS, SERVICES, SITE_CONFIG } from "@/data/content";
+import { NAV_ITEMS, SITE_CONFIG } from "@/data/content";
+import { MAIN_SERVICE_CATEGORIES } from "@/data/services";
 
 /* lucide-react doesn't ship brand icons — use small inline SVGs */
 function FacebookIcon({ className }: { className?: string }) {
@@ -42,8 +43,6 @@ const SOCIAL_ICON_MAP: Record<string, React.ComponentType<{ className?: string }
 };
 
 export function Footer() {
-  const featuredServices = SERVICES.slice(0, 5);
-
   return (
     <footer className="border-t border-[var(--border)] bg-white text-[var(--text)]">
       <div className="mx-auto max-w-[1240px] px-4 py-14 sm:px-6 lg:px-8">
@@ -60,8 +59,8 @@ export function Footer() {
               />
             </Link>
             <p className="text-sm leading-relaxed text-[var(--text)]">
-              KarrierXcel empowers students, creators, and professionals with
-              practical digital skills, AI fluency, and guided mentorship—
+              KarrierXcel empowers businesses with professional digital marketing,
+              web development, and growth automation services —{" "}
               {SITE_CONFIG.tagline}.
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -89,19 +88,27 @@ export function Footer() {
           {/* Column 2: Services */}
           <div>
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-[var(--ink)]">
-              Services &amp; Bundles
+              Services
             </h2>
             <ul className="space-y-2.5 text-sm">
-              {featuredServices.map((service) => (
-                <li key={service.id}>
+              {MAIN_SERVICE_CATEGORIES.map((cat) => (
+                <li key={cat.key}>
                   <Link
-                    href={`/services#${service.slug}`}
+                    href={`/services?category=${cat.key}#${cat.key}`}
                     className="transition hover:text-[var(--red-700)]"
                   >
-                    {service.title}
+                    {cat.label}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/services"
+                  className="font-semibold text-[var(--red-700)] transition hover:underline"
+                >
+                  View All Services →
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -121,6 +128,14 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/courses"
+                  className="transition hover:text-[var(--red-700)]"
+                >
+                  Courses &amp; Packages
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/privacy-policy"

@@ -1,23 +1,33 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
-import { MotionReveal } from "@/components/MotionReveal";
 import { ProcessStepper } from "@/components/ProcessStepper";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { SERVICES, CTA_BAND, SITE_CONFIG } from "@/data/content";
-import { ServicesClientSections } from "./ServicesClientSections";
+import { SITE_CONFIG, CTA_BAND } from "@/data/content";
+import { SERVICES, SERVICE_CATEGORIES } from "@/data/services";
+import { ServicesGrid } from "./ServicesClientSections";
+import { ServicesCta } from "./ServicesCta";
 
 export const metadata: Metadata = {
-  title: "Services & Skill Bundles",
+  title: "Services — Social Media, Paid Ads, Web Development, SEO & Automation",
   description:
-    "Explore KarrierXcel's Gyaan series skill bundles — from foundation communication to advanced AI, digital marketing, freelancing, and spoken English programs with verified certification.",
+    "Explore all 40 digital services across 7 categories at KarrierXcel — Social Media Marketing, Paid Advertising, Website Development, Graphic Design & Video Editing, SEO, and Automation.",
   alternates: {
     canonical: `${SITE_CONFIG.siteUrl}/services`,
   },
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const params = await searchParams;
+  const rawCategory =
+    typeof params.category === "string" ? params.category : undefined;
+  const validCategory = SERVICE_CATEGORIES.some((c) => c.key === rawCategory)
+    ? rawCategory
+    : undefined;
+
   return (
     <>
       {/* Page Hero */}
@@ -25,86 +35,19 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
           <SectionEyebrow label="Our Services" />
           <h1 className="heading-hero mt-4 font-extrabold text-[var(--ink)]">
-            Skill Bundles &amp; Career Tracks
+            Complete Digital Services to{" "}
+            <span className="text-[var(--brand-red)]">Grow Your Brand</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-[var(--text)]">
-            Practical learning programs paired with daily live mentorship,
-            verified certification, and career-launch support — from
-            Gyaan&nbsp;Lite to Gyaan&nbsp;Premium.
+            From social media marketing and paid advertising to website
+            development, design, SEO, and lead automation — {SERVICES.length}{" "}
+            focused services across {SERVICE_CATEGORIES.length} categories.
           </p>
         </div>
       </section>
 
-      {/* Detailed Service Cards */}
-      <section className="bg-white py-16 lg:py-20">
-        <div className="mx-auto max-w-[1240px] space-y-10 px-4 sm:px-6 lg:px-8">
-          {SERVICES.map((svc) => (
-            <MotionReveal key={svc.id}>
-              <article
-                id={svc.slug}
-                className="scroll-mt-24 overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-xs transition hover:shadow-md"
-              >
-                <div className="grid grid-cols-1 md:grid-cols-5">
-                  <div className="relative flex items-center justify-center bg-[var(--bg-soft)] p-8 md:col-span-2">
-                    <Image
-                      src={svc.image}
-                      alt={svc.imageAlt}
-                      width={320}
-                      height={240}
-                      loading="lazy"
-                      className="h-auto max-h-48 w-auto object-contain"
-                    />
-                    {svc.badge && (
-                      <span className="absolute left-4 top-4 rounded-full bg-[var(--red-600)] px-3 py-0.5 text-xs font-semibold text-white">
-                        {svc.badge}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex flex-col justify-between p-6 md:col-span-3 md:p-8">
-                    <div>
-                      <span className="mb-1 inline-block text-xs font-semibold uppercase tracking-wider text-[var(--brand-grey)]">
-                        {svc.category}
-                      </span>
-                      <h2 className="text-xl font-bold text-[var(--ink)]">
-                        {svc.title}
-                      </h2>
-                      {svc.priceTag && (
-                        <p className="mt-1 text-sm font-semibold text-[var(--red-600)]">
-                          {svc.priceTag}
-                        </p>
-                      )}
-                      <p className="mt-3 text-sm leading-relaxed text-[var(--text)]">
-                        {svc.fullDescription}
-                      </p>
-                      <ul className="mt-4 space-y-2">
-                        {svc.features.map((f) => (
-                          <li
-                            key={f}
-                            className="flex items-start gap-2 text-sm text-[var(--text)]"
-                          >
-                            <CheckCircle2
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--red-600)]"
-                              aria-hidden="true"
-                            />
-                            {f}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="mt-5">
-                      <ServicesClientSections
-                        variant="get-quote"
-                        serviceTitle={svc.title}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </MotionReveal>
-          ))}
-        </div>
-      </section>
+      {/* Sticky Category Filter + 40 Services Grid */}
+      <ServicesGrid initialCategory={validCategory} />
 
       {/* Process Section */}
       <section className="bg-[var(--bg-soft)] py-16 lg:py-20">
@@ -112,7 +55,7 @@ export default function ServicesPage() {
           <div className="text-center">
             <SectionEyebrow label="Our Process" />
             <h2 className="heading-section mt-3 font-bold text-[var(--ink)]">
-              How It Works — 5 Clear Steps
+              How We Work — 5 Clear Steps
             </h2>
           </div>
           <ProcessStepper />
@@ -142,7 +85,7 @@ export default function ServicesPage() {
             {CTA_BAND.description}
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <ServicesClientSections variant="cta-quote" />
+            <ServicesCta />
             <a
               href={SITE_CONFIG.contact.phoneHref}
               className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition hover:-translate-y-0.5 hover:bg-white/20"

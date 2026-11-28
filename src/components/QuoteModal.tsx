@@ -101,7 +101,7 @@ export function QuoteModal() {
                 Get a Free Consultation &amp; Quote
               </h2>
               <p className="text-xs text-[var(--text)]">
-                Share your career goal or preferred Gyaan package—we respond fast.
+                Select a service and share your goals—our team responds quickly.
               </p>
             </div>
           </div>
