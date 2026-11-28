@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { AnimatePresence, m } from "motion/react";
 import { X } from "lucide-react";
 import { SITE_CONFIG } from "@/data/content";
 import { QuoteForm } from "./QuoteForm";
@@ -24,7 +25,7 @@ export function QuoteModal() {
 
     const focusTimer = setTimeout(() => {
       closeButtonRef.current?.focus();
-    }, 20);
+    }, 25);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -64,61 +65,75 @@ export function QuoteModal() {
     };
   }, [isOpen, closeQuoteModal]);
 
-  if (!isOpen) {
-    return null;
-  }
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/60 p-4 backdrop-blur-xs"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          closeQuoteModal();
-        }
-      }}
-    >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="quote-modal-title"
-        className="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[var(--border)] bg-white p-6 shadow-2xl sm:p-7"
-      >
-        <div className="mb-5 flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
-          <div className="flex items-center gap-3">
-            <Image
-              src={SITE_CONFIG.logo.src}
-              alt={SITE_CONFIG.brandName}
-              width={SITE_CONFIG.logo.width}
-              height={SITE_CONFIG.logo.height}
-              className="h-9 w-auto shrink-0"
-            />
-            <div>
-              <h2
-                id="quote-modal-title"
-                className="text-lg font-bold text-[var(--ink)] sm:text-xl"
-              >
-                Get a Free Consultation &amp; Quote
-              </h2>
-              <p className="text-xs text-[var(--text)]">
-                Select a service and share your goals—our team responds quickly.
-              </p>
-            </div>
-          </div>
-
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={closeQuoteModal}
-            aria-label="Close quote modal"
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink)] transition hover:border-[var(--red-600)] hover:bg-[var(--bg-soft)] hover:text-[var(--red-600)]"
+    <AnimatePresence>
+      {isOpen && (
+        <m.div
+          key="quote-modal-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.16 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              closeQuoteModal();
+            }
+          }}
+        >
+          <m.div
+            key="quote-modal-dialog"
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="quote-modal-title"
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[var(--border)] bg-white p-6 shadow-2xl sm:p-7"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+            <div className="mb-5 flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+              <div className="flex items-center gap-3">
+                <Image
+                  src={SITE_CONFIG.logo.src}
+                  alt={SITE_CONFIG.brandName}
+                  width={SITE_CONFIG.logo.width}
+                  height={SITE_CONFIG.logo.height}
+                  className="h-9 w-auto shrink-0"
+                />
+                <div>
+                  <h2
+                    id="quote-modal-title"
+                    className="text-lg font-bold text-[var(--ink)] sm:text-xl"
+                  >
+                    Get a Free Consultation &amp; Quote
+                  </h2>
+                  <p className="text-xs text-[var(--text)]">
+                    Select a service and share your goals—our team responds quickly.
+                  </p>
+                </div>
+              </div>
 
-        <QuoteForm defaultService={defaultService} source="quote-modal" compact />
-      </div>
-    </div>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={closeQuoteModal}
+                aria-label="Close quote modal"
+                className="btn-press inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink)] transition-colors duration-200 hover:border-[var(--red-600)] hover:bg-[var(--red-100)] hover:text-[var(--red-700)]"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <QuoteForm
+              defaultService={defaultService}
+              source="quote-modal"
+              compact
+            />
+          </m.div>
+        </m.div>
+      )}
+    </AnimatePresence>
   );
 }

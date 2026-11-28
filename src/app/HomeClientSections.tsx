@@ -1,8 +1,10 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { useQuoteModal } from "@/components/QuoteModalContext";
 import { ProcessStepper } from "@/components/ProcessStepper";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { MagneticWrapper } from "@/components/MagneticButton";
 
 type Variant =
   | "hero-cta"
@@ -16,13 +18,19 @@ export function HomeClientSections({ variant }: { variant: Variant }) {
 
   if (variant === "hero-cta") {
     return (
-      <button
-        type="button"
-        onClick={() => openQuoteModal()}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--red-600)] px-7 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--red-700)] hover:shadow-lg"
-      >
-        Get Free Quote
-      </button>
+      <MagneticWrapper>
+        <button
+          type="button"
+          onClick={() => openQuoteModal()}
+          className="group btn-press btn-shimmer inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--red-600)] px-7 py-3 text-sm font-semibold text-white shadow-md hover:bg-[var(--red-700)] hover:shadow-lg"
+        >
+          <span>Get Free Quote</span>
+          <ArrowRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </button>
+      </MagneticWrapper>
     );
   }
 
@@ -31,22 +39,32 @@ export function HomeClientSections({ variant }: { variant: Variant }) {
       <button
         type="button"
         onClick={() => openQuoteModal()}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-[var(--red-600)] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+        className="group btn-press btn-shimmer inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-[var(--navy)] shadow-sm hover:bg-[var(--ivory)] hover:shadow-md"
       >
-        Get Free Quote
+        <span>Get Free Quote</span>
+        <ArrowRight
+          className="h-4 w-4 text-[var(--red-600)] transition-transform duration-200 group-hover:translate-x-1"
+          aria-hidden="true"
+        />
       </button>
     );
   }
 
   if (variant === "final-cta") {
     return (
-      <button
-        type="button"
-        onClick={() => openQuoteModal()}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-[var(--red-600)] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-      >
-        Get Free Quote
-      </button>
+      <MagneticWrapper>
+        <button
+          type="button"
+          onClick={() => openQuoteModal()}
+          className="group btn-press btn-shimmer inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-[var(--navy)] shadow-sm hover:bg-[var(--ivory)] hover:shadow-md"
+        >
+          <span>Get Free Quote</span>
+          <ArrowRight
+            className="h-4 w-4 text-[var(--red-600)] transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </button>
+      </MagneticWrapper>
     );
   }
 

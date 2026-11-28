@@ -115,15 +115,33 @@ src/
 └── proxy.ts                # CSP nonce injection (Next.js 16 proxy)
 ```
 
-## Editing Content
+## Editing Content & Service Images
 
-All text, images, stats, testimonials, and service details live in a single file:
+All copy, stats, testimonials, and service definitions live in `src/data/content.ts` and `src/data/services.ts`.
 
-```
-src/data/content.ts
-```
+### How to change a service image
 
-Edit this file to update any content across the site — no code changes needed.
+All 7 category visuals and 40 individual service illustrations live in `public/assets/services/` and are mapped dynamically via `public/assets/services/services-images.json`.
+
+#### Option 1: Keep the same file name (fastest)
+1. Prepare a clean `800×600` (4:3 aspect ratio) image under **250 KB** (`.svg`, `.webp`, `.jpg`, `.jpeg`, or `.png`).
+2. Replace the existing file inside `public/assets/services/<category>/<nn>-<slug>.svg` keeping the exact same file name.
+
+#### Option 2: Swap to a `.webp`, `.jpg`, `.jpeg`, or `.png` file
+1. Place your new image inside the matching category subfolder (for example: `public/assets/services/social-media-marketing/02-instagram-account-management.webp`).
+2. Update the matching key in `public/assets/services/services-images.json`:
+   ```json
+   "instagram-account-management": "/assets/services/social-media-marketing/02-instagram-account-management.webp"
+   ```
+3. Run `npm run check:images` (which also runs automatically during `prebuild`) to verify all 7 category + 40 service files exist, stay under 250 KB, and use allowed extensions.
+
+No component or TypeScript code edits are needed when replacing or updating image files.
+
+## Design System & Assets
+
+- Design system master doc: `design-system/karrierxcel/MASTER.md`
+- Complete asset & licence inventory: `ASSETS.md`
+- Legacy `/courses` route permanently redirects (`301`) to `/services`.
 
 ## Deployment (Vercel)
 

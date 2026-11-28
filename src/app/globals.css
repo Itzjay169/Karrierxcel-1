@@ -1,16 +1,39 @@
 @import "tailwindcss";
 
 :root {
+  /* Core Neutrals */
   --white: #ffffff;
-  --bg-soft: #fff5f5;
-  --brand-red: #ed1c24;
-  --red-600: #d7161e;
-  --red-700: #b51219;
-  --red-100: #fde8ea;
-  --ink: #111827;
-  --text: #4b5563;
-  --brand-grey: #6d6e71;
-  --border: #e5e7eb;
+  --ivory: #faf8f5;
+  --cool-grey: #f3f5f9;
+  --bg-soft: #faf8f5;
+  --border: #e4e7ec;
+  --ink: #0f172a;
+  --text: #475467;
+  --brand-grey: #475467;
+
+  /* Primary: Muted Deep Crimson (accent only, max ~15-20% of screen) */
+  --brand-red: #b3263a;
+  --red-600: #b3263a;
+  --red-700: #8f1d2e;
+  --red-100: #fbedef;
+
+  /* Secondary: Deep Navy (footer, CTA bands, structural highlights) */
+  --navy: #14213d;
+  --navy-light: #243b6b;
+  --navy-100: #eaf0fb;
+
+  /* Accent: Warm Gold (sparing highlights; dark-gold text token for light surfaces) */
+  --gold: #c9a227;
+  --gold-100: #fbf5e0;
+  --gold-text: #7d620e;
+
+  /* Support: Teal (positive highlights & progress) */
+  --teal: #1f8a8a;
+  --teal-text: #166b6b;
+  --teal-100: #e6f4f4;
+
+  /* Sticky layout helper synced by Navbar scroll direction */
+  --nav-offset: 80px;
 }
 
 @theme inline {
@@ -20,6 +43,17 @@
   --color-red-600: var(--red-600);
   --color-red-700: var(--red-700);
   --color-red-100: var(--red-100);
+  --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
+  --color-navy-100: var(--navy-100);
+  --color-gold: var(--gold);
+  --color-gold-100: var(--gold-100);
+  --color-gold-text: var(--gold-text);
+  --color-teal: var(--teal);
+  --color-teal-text: var(--teal-text);
+  --color-teal-100: var(--teal-100);
+  --color-ivory: var(--ivory);
+  --color-cool-grey: var(--cool-grey);
   --color-bg-soft: var(--bg-soft);
   --color-ink: var(--ink);
   --color-text: var(--text);
@@ -32,7 +66,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: 92px;
     overflow-x: clip;
   }
 
@@ -53,27 +87,48 @@
     color: var(--ink);
     font-family: var(--font-display);
   }
+
+  button,
+  a,
+  [role="tab"],
+  [role="button"],
+  select,
+  summary {
+    cursor: pointer;
+  }
 }
 
 /* Fluid scale helpers */
 .heading-hero {
-  font-size: clamp(2.125rem, 3.8vw + 1rem, 3.5rem);
+  font-size: clamp(2rem, 3.6vw + 1rem, 3.5rem);
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
 
 .heading-section {
-  font-size: clamp(1.75rem, 2.4vw + 0.9rem, 2.625rem);
+  font-size: clamp(1.65rem, 2.3vw + 0.85rem, 2.625rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 .heading-sub {
-  font-size: clamp(1.25rem, 1.4vw + 0.75rem, 1.625rem);
+  font-size: clamp(1.2rem, 1.4vw + 0.75rem, 1.625rem);
   line-height: 1.3;
 }
 
-/* Marquee animation */
+/* Soft mesh & gradient surfaces */
+.bg-navy-cta {
+  background: linear-gradient(135deg, #14213d 0%, #1c2e54 55%, #243b6b 100%);
+}
+
+.text-gradient-brand {
+  background: linear-gradient(110deg, #b3263a 0%, #8f1d2e 45%, #14213d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Marquee rows */
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0);
@@ -83,18 +138,37 @@
   }
 }
 
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 42s linear infinite;
 }
 
 .marquee-wrapper:hover .animate-marquee,
-.marquee-wrapper:focus-within .animate-marquee {
+.marquee-wrapper:focus-within .animate-marquee,
+.marquee-wrapper:active .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-reverse,
+.marquee-wrapper:focus-within .animate-marquee-reverse,
+.marquee-wrapper:active .animate-marquee-reverse {
   animation-play-state: paused;
 }
 
-/* Testimonial auto-scroll animation */
+/* Testimonial auto-scroll track fallback & helpers */
 @keyframes testimonial-scroll {
   0% {
     transform: translateX(0);
@@ -104,15 +178,202 @@
   }
 }
 
-.animate-testimonial-marquee {
-  display: flex;
-  width: max-content;
-  animation: testimonial-scroll 48s linear infinite;
+/* Ambient Hero / 3D floating keyframes (transform-only for 60fps) */
+@keyframes kx-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
 }
 
-.testimonial-track:hover .animate-testimonial-marquee,
-.testimonial-track:focus-within .animate-testimonial-marquee {
-  animation-play-state: paused;
+@keyframes kx-float-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6px, 8px, 0) rotate(3deg);
+  }
+}
+
+@keyframes kx-blob-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+  }
+}
+
+@keyframes kx-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes kx-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-float-slow {
+  animation: kx-float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: kx-float-alt 6.5s ease-in-out infinite;
+}
+
+.animate-blob-drift {
+  animation: kx-blob-drift 14s ease-in-out infinite;
+}
+
+.animate-form-shake {
+  animation: kx-shake 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 3D perspective utilities */
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.translate-z-12 {
+  transform: translateZ(12px);
+}
+
+.translate-z-24 {
+  transform: translateZ(24px);
+}
+
+.translate-z-36 {
+  transform: translateZ(36px);
+}
+
+/* Nav & Footer link animated underline from left */
+.link-underline-slide {
+  position: relative;
+}
+
+.link-underline-slide::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 2px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Touch-safe hover effects: prevent sticky hovers on touch devices */
+@media (hover: hover) and (pointer: fine) {
+  .link-underline-slide:hover::after,
+  .link-underline-slide:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.32),
+      transparent
+    );
+    transform: translateX(-140%) skewX(-18deg);
+    pointer-events: none;
+  }
+
+  .btn-shimmer:hover::after {
+    animation: kx-shimmer 0.85s ease forwards;
+  }
+
+  .card-hover-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.card-hover-lift {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.card-hover-lift:active {
+  transform: scale(0.99);
+}
+
+/* Equivalent active press feedback for touch & mouse */
+.btn-press {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .btn-press:hover {
+    transform: translateY(-2px);
+  }
+  .btn-press:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Organic blob shape for Why Choose Us frame */
+.blob-frame {
+  border-radius: 56% 44% 48% 52% / 44% 52% 48% 56%;
+}
+
+/* Scrollbar clean hide for horizontal category pills on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Accessible focus outline */
@@ -128,7 +389,11 @@
   }
 
   .animate-marquee,
-  .animate-testimonial-marquee {
+  .animate-marquee-reverse,
+  .animate-float-slow,
+  .animate-float-alt,
+  .animate-blob-drift,
+  .animate-form-shake {
     animation: none !important;
   }
 

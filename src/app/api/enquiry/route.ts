@@ -281,7 +281,7 @@ export async function POST(request: NextRequest) {
       message: error instanceof Error ? error.message : "Unknown error",
     });
     return jsonError(
-      "Unable to submit your enquiry right now. Please try WhatsApp or call +91 9337845485.",
+      "Unable to submit your enquiry right now. Please try WhatsApp or call +91 8596907823.",
       500,
     );
   }

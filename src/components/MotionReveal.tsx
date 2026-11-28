@@ -70,8 +70,9 @@ export function MotionReveal({
   return (
     <div
       ref={ref}
-      className={`transition-all duration-500 ease-out will-change-transform ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+      style={delayMs > 0 ? { transitionDelay: `${Math.min(delayMs, 150)}ms` } : undefined}
+      className={`transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       } ${className}`}
     >
       {children}

@@ -15,6 +15,8 @@ describe("services catalog integrity", () => {
     expect(new Set(titles).size).toBe(40);
     expect(new Set(slugs).size).toBe(40);
     expect(SERVICES.every((s) => s.bullets.length === 3)).toBe(true);
+    expect(SERVICES.every((s) => s.image.startsWith("/assets/services/"))).toBe(true);
+    expect(SERVICE_CATEGORIES.every((c) => c.image.startsWith("/assets/services/"))).toBe(true);
     expect(VALID_SERVICE_VALUES).toHaveLength(42);
   });
 });
@@ -29,7 +31,7 @@ describe("enquirySchema", () => {
     ]) {
       const parsed = enquirySchema.safeParse({
         name: "Ankita Pal",
-        mobile: "9337845485",
+        mobile: "8596907823",
         email: "ankita@example.com",
         company: "KarrierXcel Client",
         service: svc,
@@ -126,18 +128,18 @@ describe("buildWhatsAppUrl", () => {
     const url = buildWhatsAppUrl(
       {
         name: "Rohan\r\nDas",
-        mobile: "9337845485",
+        mobile: "8596907823",
         email: "rohan@example.com",
         company: "Acme Co",
         service: "Instagram Account Management",
         brief: "Interested in Reels and account growth",
       },
-      "919337845485",
+      "918596907823",
     );
-    expect(url.startsWith("https://wa.me/919337845485?text=")).toBe(true);
+    expect(url.startsWith("https://wa.me/918596907823?text=")).toBe(true);
     const decoded = decodeURIComponent(url.split("?text=")[1]);
     expect(decoded).toContain("Name: Rohan Das");
-    expect(decoded).toContain("Mobile: +91 9337845485");
+    expect(decoded).toContain("Mobile: +91 8596907823");
     expect(decoded).toContain("Interested In: Instagram Account Management");
     expect(decoded).not.toContain("\r");
   });

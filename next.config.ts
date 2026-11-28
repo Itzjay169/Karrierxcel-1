@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: false,
     contentDispositionType: "attachment",
   },
+  async redirects() {
+    return [
+      {
+        source: "/courses",
+        destination: "/services",
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -46,6 +55,16 @@ const nextConfig: NextConfig = {
           {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      // Overrides /assets/(.*) for editable client service visuals so replacements revalidate quickly
+      {
+        source: "/assets/services/(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, must-revalidate",
           },
         ],
       },

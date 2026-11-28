@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, m } from "motion/react";
 import { Menu, Phone, X } from "lucide-react";
 import { NAV_ITEMS, SITE_CONFIG } from "@/data/content";
 import { useQuoteModal } from "./QuoteModalContext";
@@ -14,7 +15,10 @@ export function Navbar() {
   const [prevPathname, setPrevPathname] = useState(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
+  const lastScrollY = useRef(0);
+  const headerRef = useRef<HTMLElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const hamburgerBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -27,13 +31,45 @@ export function Navbar() {
   }
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12);
+    const syncOffsetVar = (isHidden: boolean) => {
+      document.documentElement.style.setProperty(
+        "--nav-offset",
+        isHidden ? "0px" : "80px",
+      );
     };
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 14);
+
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const focusInside = headerRef.current?.contains(document.activeElement);
+
+      if (reduced || mobileOpen || focusInside || y <= 140) {
+        setHidden(false);
+        syncOffsetVar(false);
+      } else {
+        const delta = y - lastScrollY.current;
+        if (delta > 8) {
+          setHidden(true);
+          syncOffsetVar(true);
+        } else if (delta < -6) {
+          setHidden(false);
+          syncOffsetVar(false);
+        }
+      }
+      lastScrollY.current = y;
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.documentElement.style.setProperty("--nav-offset", "80px");
+    };
+  }, [mobileOpen]);
 
   // Body scroll lock, Esc close, and focus trap inside mobile drawer
   useEffect(() => {
@@ -46,7 +82,7 @@ export function Navbar() {
 
     const focusTimer = setTimeout(() => {
       closeBtnRef.current?.focus();
-    }, 20);
+    }, 30);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -85,190 +121,216 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full border-b transition-all duration-200 ${
+        ref={headerRef}
+        className={`sticky top-0 z-40 w-full border-b transition-[transform,background-color,box-shadow,border-color] duration-300 ease-out ${
+          hidden ? "-translate-y-full" : "translate-y-0"
+        } ${
           scrolled
-            ? "border-[var(--border)] bg-white/95 shadow-md backdrop-blur-md"
-            : "border-transparent bg-white/95 backdrop-blur-sm"
+            ? "border-[var(--border)] bg-white/92 shadow-md backdrop-blur-md"
+            : "border-transparent bg-transparent"
         }`}
       >
-      <div className="mx-auto flex h-20 max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Left: Logo */}
-        <Link
-          href="/"
-          className="inline-flex shrink-0 items-center rounded-lg focus-visible:outline-2"
-          aria-label="KarrierXcel Home"
-        >
-          <Image
-            src={SITE_CONFIG.logo.src}
-            alt={SITE_CONFIG.logo.alt}
-            width={SITE_CONFIG.logo.width}
-            height={SITE_CONFIG.logo.height}
-            priority
-            className="h-11 w-auto sm:h-12"
-          />
-        </Link>
-
-        {/* Center: Navigation Links */}
-        <nav aria-label="Primary Navigation" className="hidden md:flex">
-          <ul className="flex items-center gap-1 lg:gap-2">
-            {NAV_ITEMS.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`relative rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
-                      isActive
-                        ? "bg-[var(--bg-soft)] text-[var(--red-700)]"
-                        : "text-[var(--ink)] hover:bg-[var(--bg-soft)] hover:text-[var(--red-700)]"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        {/* Right: Phone + CTA + Mobile Menu Button */}
-        <div className="flex items-center gap-3">
-          <a
-            href={SITE_CONFIG.contact.phoneHref}
-            className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-[var(--ink)] transition hover:text-[var(--red-700)] lg:inline-flex"
+        <div className="mx-auto flex h-20 max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          {/* Left: Logo */}
+          <Link
+            href="/"
+            className="inline-flex shrink-0 cursor-pointer items-center rounded-lg focus-visible:outline-2"
+            aria-label="KarrierXcel Home"
           >
-            <Phone
-              className="h-4 w-4 text-[var(--red-600)]"
-              aria-hidden="true"
+            <Image
+              src={SITE_CONFIG.logo.src}
+              alt={SITE_CONFIG.logo.alt}
+              width={SITE_CONFIG.logo.width}
+              height={SITE_CONFIG.logo.height}
+              priority
+              className="h-11 w-auto sm:h-12"
             />
-            <span>{SITE_CONFIG.contact.phoneDisplay}</span>
-          </a>
+          </Link>
 
-          <button
-            type="button"
-            onClick={() => openQuoteModal()}
-            className="hidden cursor-pointer items-center justify-center rounded-full bg-[var(--red-600)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--red-700)] hover:shadow-md sm:inline-flex"
-          >
-            Get Free Quote
-          </button>
+          {/* Center: Navigation Links */}
+          <nav aria-label="Primary Navigation" className="hidden md:flex">
+            <ul className="flex items-center gap-1 lg:gap-2">
+              {NAV_ITEMS.map((item) => {
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
 
-          <button
-            ref={hamburgerBtnRef}
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--border)] text-[var(--ink)] transition hover:border-[var(--red-600)] hover:bg-[var(--bg-soft)] md:hidden"
-          >
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          </button>
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`link-underline-slide relative inline-flex cursor-pointer items-center rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors duration-200 ${
+                        isActive
+                          ? "text-[var(--red-700)]"
+                          : "text-[var(--ink)] hover:bg-[var(--ivory)] hover:text-[var(--red-700)]"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <m.span
+                          layoutId="navbar-active-underline"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 30,
+                          }}
+                          className="absolute bottom-1 left-3 right-3 h-[2.5px] rounded-full bg-[var(--red-600)]"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          {/* Right: Phone + CTA + Mobile Menu Button */}
+          <div className="flex items-center gap-3">
+            <a
+              href={SITE_CONFIG.contact.phoneHref}
+              className="hidden cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-[var(--ink)] transition-colors duration-200 hover:text-[var(--red-700)] lg:inline-flex"
+            >
+              <Phone
+                className="h-4 w-4 text-[var(--red-600)]"
+                aria-hidden="true"
+              />
+              <span>{SITE_CONFIG.contact.phoneDisplay}</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => openQuoteModal()}
+              className="btn-press btn-shimmer hidden cursor-pointer items-center justify-center rounded-full bg-[var(--red-600)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[var(--red-700)] hover:shadow-md sm:inline-flex"
+            >
+              Get Free Quote
+            </button>
+
+            <button
+              ref={hamburgerBtnRef}
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[var(--border)] bg-white/80 text-[var(--ink)] transition-colors duration-200 hover:border-[var(--red-600)] hover:bg-[var(--red-100)] md:hidden"
+            >
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
-      </div>
       </header>
 
       {/* Mobile Drawer rendered outside backdrop-blur header so fixed positioning spans the full viewport */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-gray-950/50 backdrop-blur-xs md:hidden"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setMobileOpen(false);
-              hamburgerBtnRef.current?.focus();
-            }
-          }}
-        >
-          <div
-            ref={drawerRef}
-            id="mobile-nav-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile Navigation"
-            className="ml-auto flex h-full w-full max-w-xs flex-col justify-between bg-white p-6 shadow-2xl"
+      <AnimatePresence>
+        {mobileOpen && (
+          <m.div
+            key="mobile-nav-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-xs md:hidden"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) {
+                setMobileOpen(false);
+                hamburgerBtnRef.current?.focus();
+              }
+            }}
           >
-            <div>
-              <div className="mb-6 flex items-center justify-between border-b border-[var(--border)] pb-4">
-                <Image
-                  src={SITE_CONFIG.logo.src}
-                  alt={SITE_CONFIG.brandName}
-                  width={SITE_CONFIG.logo.width}
-                  height={SITE_CONFIG.logo.height}
-                  className="h-10 w-auto"
-                />
+            <m.div
+              ref={drawerRef}
+              id="mobile-nav-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile Navigation"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="ml-auto flex h-full w-full max-w-xs flex-col justify-between bg-white p-6 shadow-2xl"
+            >
+              <div>
+                <div className="mb-6 flex items-center justify-between border-b border-[var(--border)] pb-4">
+                  <Image
+                    src={SITE_CONFIG.logo.src}
+                    alt={SITE_CONFIG.brandName}
+                    width={SITE_CONFIG.logo.width}
+                    height={SITE_CONFIG.logo.height}
+                    className="h-10 w-auto"
+                  />
+                  <button
+                    ref={closeBtnRef}
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      hamburgerBtnRef.current?.focus();
+                    }}
+                    aria-label="Close navigation menu"
+                    className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink)] transition-colors duration-200 hover:border-[var(--red-600)] hover:bg-[var(--red-100)] hover:text-[var(--red-700)]"
+                  >
+                    <X className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <nav aria-label="Mobile Primary Navigation">
+                  <ul className="space-y-2">
+                    {NAV_ITEMS.map((item) => {
+                      const isActive =
+                        item.href === "/"
+                          ? pathname === "/"
+                          : pathname.startsWith(item.href);
+
+                      return (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setMobileOpen(false)}
+                            aria-current={isActive ? "page" : undefined}
+                            className={`flex min-h-[48px] cursor-pointer items-center rounded-xl px-4 py-3 text-base font-semibold transition-colors duration-200 ${
+                              isActive
+                                ? "bg-[var(--red-100)] text-[var(--red-700)]"
+                                : "text-[var(--ink)] hover:bg-[var(--ivory)] hover:text-[var(--red-700)]"
+                            }`}
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </nav>
+              </div>
+
+              <div className="space-y-3 border-t border-[var(--border)] pt-5">
+                <a
+                  href={SITE_CONFIG.contact.phoneHref}
+                  className="flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--border)] px-4 py-3 text-sm font-semibold text-[var(--ink)] transition-colors duration-200 hover:border-[var(--navy)] hover:bg-[var(--navy-100)]"
+                >
+                  <Phone
+                    className="h-4 w-4 text-[var(--red-600)]"
+                    aria-hidden="true"
+                  />
+                  <span>{SITE_CONFIG.contact.phoneDisplay}</span>
+                </a>
+
                 <button
-                  ref={closeBtnRef}
                   type="button"
                   onClick={() => {
                     setMobileOpen(false);
-                    hamburgerBtnRef.current?.focus();
+                    openQuoteModal();
                   }}
-                  aria-label="Close navigation menu"
-                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink)] transition hover:border-[var(--red-600)] hover:bg-[var(--bg-soft)] hover:text-[var(--red-700)]"
+                  className="btn-press flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-full bg-[var(--red-600)] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[var(--red-700)]"
                 >
-                  <X className="h-5 w-5" aria-hidden="true" />
+                  Get Free Quote
                 </button>
               </div>
-
-              <nav aria-label="Mobile Primary Navigation">
-                <ul className="space-y-2">
-                  {NAV_ITEMS.map((item) => {
-                    const isActive =
-                      item.href === "/"
-                        ? pathname === "/"
-                        : pathname.startsWith(item.href);
-
-                    return (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          onClick={() => setMobileOpen(false)}
-                          aria-current={isActive ? "page" : undefined}
-                          className={`block rounded-xl px-4 py-3 text-base font-semibold transition ${
-                            isActive
-                              ? "bg-[var(--bg-soft)] text-[var(--red-700)]"
-                              : "text-[var(--ink)] hover:bg-[var(--bg-soft)] hover:text-[var(--red-700)]"
-                          }`}
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </nav>
-            </div>
-
-            <div className="space-y-3 border-t border-[var(--border)] pt-5">
-              <a
-                href={SITE_CONFIG.contact.phoneHref}
-                className="flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] px-4 py-3 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--red-600)] hover:bg-[var(--bg-soft)]"
-              >
-                <Phone
-                  className="h-4 w-4 text-[var(--red-600)]"
-                  aria-hidden="true"
-                />
-                <span>{SITE_CONFIG.contact.phoneDisplay}</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  openQuoteModal();
-                }}
-                className="w-full cursor-pointer rounded-full bg-[var(--red-600)] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--red-700)]"
-              >
-                Get Free Quote
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+            </m.div>
+          </m.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { QuoteModal } from "@/components/QuoteModal";
 import { QuoteModalProvider } from "@/components/QuoteModalContext";
+import { MotionProvider } from "@/components/MotionProvider";
 import { StructuredData } from "@/components/StructuredData";
 
 const poppins = Poppins({
@@ -28,7 +29,7 @@ const inter = Inter({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ed1c24",
+  themeColor: "#b3263a",
 };
 
 export const metadata: Metadata = {
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.brandName}`,
   },
   description:
-    "KarrierXcel delivers 40 structured services across Social Media Marketing, Paid Ads, Website Development, Graphic Design & Video Editing, SEO, and Lead Automation, alongside Gyaan skill packages.",
+    "KarrierXcel delivers 40 structured services across Social Media Marketing, Paid Ads, Website Development, Graphic Design & Video Editing, SEO, and Lead Automation.",
   keywords: [
     "KarrierXcel",
     "social media marketing",
@@ -48,8 +49,8 @@ export const metadata: Metadata = {
     "SEO and local SEO",
     "WhatsApp business automation",
     "CRM and lead management",
+    "AI marketing automation",
     "Cuttack Odisha",
-    "Gyaan packages",
   ],
   authors: [{ name: SITE_CONFIG.brandName }],
   creator: SITE_CONFIG.developerCredit.name,
@@ -111,15 +112,17 @@ export default async function RootLayout({
           Skip to main content
         </a>
 
-        <QuoteModalProvider>
-          <Navbar />
-          <QuoteModal />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <FloatingWhatsApp />
-        </QuoteModalProvider>
+        <MotionProvider>
+          <QuoteModalProvider>
+            <Navbar />
+            <QuoteModal />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <FloatingWhatsApp />
+          </QuoteModalProvider>
+        </MotionProvider>
 
         <StructuredData nonce={nonce} />
       </body>

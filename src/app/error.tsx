@@ -32,13 +32,13 @@ export default function Error({
       <div className="mt-6 flex gap-3">
         <button
           onClick={reset}
-          className="inline-flex cursor-pointer items-center rounded-full bg-[var(--red-600)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--red-700)]"
+          className="btn-press btn-shimmer inline-flex min-h-[44px] cursor-pointer items-center rounded-full bg-[var(--red-600)] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[var(--red-700)]"
         >
           Try Again
         </button>
         <Link
           href="/"
-          className="inline-flex items-center rounded-full border border-[var(--border)] px-6 py-3 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--bg-soft)]"
+          className="btn-press inline-flex min-h-[44px] items-center rounded-full border border-[var(--border)] px-6 py-3 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--ivory)]"
         >
           Go Home
         </Link>

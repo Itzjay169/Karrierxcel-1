@@ -3,7 +3,14 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
+import { m } from "motion/react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Loader2,
+  MessageCircle,
+  Send,
+} from "lucide-react";
 import { SITE_CONFIG } from "@/data/content";
 import {
   getGroupedServiceOptions,
@@ -61,6 +68,7 @@ export function QuoteForm({
   const uid = useId();
   const [csrfToken, setCsrfToken] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
+  const [shakeCount, setShakeCount] = useState(0);
   const [submitStatus, setSubmitStatus] = useState<{
     type: "idle" | "success" | "error";
     message: string;
@@ -160,12 +168,17 @@ export function QuoteForm({
     }
   }, [turnstileSiteKey]);
 
+  const onInvalid = () => {
+    setShakeCount((c) => c + 1);
+  };
+
   const onSubmit = async (values: EnquiryInput) => {
     setSubmitStatus({ type: "idle", message: "" });
 
     try {
       const token = csrfToken || (await fetchCsrfToken());
       if (!token) {
+        setShakeCount((c) => c + 1);
         setSubmitStatus({
           type: "error",
           message:
@@ -195,6 +208,7 @@ export function QuoteForm({
       };
 
       if (!res.ok || !body.ok) {
+        setShakeCount((c) => c + 1);
         setSubmitStatus({
           type: "error",
           message:
@@ -230,6 +244,7 @@ export function QuoteForm({
         onSuccess();
       }
     } catch {
+      setShakeCount((c) => c + 1);
       setSubmitStatus({
         type: "error",
         message:
@@ -248,6 +263,7 @@ export function QuoteForm({
       "brief",
     ]);
     if (!valid) {
+      setShakeCount((c) => c + 1);
       return;
     }
 
@@ -267,13 +283,19 @@ export function QuoteForm({
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  const inputClass =
-    "w-full rounded-xl border border-[var(--border)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-gray-400 transition focus:border-[var(--red-600)] focus:outline-none focus:ring-2 focus:ring-[var(--red-100)]";
+  const fieldClass = (hasError: boolean) =>
+    `w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-slate-400 transition-[border-color,box-shadow,background-color] duration-200 focus:outline-none focus:ring-3 ${
+      hasError
+        ? "border-[var(--red-600)] bg-[var(--red-100)]/25 focus:border-[var(--red-700)] focus:ring-[var(--red-100)]"
+        : "border-[var(--border)] focus:border-[var(--navy)] focus:ring-[var(--navy-100)]"
+    }`;
 
   return (
     <form
       onFocusCapture={ensureCsrf}
-      onSubmit={(e) => { void handleSubmit(onSubmit)(e); }}
+      onSubmit={(e) => {
+        void handleSubmit(onSubmit, onInvalid)(e);
+      }}
       noValidate
       className={compact ? "space-y-3.5" : "space-y-4"}
     >
@@ -290,10 +312,13 @@ export function QuoteForm({
       </div>
 
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-        <div>
+        <div
+          key={`name-${errors.name ? shakeCount : 0}`}
+          className={`group ${errors.name && shakeCount > 0 ? "animate-form-shake" : ""}`}
+        >
           <label
             htmlFor={`${uid}-name`}
-            className="mb-1 block text-xs font-semibold text-[var(--ink)]"
+            className="mb-1 block text-xs font-semibold text-[var(--ink)] transition-colors duration-150 group-focus-within:text-[var(--navy)]"
           >
             Full Name <span className="text-[var(--red-600)]">*</span>
           </label>
@@ -304,29 +329,33 @@ export function QuoteForm({
             placeholder="e.g. Ankita Pal"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? `${uid}-name-err` : undefined}
-            className={inputClass}
+            className={fieldClass(Boolean(errors.name))}
             {...register("name")}
           />
           {errors.name && (
             <p
               id={`${uid}-name-err`}
               role="alert"
-              className="mt-1 text-xs font-medium text-[var(--red-700)]"
+              className="mt-1 flex items-center gap-1 text-xs font-medium text-[var(--red-700)]"
             >
-              {errors.name.message}
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{errors.name.message}</span>
             </p>
           )}
         </div>
 
-        <div>
+        <div
+          key={`mobile-${errors.mobile ? shakeCount : 0}`}
+          className={`group ${errors.mobile && shakeCount > 0 ? "animate-form-shake" : ""}`}
+        >
           <label
             htmlFor={`${uid}-mobile`}
-            className="mb-1 block text-xs font-semibold text-[var(--ink)]"
+            className="mb-1 block text-xs font-semibold text-[var(--ink)] transition-colors duration-150 group-focus-within:text-[var(--navy)]"
           >
             Mobile Number <span className="text-[var(--red-600)]">*</span>
           </label>
           <div className="flex">
-            <span className="inline-flex items-center rounded-l-xl border border-r-0 border-[var(--border)] bg-[var(--bg-soft)] px-3 text-xs font-semibold text-[var(--ink)]">
+            <span className="inline-flex items-center rounded-l-xl border border-r-0 border-[var(--border)] bg-[var(--ivory)] px-3 text-xs font-semibold text-[var(--navy)]">
               +91
             </span>
             <input
@@ -335,10 +364,10 @@ export function QuoteForm({
               inputMode="numeric"
               maxLength={10}
               autoComplete="tel-national"
-              placeholder="9337845485"
+              placeholder="8596907823"
               aria-invalid={Boolean(errors.mobile)}
               aria-describedby={errors.mobile ? `${uid}-mobile-err` : undefined}
-              className={`${inputClass} rounded-l-none`}
+              className={`${fieldClass(Boolean(errors.mobile))} rounded-l-none`}
               {...register("mobile")}
             />
           </div>
@@ -346,19 +375,23 @@ export function QuoteForm({
             <p
               id={`${uid}-mobile-err`}
               role="alert"
-              className="mt-1 text-xs font-medium text-[var(--red-700)]"
+              className="mt-1 flex items-center gap-1 text-xs font-medium text-[var(--red-700)]"
             >
-              {errors.mobile.message}
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{errors.mobile.message}</span>
             </p>
           )}
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-        <div>
+        <div
+          key={`email-${errors.email ? shakeCount : 0}`}
+          className={`group ${errors.email && shakeCount > 0 ? "animate-form-shake" : ""}`}
+        >
           <label
             htmlFor={`${uid}-email`}
-            className="mb-1 block text-xs font-semibold text-[var(--ink)]"
+            className="mb-1 block text-xs font-semibold text-[var(--ink)] transition-colors duration-150 group-focus-within:text-[var(--navy)]"
           >
             Email Address
           </label>
@@ -369,24 +402,25 @@ export function QuoteForm({
             placeholder="you@example.com"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? `${uid}-email-err` : undefined}
-            className={inputClass}
+            className={fieldClass(Boolean(errors.email))}
             {...register("email")}
           />
           {errors.email && (
             <p
               id={`${uid}-email-err`}
               role="alert"
-              className="mt-1 text-xs font-medium text-[var(--red-700)]"
+              className="mt-1 flex items-center gap-1 text-xs font-medium text-[var(--red-700)]"
             >
-              {errors.email.message}
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{errors.email.message}</span>
             </p>
           )}
         </div>
 
-        <div>
+        <div className="group">
           <label
             htmlFor={`${uid}-company`}
-            className="mb-1 block text-xs font-semibold text-[var(--ink)]"
+            className="mb-1 block text-xs font-semibold text-[var(--ink)] transition-colors duration-150 group-focus-within:text-[var(--navy)]"
           >
             College / Company / Website
           </label>
@@ -395,7 +429,7 @@ export function QuoteForm({
             type="text"
             placeholder="Optional"
             aria-invalid={Boolean(errors.company)}
-            className={inputClass}
+            className={fieldClass(Boolean(errors.company))}
             {...register("company")}
           />
           {errors.company && (
@@ -409,10 +443,10 @@ export function QuoteForm({
         </div>
       </div>
 
-      <div>
+      <div className="group">
         <label
           htmlFor={`${uid}-service`}
-          className="mb-1 block text-xs font-semibold text-[var(--ink)]"
+          className="mb-1 block text-xs font-semibold text-[var(--ink)] transition-colors duration-150 group-focus-within:text-[var(--navy)]"
         >
           Service Interested In{" "}
           <span className="text-[var(--red-600)]">*</span>
@@ -421,7 +455,7 @@ export function QuoteForm({
           id={`${uid}-service`}
           aria-invalid={Boolean(errors.service)}
           aria-describedby={errors.service ? `${uid}-service-err` : undefined}
-          className={inputClass}
+          className={fieldClass(Boolean(errors.service))}
           {...register("service")}
         >
           {GROUPED_OPTIONS.map((group) => (
@@ -451,10 +485,10 @@ export function QuoteForm({
         )}
       </div>
 
-      <div>
+      <div className="group">
         <label
           htmlFor={`${uid}-brief`}
-          className="mb-1 block text-xs font-semibold text-[var(--ink)]"
+          className="mb-1 block text-xs font-semibold text-[var(--ink)] transition-colors duration-150 group-focus-within:text-[var(--navy)]"
         >
           Brief About Your Goal or Project
         </label>
@@ -463,7 +497,7 @@ export function QuoteForm({
           rows={compact ? 3 : 4}
           placeholder="Tell us about your project, goals, or the service you need..."
           aria-invalid={Boolean(errors.brief)}
-          className={inputClass}
+          className={fieldClass(Boolean(errors.brief))}
           {...register("brief")}
         />
         {errors.brief && (
@@ -483,26 +517,44 @@ export function QuoteForm({
       )}
 
       {submitStatus.type !== "idle" && (
-        <div
+        <m.div
+          key={`status-${shakeCount}-${submitStatus.type}`}
           role={submitStatus.type === "error" ? "alert" : "status"}
+          initial={{ opacity: 0, y: 6, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.2 }}
           className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm ${
             submitStatus.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-              : "border-red-200 bg-[var(--bg-soft)] text-[var(--red-700)]"
+              ? "border-[var(--teal)]/30 bg-[var(--teal-100)] text-[var(--ink)]"
+              : "animate-form-shake border-[var(--red-600)]/40 bg-[var(--red-100)] text-[var(--red-700)]"
           }`}
         >
-          {submitStatus.type === "success" && (
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+          {submitStatus.type === "success" ? (
+            <m.span
+              initial={{ scale: 0.6 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", stiffness: 420, damping: 20 }}
+            >
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--teal-text)]"
+                aria-hidden="true"
+              />
+            </m.span>
+          ) : (
+            <AlertCircle
+              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--red-700)]"
+              aria-hidden="true"
+            />
           )}
           <span>{submitStatus.message}</span>
-        </div>
+        </m.div>
       )}
 
       <div className="flex flex-col gap-3 pt-1 sm:flex-row">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--red-600)] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--red-700)] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn-press btn-shimmer inline-flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--red-600)] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[var(--red-700)] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? (
             <>
@@ -521,7 +573,7 @@ export function QuoteForm({
           type="button"
           onClick={handleSendWhatsApp}
           disabled={isSubmitting}
-          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-900 disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn-press inline-flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)] hover:border-emerald-700 hover:bg-emerald-50 hover:text-emerald-950 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <MessageCircle
             className="h-4 w-4 text-emerald-700"

@@ -1,82 +1,70 @@
 # Assets Inventory — KarrierXcel
 
-All image assets are stored locally in `public/assets/`. No external hotlinking is used.
+All image assets are stored locally in `public/assets/`. No external hotlinking is used. Every asset below is either provided by the client, original artwork generated for KarrierXcel, or vector illustrations authored directly inside the project.
 
-## Logo
+## Logo & Open Graph
 
-| File | Source | Notes |
+| File | Source / Licence | Notes |
 |---|---|---|
-| `public/assets/logo.png` | Provided by client | 793×713 PNG, brand red #ed1c24 |
+| `public/assets/logo.png` | Provided by client (KarrierXcel) | 793×713 PNG logo |
+| `public/assets/og-image.png` | Original project asset (1200×630 PNG) | Social sharing Open Graph banner |
 
 ## Favicons & Icons
 
-| File | Source |
-|---|---|
-| `public/icons/favicon-16x16.png` | Generated from logo |
-| `public/icons/favicon-32x32.png` | Generated from logo |
-| `public/icons/apple-touch-icon.png` | Generated from logo (180px) |
-| `public/icons/icon-192x192.png` | Generated from logo |
-| `public/icons/icon-512x512.png` | Generated from logo |
-| `src/app/icon.png` | Generated from logo (32px) |
-| `src/app/apple-icon.png` | Generated from logo (180px) |
-
-## Open Graph
-
-| File | Source |
-|---|---|
-| `public/assets/og-image.png` | Generated (1200×630) with brand colours + logo |
-
-## SVG Illustrations (from karrierxcel.com)
-
-| File | Origin URL | Description |
+| File | Source / Licence | Notes |
 |---|---|---|
-| `bento-ai-tools.svg` | karrierxcel.com | AI tools bento card |
-| `bento-community.svg` | karrierxcel.com | Community bento card |
-| `bento-daily-mentorship.svg` | karrierxcel.com | Mentorship bento card |
-| `bento-earn-while-learn.svg` | karrierxcel.com | Earn while learn bento |
-| `bento-hands-on-projects.svg` | karrierxcel.com | Hands-on projects bento |
-| `bento-skill-learning.svg` | karrierxcel.com | Skill learning bento |
-| `bento-verified-cert.svg` | karrierxcel.com | Verified certification |
-| `cta-pattern.svg` | karrierxcel.com | CTA background pattern |
-| `faq-illustration.svg` | karrierxcel.com | FAQ section illustration |
-| `icon-topic-ai.svg` | karrierxcel.com | AI topic icon |
-| `icon-topic-career.svg` | karrierxcel.com | Career topic icon |
-| `icon-topic-comm.svg` | karrierxcel.com | Communication topic icon |
-| `icon-topic-digital.svg` | karrierxcel.com | Digital marketing topic icon |
-| `icon-topic-english.svg` | karrierxcel.com | English topic icon |
-| `icon-topic-finance.svg` | karrierxcel.com | Finance topic icon |
-| `icon-topic-freelance.svg` | karrierxcel.com | Freelancing topic icon |
-| `icon-topic-marketing.svg` | karrierxcel.com | Marketing topic icon |
-| `icon-topic-video.svg` | karrierxcel.com | Video production topic icon |
+| `public/icons/favicon-16x16.png` | Derived from `logo.png` | 16×16 PNG favicon |
+| `public/icons/favicon-32x32.png` | Derived from `logo.png` | 32×32 PNG favicon |
+| `public/icons/apple-touch-icon.png` | Derived from `logo.png` | 180×180 Apple touch icon |
+| `public/icons/icon-192x192.png` | Derived from `logo.png` | 192×192 PWA icon |
+| `public/icons/icon-512x512.png` | Derived from `logo.png` | 512×512 PWA icon |
+| `src/app/icon.png` | Derived from `logo.png` | Next.js App Router icon (32px) |
+| `src/app/apple-icon.png` | Derived from `logo.png` | Next.js App Router Apple icon (180px) |
 
-## WebP Conversions (from large SVGs with embedded rasters)
+## Editorial & Brand Illustrations (`public/assets/images/`)
 
-| File | Origin | Original Size → WebP Size |
+| File | Origin / Licence | Description & Notes |
 |---|---|---|
-| `hero-illustration.webp` | karrierxcel.com SVG | ~6MB → 44KB |
-| `hero-pattern.webp` | karrierxcel.com SVG | ~4MB → 33KB |
-| `banner-wave.webp` | karrierxcel.com SVG | ~2MB → 12KB |
-| `course-ai-chatgpt.webp` | karrierxcel.com SVG | ~15MB → 58KB |
-| `course-freelancing.webp` | karrierxcel.com SVG | ~10MB → 41KB |
-| `course-video-pro.webp` | karrierxcel.com SVG | ~8MB → 29KB |
-| `cta-illustration.webp` | karrierxcel.com SVG | ~12MB → 73KB |
+| `why-choose-us-woman.webp` | Original AI-generated bespoke illustration for KarrierXcel (`960×720` WebP, 23 KB) | Friendly young woman at modern desk workspace; replaces legacy `cta-illustration.webp` |
+| `hero-illustration.webp` | KarrierXcel brand WebP (44 KB) | Hero focal artwork inside interactive 3D stage |
+| `course-freelancing.webp` | KarrierXcel brand WebP (41 KB) | Used in "Freelancers & Solopreneurs" industry card |
+| `circle-accent.svg` | Original project vector SVG | Recoloured to Navy Tint `#EAF0FB` |
+| `eclipse-accent.svg` | Original project vector SVG | Recoloured to Warm Gold Tint `#FBF5E0` |
+| `bento-expert-trainers.svg` | KarrierXcel (SVGO optimised) | Industry mentors illustration |
+| `bento-skill-learning.svg` | KarrierXcel (SVGO optimised) | Practical learning illustration |
+| `bento-timely-payouts.svg` | KarrierXcel (SVGO optimised) | 24–72h payouts illustration |
+| `bento-verified-certification.svg` | KarrierXcel (SVGO optimised) | Verified digital certificates illustration |
+| `faq-illustration.svg` | KarrierXcel (SVGO optimised) | FAQ section editorial visual |
+| `topic-digital-marketing.svg` | KarrierXcel (SVGO optimised) | Digital marketing capability tile |
+| `topic-ecommerce.svg` | KarrierXcel (SVGO optimised) | E-Commerce capability tile |
+| `topic-instagram-mastery.svg` | KarrierXcel (SVGO optimised) | Instagram growth capability tile |
+| `topic-sales.svg` | KarrierXcel (SVGO optimised) | Consultative sales capability tile |
+| `topic-stock-marketing.svg` | KarrierXcel (SVGO optimised) | Financial literacy capability tile |
+| `topic-video-editing.svg` | KarrierXcel (SVGO optimised) | Video editing capability tile |
 
-## Service Category Illustrations (Original White & Crimson Theme)
+## Per-Service & Category Artwork (`public/assets/services/`)
 
-| File | Source | Description |
-|---|---|---|
-| `service-cat-smm.webp` | Generated (WebP, 800×600) | Social Media Marketing illustration |
-| `service-cat-ads.webp` | Generated (WebP, 800×600) | Paid Advertising Services illustration |
-| `service-cat-web.webp` | Generated (WebP, 800×600) | Website & Development illustration |
-| `service-cat-design.webp` | Generated (WebP, 800×600) | Graphic Design & Video Editing illustration |
-| `service-cat-seo.webp` | Generated (WebP, 800×600) | SEO & Online Marketing illustration |
-| `service-cat-automation.webp` | Bespoke SVG → WebP (800×600) | Automation & Lead Management illustration |
-| `service-cat-additional.webp` | Bespoke SVG → WebP (800×600) | Additional AI & Growth Services illustration |
+All **7 category illustrations** and **40 individual service illustrations** are **original semi-3D vector SVGs** authored specifically for KarrierXcel in the refined palette (`#B3263A` Crimson, `#14213D` Navy, `#C9A227` Gold, `#1F8A8A` Teal on `#FAF8F5` / `#FFFFFF` / `#F3F5F9`), zero external dependencies, all `< 250 KB`, and mapped centrally via `public/assets/services/services-images.json`.
 
-## ⚠ Important Notes
+| Group | Folder | Files | Licence / Origin |
+|---|---|---|---|
+| Category headers & Home cards (7) | `public/assets/services/categories/` | `social-media-marketing.svg`, `paid-advertising.svg`, `website-development.svg`, `graphic-design-video.svg`, `seo-online-marketing.svg`, `automation-lead-management.svg`, `additional-services.svg` | Original vector SVGs created for KarrierXcel |
+| Social Media Marketing (6) | `public/assets/services/social-media-marketing/` | `01-facebook-page-management.svg` … `06-social-media-growth-strategy.svg` | Original vector SVGs created for KarrierXcel |
+| Paid Advertising Services (7) | `public/assets/services/paid-advertising/` | `07-facebook-ads-setup-management.svg` … `13-retargeting-remarketing-ads.svg` | Original vector SVGs created for KarrierXcel |
+| Website & Development (5) | `public/assets/services/website-development/` | `14-business-website-design.svg` … `18-website-redesign-maintenance.svg` | Original vector SVGs created for KarrierXcel |
+| Graphic Design & Video Editing (5) | `public/assets/services/graphic-design-video/` | `19-canva-graphic-design.svg` … `23-reels-shorts-editing.svg` | Original vector SVGs created for KarrierXcel |
+| SEO & Online Marketing (5) | `public/assets/services/seo-online-marketing/` | `24-search-engine-optimization-seo.svg` … `28-content-marketing.svg` | Original vector SVGs created for KarrierXcel |
+| Automation & Lead Management (6) | `public/assets/services/automation-lead-management/` | `29-whatsapp-business-automation.svg` … `34-lead-follow-up-automation.svg` | Original vector SVGs created for KarrierXcel |
+| Additional Services (6) | `public/assets/services/additional-services/` | `35-ai-chatbot-development.svg` … `40-online-reputation-management.svg` | Original vector SVGs created for KarrierXcel |
 
-1. **No person photos used** — Testimonial sections use initial-based avatars instead of real photos (pending client permission for student/team photos)
-2. **All assets downloaded locally** — Zero external hotlinking
-3. **SVGs optimised with SVGO v4** — Unnecessary metadata stripped
-4. **Large embedded-raster SVGs converted to WebP** — Massive file size reduction for performance
-5. **Client should confirm** rights to use karrierxcel.com assets on this new domain
+## Removed / Replaced Assets
+
+- Deleted `cta-illustration.webp` (replaced by `why-choose-us-woman.webp`).
+- Deleted old category `service-cat-*.webp` placeholders (replaced by the 7 category SVGs in `public/assets/services/categories/`).
+- Deleted unused package visuals (`course-ai-chatgpt.webp`, `course-video-pro.webp`, `features-icon-1.svg`, `features-icon-2.svg`, `features-icon-3.svg`) after package section removal.
+
+## Notes
+
+1. **No unlicensed third-party stock or hotlinked images** — all files live in `public/assets/`.
+2. **Swap-friendly per-service architecture** — clients can replace any file in `public/assets/services/` or update `services-images.json` (`.svg`, `.webp`, `.jpg`, `.jpeg`, `.png`, `< 250 KB`) without editing TypeScript; `npm run check:images` validates everything at build time.
+3. **Client confirmation recommended** — confirm commercial ownership of legacy `karrierxcel.com` illustration files if carrying over brand graphics across domains.

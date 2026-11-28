@@ -9,6 +9,7 @@
  */
 
 import type { LucideIcon } from "lucide-react";
+import servicesImagesManifest from "../../public/assets/services/services-images.json" with { type: "json" };
 import {
   BarChart3,
   BookOpen,
@@ -115,8 +116,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     homeDescription:
       "Consistent social media management, custom post design, Reels creation, and tailored growth strategies.",
     icon: Share2,
-    image: "/assets/images/service-cat-smm.webp",
-    imageAlt: "Social media marketing illustration showing mobile feed and engagement metrics",
+    image: servicesImagesManifest.categories["social-media-marketing"],
+    imageAlt: "Social Media Marketing",
     exampleServices: [
       "Facebook Page Management",
       "Instagram Account Management",
@@ -132,8 +133,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     homeDescription:
       "Targeted Meta lead ads, Google Search & Display campaigns, YouTube video ads, and remarketing.",
     icon: Target,
-    image: "/assets/images/service-cat-ads.webp",
-    imageAlt: "Paid advertising services illustration showing analytics and campaign targeting",
+    image: servicesImagesManifest.categories["paid-advertising"],
+    imageAlt: "Paid Advertising Services",
     exampleServices: [
       "Facebook Ads Setup & Management",
       "Google Search Ads",
@@ -149,8 +150,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     homeDescription:
       "Responsive business sites, WordPress builds, e-commerce stores, landing pages, and ongoing care.",
     icon: MonitorSmartphone,
-    image: "/assets/images/service-cat-web.webp",
-    imageAlt: "Website design and development illustration showing desktop and mobile storefront interfaces",
+    image: servicesImagesManifest.categories["website-development"],
+    imageAlt: "Website & Development",
     exampleServices: [
       "Business Website Design",
       "E-commerce Website Development",
@@ -166,8 +167,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     homeDescription:
       "Logo & brand identity kits, Canva templates, banners, promotional videos, and Reels/Shorts editing.",
     icon: Palette,
-    image: "/assets/images/service-cat-design.webp",
-    imageAlt: "Graphic design and video editing illustration with pen nib and video timeline",
+    image: servicesImagesManifest.categories["graphic-design-video"],
+    imageAlt: "Graphic Design & Video Editing",
     exampleServices: [
       "Logo Design & Branding",
       "Social Media Banner Design",
@@ -183,8 +184,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     homeDescription:
       "On-page & technical SEO, local map listings, Google Business Profile care, YouTube SEO, and content.",
     icon: Search,
-    image: "/assets/images/service-cat-seo.webp",
-    imageAlt: "SEO and online marketing illustration with search bar, trend graph, and location pin",
+    image: servicesImagesManifest.categories["seo-online-marketing"],
+    imageAlt: "SEO & Online Marketing",
     exampleServices: [
       "Search Engine Optimization (SEO)",
       "Local SEO",
@@ -200,8 +201,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     homeDescription:
       "WhatsApp Business API & automation, CRM setup, email campaigns, funnels, and lead follow-ups.",
     icon: Zap,
-    image: "/assets/images/service-cat-automation.webp",
-    imageAlt: "Automation and lead management illustration showing connected messaging and CRM workflow",
+    image: servicesImagesManifest.categories["automation-lead-management"],
+    imageAlt: "Automation & Lead Management",
     exampleServices: [
       "WhatsApp Business Automation",
       "CRM & Lead Management",
@@ -217,8 +218,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     homeDescription:
       "AI chatbots, marketing automation, e-commerce marketing, influencer & affiliate programs, and ORM.",
     icon: Layers,
-    image: "/assets/images/service-cat-additional.webp",
-    imageAlt: "Additional AI and digital growth services illustration",
+    image: servicesImagesManifest.categories["additional-services"],
+    imageAlt: "Additional Services",
     exampleServices: [
       "AI Chatbot Development",
       "Influencer Marketing",
@@ -825,11 +826,12 @@ const RAW_SERVICES: RawServiceDef[] = [
 
 export const SERVICES: ServiceItem[] = RAW_SERVICES.map((raw) => {
   const cat = CATEGORY_MAP.get(raw.categoryKey)!;
+  const manifestMap = servicesImagesManifest.services as Record<string, string>;
   return {
     ...raw,
     categoryLabel: cat.label,
-    image: cat.image,
-    imageAlt: `${raw.title} — ${cat.label} service illustration`,
+    image: manifestMap[raw.slug] ?? cat.image,
+    imageAlt: raw.title,
   };
 });
 

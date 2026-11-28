@@ -21,7 +21,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--red-600)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[var(--red-700)] hover:shadow-md"
+        className="btn-press btn-shimmer mt-6 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--red-600)] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[var(--red-700)] hover:shadow-md"
       >
         Back to Home
       </Link>

@@ -6,15 +6,16 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import { SectionEyebrow } from "@/components/SectionEyebrow";
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { MotionReveal } from "@/components/MotionReveal";
 import { QuoteForm } from "@/components/QuoteForm";
+import { TiltCard3D } from "@/components/TiltCard3D";
 import { SITE_CONFIG } from "@/data/content";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact KarrierXcel for social media marketing, paid advertising, website development, SEO, design, automation service quotes, or Gyaan package enquiries in Cuttack, Odisha.",
+    "Contact KarrierXcel for social media marketing, paid advertising, website development, SEO, design, and automation service quotes in Cuttack, Odisha.",
   alternates: {
     canonical: `${SITE_CONFIG.siteUrl}/contact`,
   },
@@ -46,7 +47,7 @@ const CONTACT_CARDS = [
     icon: MessageCircle,
     title: "WhatsApp",
     info: SITE_CONFIG.contact.phoneDisplay,
-    href: `https://wa.me/${SITE_CONFIG.contact.whatsappDigits}?text=${encodeURIComponent("Hi KarrierXcel, I would like to know more about your programs.")}`,
+    href: `https://wa.me/${SITE_CONFIG.contact.whatsappDigits}?text=${encodeURIComponent("Hi KarrierXcel, I would like to know more about your services.")}`,
     cta: "Chat Now",
   },
   {
@@ -62,28 +63,32 @@ export default function ContactPage() {
   return (
     <>
       {/* Page Hero */}
-      <section className="bg-gradient-to-br from-[var(--bg-soft)] to-white py-14 sm:py-16">
+      <section className="bg-gradient-to-br from-[var(--ivory)] to-white py-14 sm:py-16">
         <div className="mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
-          <SectionEyebrow label="Contact" />
-          <h1 className="heading-hero mt-4 font-extrabold text-[var(--ink)]">
-            Get in <span className="text-[var(--brand-red)]">Touch</span>
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base text-[var(--text)]">
-            Have questions about our digital marketing, web development, SEO,
-            automation services, or skill packages? We&apos;d love to hear from
-            you.
-          </p>
+          <AnimatedHeading
+            as="h1"
+            eyebrow="Contact"
+            title={
+              <>
+                Get in <span className="text-[var(--brand-red)]">Touch</span>
+              </>
+            }
+            subtitle="Have questions about our digital marketing, web development, SEO, design, or lead automation services? We'd love to hear from you."
+          />
         </div>
       </section>
 
       {/* Contact Cards */}
-      <section className="bg-white py-16 lg:py-20" aria-labelledby="contact-channels-heading">
+      <section
+        className="bg-white py-16 lg:py-20"
+        aria-labelledby="contact-channels-heading"
+      >
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <h2 id="contact-channels-heading" className="sr-only">
             Direct Contact Channels
           </h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {CONTACT_CARDS.map((card) => {
+            {CONTACT_CARDS.map((card, idx) => {
               const Icon = card.icon;
               const Wrapper = card.href ? "a" : "div";
               const wrapperProps = card.href
@@ -97,28 +102,34 @@ export default function ContactPage() {
                 : {};
 
               return (
-                <MotionReveal key={card.title} className="h-full">
-                  <Wrapper
-                    {...wrapperProps}
-                    className="flex h-full flex-col items-center justify-between rounded-2xl border border-[var(--border)] bg-white p-5 text-center shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--red-100)] hover:shadow-md"
-                  >
-                    <div className="flex flex-col items-center">
-                      <span className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--red-100)] text-[var(--red-600)]">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <h3 className="text-sm font-bold text-[var(--ink)]">
-                        {card.title}
-                      </h3>
-                      <p className="mt-1 break-all text-xs text-[var(--text)]">
-                        {card.info}
-                      </p>
-                    </div>
-                    {card.cta && (
-                      <span className="mt-3 text-xs font-semibold text-[var(--red-600)]">
-                        {card.cta} →
-                      </span>
-                    )}
-                  </Wrapper>
+                <MotionReveal
+                  key={card.title}
+                  delayMs={idx * 50}
+                  className="h-full"
+                >
+                  <TiltCard3D className="h-full rounded-2xl">
+                    <Wrapper
+                      {...wrapperProps}
+                      className="group card-hover-lift flex h-full flex-col items-center justify-between rounded-2xl border border-[var(--border)] bg-white p-5 text-center shadow-xs hover:border-[var(--navy-100)] hover:shadow-md"
+                    >
+                      <div className="flex flex-col items-center">
+                        <span className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--navy-100)] text-[var(--navy)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <h3 className="text-sm font-bold text-[var(--ink)]">
+                          {card.title}
+                        </h3>
+                        <p className="mt-1 break-words text-xs text-[var(--text)]">
+                          {card.info}
+                        </p>
+                      </div>
+                      {card.cta && (
+                        <span className="mt-3 text-xs font-semibold text-[var(--red-700)] transition-colors group-hover:text-[var(--red-600)]">
+                          {card.cta} →
+                        </span>
+                      )}
+                    </Wrapper>
+                  </TiltCard3D>
                 </MotionReveal>
               );
             })}
@@ -126,15 +137,16 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Form + Map */}
-      <section className="bg-[var(--bg-soft)] py-16 lg:py-20">
+      {/* Form + Map (Cool Grey) */}
+      <section className="bg-[var(--cool-grey)] py-16 lg:py-20">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
             <div>
-              <SectionEyebrow label="Enquiry Form" align="left" />
-              <h2 className="heading-section mt-3 font-bold text-[var(--ink)]">
-                Send Us a Message
-              </h2>
+              <AnimatedHeading
+                eyebrow="Enquiry Form"
+                title="Send Us a Message"
+                align="left"
+              />
               <p className="mt-3 text-sm text-[var(--text)]">
                 Fill in your details and our advisor will get back to you within
                 24 hours.
@@ -145,15 +157,19 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <SectionEyebrow label="Our Location" align="left" />
-              <h2 className="heading-section mt-3 font-bold text-[var(--ink)]">
-                Find Us on the Map
-              </h2>
+              <AnimatedHeading
+                eyebrow="Our Location"
+                title="Find Us on the Map"
+                align="left"
+              />
               <p className="mt-3 inline-flex items-center gap-2 text-sm text-[var(--text)]">
-                <MapPin className="h-4 w-4 shrink-0 text-[var(--red-600)]" aria-hidden="true" />
+                <MapPin
+                  className="h-4 w-4 shrink-0 text-[var(--red-600)]"
+                  aria-hidden="true"
+                />
                 <span>{SITE_CONFIG.contact.address}</span>
               </p>
-              <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--border)] shadow-sm">
+              <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
                 <iframe
                   src={SITE_CONFIG.contact.googleMapsEmbedUrl}
                   width="100%"
@@ -178,7 +194,7 @@ export default function ContactPage() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white px-4 py-2 text-xs font-semibold text-[var(--ink)] transition hover:-translate-y-0.5 hover:border-[var(--red-600)] hover:bg-[var(--bg-soft)] hover:text-[var(--red-700)]"
+                      className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border)] bg-white px-4 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--navy)] hover:bg-[var(--navy-100)] hover:text-[var(--navy)]"
                     >
                       {social.name}
                     </a>

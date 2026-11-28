@@ -6,7 +6,6 @@ const PAGES = [
   { path: "/", titleMatch: /KarrierXcel/ },
   { path: "/services", titleMatch: /Services/ },
   { path: "/services/instagram-account-management", titleMatch: /Instagram Account Management/ },
-  { path: "/courses", titleMatch: /Courses/ },
   { path: "/about", titleMatch: /About Us/ },
   { path: "/contact", titleMatch: /Contact Us/ },
   { path: "/privacy-policy", titleMatch: /Privacy Policy/ },
@@ -57,19 +56,20 @@ test.describe("Core Pages, Navigation, SEO & Security Headers", () => {
         expect(rel).toContain("noreferrer");
       }
 
-      // Scroll each visible image into view and verify every visible <img> loads without error
+      // Scroll each visible image into view and verify every connected <img> loads without error
       await page.evaluate(async () => {
         const imgs = Array.from(document.querySelectorAll("img")).filter(
-          (img) => img.offsetParent !== null,
+          (img) => img.isConnected && img.offsetParent !== null,
         );
         for (const img of imgs) {
+          if (!img.isConnected) continue;
           img.scrollIntoView({ behavior: "instant", block: "center" });
           if (!img.complete) {
             await new Promise<void>((resolve) => {
               const done = () => resolve();
               img.addEventListener("load", done, { once: true });
               img.addEventListener("error", done, { once: true });
-              setTimeout(done, 4000);
+              setTimeout(done, 2500);
             });
           }
         }
@@ -94,10 +94,14 @@ test.describe("Core Pages, Navigation, SEO & Security Headers", () => {
     });
   }
 
-  test("serves custom 404 page, updated sitemap.xml with all 40 services, and robots.txt", async ({
+  test("serves custom 404 page, 301 redirect from /courses to /services, updated sitemap.xml, and robots.txt", async ({
     page,
     request,
   }) => {
+    const coursesRes = await request.get("/courses", { maxRedirects: 0 });
+    expect(coursesRes.status()).toBe(301);
+    expect(coursesRes.headers()["location"]).toBe("/services");
+
     const notFoundRes = await page.goto("/this-page-does-not-exist-404");
     expect(notFoundRes?.status()).toBe(404);
     await expect(page.locator("h1")).toContainText("404");
@@ -106,7 +110,7 @@ test.describe("Core Pages, Navigation, SEO & Security Headers", () => {
     expect(sitemapRes.status()).toBe(200);
     const sitemapText = await sitemapRes.text();
     expect(sitemapText).toContain("/services");
-    expect(sitemapText).toContain("/courses");
+    expect(sitemapText).not.toContain("/courses");
     expect(sitemapText).toContain("/services/instagram-account-management");
     expect(sitemapText).toContain("/services/online-reputation-management");
 
@@ -116,8 +120,8 @@ test.describe("Core Pages, Navigation, SEO & Security Headers", () => {
   });
 });
 
-test.describe("Services Catalog, Filtering, Home Section & Pre-filled Quotes", () => {
-  test("home displays 6 main category cards, View All Services CTA, and Our Packages", async ({
+test.describe("Services Catalog, Filtering, Home Section & Package Removal", () => {
+  test("home displays 6 main category cards, View All Services CTA, zero package section, and Why Choose Us image", async ({
     page,
   }) => {
     await page.goto("/");
@@ -128,28 +132,39 @@ test.describe("Services Catalog, Filtering, Home Section & Pre-filled Quotes", (
       servicesSection.getByRole("link", { name: "View All Services", exact: true }),
     ).toBeVisible();
 
-    const packagesSection = page.locator("#packages");
-    await expect(packagesSection.locator("article")).toHaveCount(5);
-    await expect(
-      packagesSection.getByRole("link", { name: /View All Courses/i }),
-    ).toHaveAttribute("href", "/courses");
+    // Packages section completely removed
+    await expect(page.locator("#packages")).toHaveCount(0);
+    const bodyText = await page.locator("body").innerText();
+    expect(bodyText).not.toMatch(/Loading courses\.\.\./i);
+    expect(bodyText).not.toMatch(/Gyaan Lite|Gyaan Plus\+|Gyaan Xpert/i);
+
+    // Why Choose Us renders updated friendly woman illustration
+    const whyImg = page.locator('img[src*="why-choose-us-woman.webp"]');
+    await whyImg.scrollIntoViewIfNeeded();
+    await expect(whyImg).toBeVisible();
+    await expect.poll(() =>
+      whyImg.evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0),
+    ).toBe(true);
 
     // Navbar strictly keeps 4 items
-    const navLinks = await page.locator('header nav[aria-label="Primary Navigation"] a').allInnerTexts();
+    const navLinks = await page
+      .locator('header nav[aria-label="Primary Navigation"] a')
+      .allInnerTexts();
     expect(navLinks).toEqual(["Home", "Services", "About Us", "Contact"]);
 
-    // Footer lists all 6 main categories + View All Services + Courses link
+    // Footer lists all 6 main categories + View All Services and no Courses link
     const footer = page.locator("footer");
     for (const cat of SERVICE_CATEGORIES.filter((c) => c.featuredOnHome)) {
       await expect(footer.getByRole("link", { name: cat.label, exact: true })).toBeVisible();
     }
     await expect(footer.getByRole("link", { name: /View All Services/i })).toBeVisible();
-    await expect(footer.getByRole("link", { name: /Courses & Packages/i })).toHaveAttribute("href", "/courses");
+    await expect(footer.locator('a[href="/courses"]')).toHaveCount(0);
   });
 
   test("services page lists all 40 services in 7 categories, filters via click/keyboard/URL, and opens pre-filled Get Quote modal", async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/services");
 
     // Verify all 40 service cards exist and exact names match
@@ -157,7 +172,7 @@ test.describe("Services Catalog, Filtering, Home Section & Pre-filled Quotes", (
     await expect(cards).toHaveCount(40);
     for (const svc of SERVICES) {
       await expect(
-        page.locator(`#services-grid h3`, { hasText: svc.title }).first(),
+        page.locator("#services-grid h3", { hasText: svc.title }).first(),
       ).toBeVisible();
     }
 
@@ -196,14 +211,29 @@ test.describe("Services Catalog, Filtering, Home Section & Pre-filled Quotes", (
     await expect(modal).toBeHidden();
   });
 
-  test("responsive layout has zero horizontal overflow across 320, 375, 768, 1024, 1280, 1536 widths", async ({
+  test("services page batches cards on mobile 375px and expands via Show More", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/services");
+
+    const visibleCards = page.locator("#services-grid article:visible");
+    await expect(visibleCards).toHaveCount(12);
+    const showMoreBtn = page.getByRole("button", { name: /Show More/i });
+    await expect(showMoreBtn).toBeVisible();
+    await showMoreBtn.click();
+    await expect(visibleCards).toHaveCount(40);
+  });
+
+  test("responsive layout has zero horizontal overflow across 320, 360, 375, 414, 768, 1024, 1280, 1440, 1920 widths", async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== "chromium", "Multi-width sweep tested in chromium");
-    for (const width of [320, 375, 768, 1024, 1280, 1536]) {
+    test.setTimeout(90000);
+    for (const width of [320, 360, 375, 414, 768, 1024, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 800 });
       for (const path of ["/", "/services"]) {
-        await page.goto(path);
+        await page.goto(path, { waitUntil: "domcontentloaded" });
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
         );
@@ -213,7 +243,7 @@ test.describe("Services Catalog, Filtering, Home Section & Pre-filled Quotes", (
   });
 });
 
-test.describe("Interactive Components & Accessibility", () => {
+test.describe("Interactive Components, Reduced Motion & Accessibility", () => {
   test("mobile drawer opens, closes on Escape, and closes on route navigation", async ({
     page,
   }) => {
@@ -239,7 +269,7 @@ test.describe("Interactive Components & Accessibility", () => {
     await expect(drawer).toBeHidden();
   });
 
-  test("quote modal opens, validates inputs, includes all 7 optgroups, and handles Escape", async ({
+  test("quote modal opens, validates inputs with shake feedback, includes all 7 optgroups, and handles Escape", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -266,21 +296,45 @@ test.describe("Interactive Components & Accessibility", () => {
     await expect(modal).toBeHidden();
   });
 
-  test("process stepper and FAQ accordion are keyboard & click accessible", async ({
+  test("testimonials carousel, process stepper, and FAQ accordion work via clicks and keyboard", async ({
     page,
   }) => {
     await page.goto("/");
 
-    const step3Tab = page.getByRole("tab", { name: /03\. Creative & Technical Build/i });
+    // Testimonials carousel Next button advances slide
+    const nextBtn = page.getByRole("button", { name: "Next testimonial" });
+    const firstCitationBefore = await page
+      .locator('div[aria-roledescription="carousel"] cite')
+      .first()
+      .innerText();
+    await nextBtn.click();
+    const firstCitationAfter = await page
+      .locator('div[aria-roledescription="carousel"] cite')
+      .first()
+      .innerText();
+    expect(firstCitationAfter).not.toBe(firstCitationBefore);
+
+    // Process stepper
+    const step3Tab = page.getByRole("tab", { name: /03.*Creative & Technical Build/i });
     await step3Tab.click();
     await expect(step3Tab).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("tabpanel")).toContainText("Creative & Technical Build");
 
+    // FAQ accordion
     const faqBtn = page.getByRole("button", { name: /How do I know which service/i });
     await expect(faqBtn).toHaveAttribute("aria-expanded", "false");
     await faqBtn.click();
     await expect(faqBtn).toHaveAttribute("aria-expanded", "true");
     await expect(page.getByText(/recommend a practical starting mix/i)).toBeVisible();
+  });
+
+  test("respects prefers-reduced-motion: reduce without hiding content", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("#services article")).toHaveCount(6);
   });
 
   test("quote form validates service allowlist server-side and sanitizes XSS/CRLF/SQLi payloads", async ({
@@ -298,7 +352,7 @@ test.describe("Interactive Components & Accessibility", () => {
       },
       data: {
         name: "Test",
-        mobile: "9337845485",
+        mobile: "8596907823",
         service: "Facebook Page Management",
       },
     });
@@ -315,7 +369,7 @@ test.describe("Interactive Components & Accessibility", () => {
       },
       data: {
         name: "Rohan Das",
-        mobile: "9337845485",
+        mobile: "8596907823",
         service: "Not In Approved Service List",
       },
     });
@@ -325,7 +379,7 @@ test.describe("Interactive Components & Accessibility", () => {
     await page.goto("/contact");
     const form = page.locator("form");
     await form.getByLabel(/Full Name/i).fill("<script>alert(1)</script> Rohan");
-    await form.getByLabel(/Mobile Number/i).fill("9337845485");
+    await form.getByLabel(/Mobile Number/i).fill("8596907823");
     await form.getByLabel(/Email Address/i).fill("rohan@example.com");
     await form.getByLabel(/Service Interested In/i).selectOption("Google Search Ads");
     await form.getByLabel(/Brief About/i).fill("' OR '1'='1'; DROP TABLE users;--");
@@ -333,14 +387,13 @@ test.describe("Interactive Components & Accessibility", () => {
     await form.getByRole("button", { name: "Send", exact: true }).click();
     await expect(
       page.getByRole("status").filter({ hasText: /advisor will contact you shortly/i }),
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 15000 });
   });
 
   for (const p of [
     "/",
     "/services",
     "/services/instagram-account-management",
-    "/courses",
     "/about",
     "/contact",
   ]) {

@@ -82,7 +82,7 @@ export interface WhatsAppPayload {
  */
 export function buildWhatsAppUrl(
   payload: WhatsAppPayload,
-  whatsappDigits = "919337845485",
+  whatsappDigits = "918596907823",
 ): string {
   const cleanDigits = whatsappDigits.replace(/\D/g, "");
   const lines = [

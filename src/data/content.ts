@@ -10,22 +10,6 @@ export interface StatItem {
   sublabel?: string;
 }
 
-export interface CoursePackageItem {
-  id: string;
-  slug: string;
-  title: string;
-  category: "Skill Bundle" | "Career Track" | "Growth Program";
-  badge: string;
-  priceTag?: string;
-  shortDescription: string;
-  fullDescription: string;
-  features: string[];
-  image: string;
-  imageAlt: string;
-  featuredOnHome: boolean;
-  confirmWithClient?: boolean;
-}
-
 export interface ProcessStep {
   step: string;
   title: string;
@@ -95,10 +79,10 @@ export const SITE_CONFIG = {
     alt: "KarrierXcel logo — Gyaan se kammi tak ka Safar",
   },
   contact: {
-    phoneDisplay: "+91 93378 45485",
-    phoneHref: "tel:+919337845485",
-    phoneRaw: "+919337845485",
-    whatsappDigits: "919337845485",
+    phoneDisplay: "+91 85969 07823",
+    phoneHref: "tel:+918596907823",
+    phoneRaw: "+918596907823",
+    whatsappDigits: "918596907823",
     email: "info.karrierxcel@gmail.com",
     emailHref: "mailto:info.karrierxcel@gmail.com",
     address: "Jagatpur, Cuttack, Odisha Pin- 754021",
@@ -189,204 +173,6 @@ export const MARQUEE_NICHES: string[] = [
 // Leave empty unless the client provides real partner/client brand logos
 export const TRUSTED_LOGOS: TrustedLogo[] = [];
 
-// Existing Gyaan Courses & Skill Bundles — kept on Home "Our Packages" & /courses route
-export const COURSE_PACKAGES: CoursePackageItem[] = [
-  {
-    id: "gyaan-lite",
-    slug: "gyaan-lite-foundation",
-    title: "Gyaan Lite — Foundation Bundle",
-    category: "Skill Bundle",
-    badge: "Starter Track",
-    priceTag: "₹899 (MRP ₹1,999)",
-    shortDescription:
-      "Build core communication, personality, public speaking, and interview readiness from day one.",
-    fullDescription:
-      "Designed for students and first-time career builders looking to strengthen everyday confidence, interview performance, and foundational workplace communication.",
-    features: [
-      "Communication Mastery & Fluency Basics",
-      "Public Speaking Skills Workshop",
-      "Personality Development & Confidence Building",
-      "Interview Mastery & Millionaire Mindset Modules",
-    ],
-    image: "/assets/images/features-icon-1.svg",
-    imageAlt: "Gyaan Lite foundation communication and career bundle",
-    featuredOnHome: true,
-    confirmWithClient: true,
-  },
-  {
-    id: "gyaan-plus",
-    slug: "gyaan-plus-career",
-    title: "Gyaan Plus+ — Career Accelerator",
-    category: "Skill Bundle",
-    badge: "Popular",
-    priceTag: "₹1,999 (MRP ₹2,499)",
-    shortDescription:
-      "Level up with practical soft-skill coaching, persuasive speaking, and guided career frameworks.",
-    fullDescription:
-      "An expanded career-readiness package combining structured interview preparation, mindset coaching, and practical presentation exercises for rapid personal growth.",
-    features: [
-      "Everything in Gyaan Lite",
-      "Win Interview Mastery Playbooks",
-      "Structured Personality Transformation",
-      "Live Mentor Doubt-Clearing Support",
-    ],
-    image: "/assets/images/features-icon-2.svg",
-    imageAlt: "Gyaan Plus career accelerator skill package",
-    featuredOnHome: true,
-    confirmWithClient: true,
-  },
-  {
-    id: "gyaan-pro",
-    slug: "gyaan-pro-digital",
-    title: "Gyaan Pro — Digital & Freelance Suite",
-    category: "Skill Bundle",
-    badge: "Best Value",
-    priceTag: "₹5,499 (MRP ₹6,999)",
-    shortDescription:
-      "Master freelancing workflows, digital branding, and client communication to monetize online.",
-    fullDescription:
-      "Built for aspiring freelancers and independent creators who want structured execution roadmaps for positioning skills, pitching clients, and delivering measurable outcomes.",
-    features: [
-      "Complete Soft Skills & Communication Suite",
-      "Freelancing Foundations & Client Acquisition",
-      "Personal Branding & Portfolio Blueprint",
-      "Verified Completion Certification",
-    ],
-    image: "/assets/images/course-freelancing.webp",
-    imageAlt: "Gyaan Pro digital freelancing suite",
-    featuredOnHome: true,
-    confirmWithClient: true,
-  },
-  {
-    id: "gyaan-xpert",
-    slug: "gyaan-xpert-mastery",
-    title: "Gyaan Xpert — Spoken English & Growth",
-    category: "Skill Bundle",
-    badge: "Career Ready",
-    priceTag: "₹9,999 (MRP ₹11,399)",
-    shortDescription:
-      "Full spoken English mastery paired with career communication, branding, and growth mentorship.",
-    fullDescription:
-      "Combines KarrierXcel's comprehensive Spoken English Complete Course with interview readiness, leadership communication, and daily practice guidance.",
-    features: [
-      "Complete Spoken English Mastery Curriculum",
-      "Executive Public Speaking & Stage Presence",
-      "Interview Mastery & Career Mentorship",
-      "Access to Daily Live Practice Sessions",
-    ],
-    image: "/assets/images/features-icon-3.svg",
-    imageAlt: "Gyaan Xpert spoken English and leadership training",
-    featuredOnHome: true,
-    confirmWithClient: true,
-  },
-  {
-    id: "gyaan-premium",
-    slug: "gyaan-premium-all-access",
-    title: "Gyaan Premium — Complete Ecosystem",
-    category: "Skill Bundle",
-    badge: "Flagship",
-    priceTag: "₹14,999 (MRP ₹20,999)",
-    shortDescription:
-      "All-in-one mentorship covering AI workflows, digital marketing, e-commerce, and spoken English.",
-    fullDescription:
-      "Our flagship end-to-end transformation track offering comprehensive digital skills, AI transformation training, communication excellence, and dedicated mentor support.",
-    features: [
-      "Full Gyaan Series & Spoken English Mastery",
-      "AI-Driven Workflows & ChatGPT Productivity",
-      "Digital Marketing, Sales & Branding Tracks",
-      "Priority Mentorship & Verified Certification",
-    ],
-    image: "/assets/images/course-ai-chatgpt.webp",
-    imageAlt: "Gyaan Premium complete digital and AI ecosystem",
-    featuredOnHome: true,
-    confirmWithClient: true,
-  },
-  {
-    id: "digital-marketing-branding",
-    slug: "digital-marketing-branding",
-    title: "Digital Marketing & Personal Branding",
-    category: "Career Track",
-    badge: "High Demand",
-    shortDescription:
-      "Learn performance marketing, content strategy, Instagram growth, and modern digital branding.",
-    fullDescription:
-      "Practical training on building authentic digital presence, running audience acquisition campaigns, and turning social channels into sustainable growth assets.",
-    features: [
-      "Social Media & Instagram Mastery",
-      "Content Strategy & Audience Funnels",
-      "Campaign Analytics & Data-Driven Growth",
-      "Real-World Case Studies & Assignments",
-    ],
-    image: "/assets/images/topic-digital-marketing.svg",
-    imageAlt: "Digital marketing and personal branding training",
-    featuredOnHome: true,
-    confirmWithClient: true,
-  },
-  {
-    id: "video-editing-content",
-    slug: "video-editing-production",
-    title: "Video Editing & Creator Production",
-    category: "Career Track",
-    badge: "Creator Skill",
-    shortDescription:
-      "Hands-on editing workflows for short-form reels, YouTube content, and commercial brand videos.",
-    fullDescription:
-      "Master storytelling cuts, pacing, audio cleanup, and visual hooks using industry editing workflows tailored for freelancers, creators, and agencies.",
-    features: [
-      "Timeline Editing, Pacing & Motion Basics",
-      "Short-Form Reels & Retention Storytelling",
-      "Color, Audio Polish & Export Standards",
-      "Client Delivery & Freelance Pricing Tips",
-    ],
-    image: "/assets/images/course-video-pro.webp",
-    imageAlt: "Video editing and creator production track",
-    featuredOnHome: false,
-    confirmWithClient: true,
-  },
-  {
-    id: "ecommerce-sales-growth",
-    slug: "ecommerce-sales-growth",
-    title: "E-Commerce & Consultative Sales",
-    category: "Growth Program",
-    badge: "Business Track",
-    shortDescription:
-      "Launch digital storefronts, sharpen conversion messaging, and close deals ethically.",
-    fullDescription:
-      "Practical playbooks for online store setup, product positioning, customer trust building, and high-integrity sales conversations.",
-    features: [
-      "E-Commerce Storefront & Listing Fundamentals",
-      "Consultative Sales & Objection Handling",
-      "Customer Retention & Funnel Optimization",
-      "Actionable Templates & Live Q&A",
-    ],
-    image: "/assets/images/topic-ecommerce.svg",
-    imageAlt: "E-commerce and consultative sales training",
-    featuredOnHome: false,
-    confirmWithClient: true,
-  },
-  {
-    id: "ai-stock-literacy",
-    slug: "ai-transformation-stock-literacy",
-    title: "AI Transformation & Financial Literacy",
-    category: "Growth Program",
-    badge: "Future Ready",
-    shortDescription:
-      "Integrate AI productivity tools into daily work and understand disciplined stock market fundamentals.",
-    fullDescription:
-      "Equip yourself for the modern workplace with practical AI prompt workflows alongside structured educational foundations in market literacy and risk awareness.",
-    features: [
-      "ChatGPT & AI Workflow Automation",
-      "Research, Writing & Productivity Systems",
-      "Stock Market Basics & Risk Literacy",
-      "Practical Exercises & Weekly Mentorship",
-    ],
-    image: "/assets/images/topic-stock-marketing.svg",
-    imageAlt: "AI transformation and financial literacy program",
-    featuredOnHome: false,
-    confirmWithClient: true,
-  },
-];
-
 export const ABOUT_PREVIEW = {
   eyebrow: "About KarrierXcel",
   title: "Bridging Strategy, Digital Execution & Skill Growth",
@@ -445,10 +231,10 @@ export const WHY_CHOOSE_US = {
   subtitle:
     "Practical training built around real market needs—not outdated theory.",
   illustration: {
-    src: "/assets/images/cta-illustration.webp",
+    src: "/assets/images/why-choose-us-woman.webp",
     alt: "KarrierXcel learner mentoring and growth illustration",
-    width: 520,
-    height: 440,
+    width: 960,
+    height: 720,
   },
   benefits: [
     {
@@ -692,19 +478,19 @@ export const FAQS: FaqItem[] = [
     id: "how-does-getting-a-quote-work",
     question: "How do I request a quote or book a consultation?",
     answer:
-      "Click 'Get Quote' on any service card (which pre-selects that exact service for you), submit the short enquiry form, or use 'Send via WhatsApp' to message us directly at +91 9337845485. We respond between 09:00 AM and 08:00 PM (Mon–Sat).",
+      "Click 'Get Quote' on any service card (which pre-selects that exact service for you), submit the short enquiry form, or use 'Send via WhatsApp' to message us directly at +91 8596907823. We respond between 09:00 AM and 08:00 PM (Mon–Sat).",
   },
   {
-    id: "existing-gyaan-courses",
-    question: "Are the Gyaan skill packages and courses still available?",
+    id: "custom-service-scopes",
+    question: "Can services be tailored to my monthly budget and business stage?",
     answer:
-      "Yes. All Gyaan Lite, Gyaan Plus+, Gyaan Pro, Gyaan Xpert, and Gyaan Premium skill packages remain available in our 'Our Packages' section on the home page and on the dedicated Courses page.",
+      "Yes. Whether you are launching your first website, running local lead generation ads, or scaling automation across WhatsApp and CRM, we tailor the scope cleanly around your goals without unnecessary retainers.",
   },
   {
     id: "working-hours-and-support",
     question: "How does ongoing support and maintenance work after launch?",
     answer:
-      "We offer dedicated Website Redesign & Maintenance, Google Business Profile Management, ongoing ad monitoring, and scheduled WhatsApp/CRM check-ins. For support or enquiries, call +91 9337845485 or email info.karrierxcel@gmail.com.",
+      "We offer dedicated Website Redesign & Maintenance, Google Business Profile Management, ongoing ad monitoring, and scheduled WhatsApp/CRM check-ins. For support or enquiries, call +91 8596907823 or email info.karrierxcel@gmail.com.",
   },
 ];
 
@@ -758,10 +544,10 @@ export const CHANNELS_SECTION = {
     },
   ] satisfies ChannelItem[],
   highlightStats: [
-    { value: "6+", label: "Core Skill Verticals" },
-    { value: "5", label: "Tiered Gyaan Bundles" },
-    { value: "100%", label: "Practical Curriculum" },
-    { value: "24/7", label: "Self-Paced Access" },
+    { value: "7", label: "Service Categories" },
+    { value: "40", label: "Digital Services" },
+    { value: "100%", label: "Practical Execution" },
+    { value: "Mon–Sat", label: "Dedicated Support" },
   ],
 };
 
@@ -770,7 +556,7 @@ export const ABOUT_PAGE_CONTENT = {
   storyTitle: "Practical Digital Services & Skill Growth Across India",
   storyParagraphs: [
     "Headquartered in Jagatpur, Cuttack, Odisha, KarrierXcel EdTech Private Limited helps businesses strengthen their digital presence while continuing to empower learners across India. From Social Media Marketing, Paid Advertising, and SEO to Website Development, Graphic Design, Video Editing, and WhatsApp/CRM Automation, our team builds cohesive growth systems under one roof.",
-    "Alongside our 40 digital marketing, design, web, and automation services for businesses, we continue supporting students, creators, and professionals through our structured Gyaan skill packages.",
+    "Across our 40 digital marketing, design, web, and automation services, we pair reliable creative and technical execution with structured mentoring for founders, creators, and growing teams.",
   ],
   mission:
     "To deliver reliable, transparent digital marketing, web development, creative, and lead-automation services for growing businesses while bridging practical digital capability across India.",
