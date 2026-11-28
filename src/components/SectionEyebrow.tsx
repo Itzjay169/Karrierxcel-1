@@ -1,6 +1,6 @@
 interface SectionEyebrowProps {
   label: string;
-  align?: "left" | "center";
+  align?: "left" | "center" | "center-lg-left";
   tone?: "light" | "dark" | "green-pill";
 }
 
@@ -9,12 +9,17 @@ export function SectionEyebrow({
   align = "center",
   tone = "light",
 }: SectionEyebrowProps) {
+  const alignMarginClass =
+    align === "center"
+      ? "mx-auto"
+      : align === "center-lg-left"
+        ? "mx-auto lg:mx-0"
+        : "";
+
   if (tone === "green-pill") {
     return (
       <div
-        className={`badge-shimmer mb-3 inline-flex items-center gap-2 rounded-full bg-green-badge px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow-sm ${
-          align === "center" ? "mx-auto" : ""
-        }`}
+        className={`badge-shimmer mb-3 inline-flex items-center gap-2 rounded-full bg-green-badge px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow-sm ${alignMarginClass}`}
       >
         <span aria-hidden="true" className="text-[var(--gold)]">
           ✦
@@ -37,9 +42,7 @@ export function SectionEyebrow({
 
   return (
     <div
-      className={`mb-3 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold uppercase tracking-wider ${toneClasses} ${
-        align === "center" ? "mx-auto" : ""
-      }`}
+      className={`mb-3 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold uppercase tracking-wider ${toneClasses} ${alignMarginClass}`}
     >
       <span aria-hidden="true" className={starClass}>
         ✦

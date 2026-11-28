@@ -8,7 +8,7 @@ interface AnimatedHeadingProps {
   eyebrow?: string;
   title: React.ReactNode;
   subtitle?: React.ReactNode;
-  align?: "left" | "center";
+  align?: "left" | "center" | "center-lg-left";
   tone?: "light" | "dark" | "green-pill";
   as?: "h1" | "h2";
   id?: string;
@@ -71,6 +71,25 @@ export function AnimatedHeading({
   underlineVariant = "brush",
 }: AnimatedHeadingProps) {
   const isCenter = align === "center";
+  const textAlignClass =
+    align === "center"
+      ? "text-center"
+      : align === "center-lg-left"
+        ? "text-center lg:text-left"
+        : "text-left";
+  const centerMarginClass =
+    align === "center"
+      ? "mx-auto"
+      : align === "center-lg-left"
+        ? "mx-auto lg:mx-0"
+        : "";
+  const barAlignClass =
+    align === "center"
+      ? "mx-auto origin-center"
+      : align === "center-lg-left"
+        ? "mx-auto origin-center lg:mx-0 lg:origin-left"
+        : "origin-left";
+
   const headingColor = tone === "dark" ? "text-white" : "text-[var(--ink)]";
   const subColor = tone === "dark" ? "text-slate-200" : "text-[var(--text)]";
   const HeadingTag = as;
@@ -80,7 +99,7 @@ export function AnimatedHeading({
       : `heading-section mt-2 font-bold ${headingColor}`;
 
   return (
-    <div className={isCenter ? "text-center" : "text-left"}>
+    <div className={textAlignClass}>
       {eyebrow && (
         <m.div
           initial={false}
@@ -102,7 +121,7 @@ export function AnimatedHeading({
       {underlineVariant === "brush" ? (
         <HandDrawnUnderline
           color={tone === "dark" ? "#C9A227" : "#B3263A"}
-          className={`mt-2.5 ${isCenter ? "mx-auto" : ""}`}
+          className={`mt-2.5 ${centerMarginClass}`}
         />
       ) : (
         <m.span
@@ -111,16 +130,14 @@ export function AnimatedHeading({
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className={`mt-3 block h-1 w-16 rounded-full bg-gradient-to-r from-[var(--red-600)] via-[var(--gold)] to-[var(--green-600)] ${
-            isCenter ? "mx-auto origin-center" : "origin-left"
-          }`}
+          className={`mt-3 block h-1 w-16 rounded-full bg-gradient-to-r from-[var(--red-600)] via-[var(--gold)] to-[var(--green-600)] ${barAlignClass}`}
         />
       )}
 
       {subtitle && (
         <p
           className={`mt-3.5 max-w-2xl text-base leading-relaxed ${subColor} ${
-            isCenter ? "mx-auto" : ""
+            isCenter ? "mx-auto" : align === "center-lg-left" ? "mx-auto lg:mx-0" : ""
           }`}
         >
           {subtitle}

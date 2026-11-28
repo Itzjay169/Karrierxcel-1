@@ -78,7 +78,7 @@ function ChannelCard3D({
           ref={cardRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          className="preserve-3d relative flex h-full items-start gap-4 overflow-hidden rounded-2xl border border-[var(--border)] bg-white/95 p-4.5 shadow-sm backdrop-blur-xs transition-[transform,box-shadow,border-color] duration-200 ease-out hover:border-[var(--green-600)]/40 hover:shadow-lg active:scale-[0.985] sm:p-5"
+          className="preserve-3d relative flex h-full flex-col items-start gap-3 overflow-hidden rounded-2xl border border-[var(--border)] bg-white/95 p-3.5 shadow-sm backdrop-blur-xs transition-[transform,box-shadow,border-color] duration-200 ease-out hover:border-[var(--green-600)]/40 hover:shadow-lg active:scale-[0.985] sm:flex-row sm:gap-4 sm:p-5"
         >
           <div
             ref={spotRef}
@@ -87,7 +87,7 @@ function ChannelCard3D({
           />
 
           {/* 3D Extruded Tile Asset with graceful icon fallback */}
-          <div className="translate-z-24 relative h-14 w-14 shrink-0 transition-transform duration-200 group-hover:scale-105">
+          <div className="translate-z-24 relative h-11 w-11 shrink-0 transition-transform duration-200 group-hover:scale-105 sm:h-14 sm:w-14">
             {imgError ? (
               <div
                 style={{ backgroundColor: channel.accentHex }}
@@ -109,14 +109,14 @@ function ChannelCard3D({
             )}
           </div>
 
-          <div className="translate-z-12 relative min-w-0 flex-1">
-            <h3 className="text-base font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--green-700)]">
+          <div className="translate-z-12 relative w-full min-w-0 flex-1">
+            <h3 className="text-sm font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--green-700)] sm:text-base">
               {channel.title}
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-[var(--text)] sm:text-sm">
               {channel.description}
             </p>
-            <span className="mt-2.5 inline-block rounded-full border border-[var(--green-100)] bg-[var(--green-100)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--green-700)]">
+            <span className="mt-2.5 inline-block max-w-full rounded-full border border-[var(--green-100)] bg-[var(--green-100)] px-2.5 py-0.5 text-[10px] font-semibold leading-snug text-[var(--green-700)] sm:text-[11px]">
               {channel.coverageTag}
             </span>
           </div>
@@ -199,9 +199,9 @@ export function MarketingChannelsHub() {
             ))}
           </svg>
 
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-5">
+          <div className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 lg:grid-cols-12 lg:items-center lg:gap-5">
             {/* Mobile Center Hub Top Placement (hidden on desktop) */}
-            <div className="flex flex-col items-center lg:hidden">
+            <div className="col-span-full flex flex-col items-center lg:hidden">
               <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-[var(--border)] bg-white p-5 shadow-xl">
                 <div
                   aria-hidden="true"
@@ -228,8 +228,8 @@ export function MarketingChannelsHub() {
               />
             </div>
 
-            {/* Left Column Cards (Google Ads, Meta Ads, Instagram) */}
-            <div className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 lg:col-span-4 lg:grid-cols-1 lg:gap-5">
+            {/* Left Column Cards (Google Ads, Meta Ads, Instagram): flows in unified 2-col grid on mobile, 4-col stack on lg+ */}
+            <div className="contents lg:col-span-4 lg:flex lg:flex-col lg:gap-5">
               {leftChannels.map((ch, idx) => (
                 <ChannelCard3D key={ch.key} channel={ch} delayMs={idx * 65} />
               ))}
@@ -277,7 +277,7 @@ export function MarketingChannelsHub() {
             </div>
 
             {/* Right Column Cards (YouTube, WhatsApp, SEO) */}
-            <div className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 lg:col-span-4 lg:grid-cols-1 lg:gap-5">
+            <div className="contents lg:col-span-4 lg:flex lg:flex-col lg:gap-5">
               {rightChannels.map((ch, idx) => (
                 <ChannelCard3D key={ch.key} channel={ch} delayMs={(idx + 3) * 65} />
               ))}

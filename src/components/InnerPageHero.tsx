@@ -33,29 +33,17 @@ export function InnerPageHero({
       />
 
       <div className="relative mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:px-8">
-        <div className="max-w-2xl text-center lg:text-left">
-          <div className="hidden lg:block">
-            <AnimatedHeading
-              as="h1"
-              eyebrow={eyebrow}
-              title={title}
-              tone="green-pill"
-              align="left"
-              underlineVariant="brush"
-            />
-          </div>
-          <div className="lg:hidden">
-            <AnimatedHeading
-              as="h1"
-              eyebrow={eyebrow}
-              title={title}
-              tone="green-pill"
-              align="center"
-              underlineVariant="brush"
-            />
-          </div>
+        <div className="max-w-2xl">
+          <AnimatedHeading
+            as="h1"
+            eyebrow={eyebrow}
+            title={title}
+            tone="green-pill"
+            align="center-lg-left"
+            underlineVariant="brush"
+          />
 
-          <p className="mt-5 border-l-3 border-[var(--green-600)] pl-4 text-left text-base leading-relaxed text-[var(--text)] sm:text-lg">
+          <p className="mt-5 border-l-[3px] border-[var(--green-600)] pl-4 text-left text-base leading-relaxed text-[var(--text)] sm:text-lg">
             {subtitle}
           </p>
         </div>
