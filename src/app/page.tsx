@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
-  ChevronRight,
   Mail,
   MapPin,
   Phone,
@@ -21,7 +20,7 @@ import { MarketingChannelsHub } from "@/components/MarketingChannelsHub";
 import { MotionReveal } from "@/components/MotionReveal";
 import { ParticleCanvas } from "@/components/ParticleCanvas";
 import { QuoteForm } from "@/components/QuoteForm";
-import { ServiceImage } from "@/components/ServiceImage";
+import { HomeServicesGrid } from "@/components/HomeServicesGrid";
 import { TiltCard3D } from "@/components/TiltCard3D";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { WhyChooseUsSection } from "@/components/WhyChooseUsSection";
@@ -34,7 +33,6 @@ import {
   CTA_BAND,
   SITE_CONFIG,
 } from "@/data/content";
-import { MAIN_SERVICE_CATEGORIES } from "@/data/services";
 
 const PILLAR_ICON_MAP = {
   target: Target,
@@ -90,8 +88,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===================== SERVICES (6 Main Categories) ===================== */}
-      <section id="services" className="bg-white py-16 lg:py-20">
+      {/* ===================== SERVICES (6 Main Categories — Side-wise Mobile Track / Responsive Grid) ===================== */}
+      <section id="services" className="overflow-x-clip bg-white py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <AnimatedHeading
             eyebrow="Our Services"
@@ -106,84 +104,7 @@ export default function HomePage() {
             subtitle="From social media marketing and paid ads to website development, design, SEO, and automation — tailored digital solutions under one roof."
           />
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {MAIN_SERVICE_CATEGORIES.map((cat, idx) => {
-              const CatIcon = cat.icon;
-              return (
-                <MotionReveal
-                  key={cat.key}
-                  delayMs={(idx % 3) * 60}
-                  className="h-full"
-                >
-                  <TiltCard3D className="h-full rounded-2xl">
-                    <article className="group card-hover-lift flex h-full flex-col rounded-2xl border border-[var(--border)] bg-white p-5 shadow-xs hover:border-[var(--green-100)] hover:shadow-lg">
-                      <div className="relative mb-4 aspect-[3/4] max-h-[380px] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] sm:max-h-[420px] lg:max-h-none">
-                        <ServiceImage
-                          src={cat.image}
-                          alt={cat.imageAlt}
-                          categoryKey={cat.key}
-                          eager={idx < 3}
-                          sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 48px), 360px"
-                          className="transition-transform duration-300 group-hover:scale-[1.03]"
-                        />
-                        <span
-                          className="absolute bottom-3 left-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--green-100)] bg-white/95 text-[var(--green-700)] shadow-sm transition-all duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-600)] group-hover:text-white"
-                          aria-hidden="true"
-                        >
-                          <CatIcon className="h-5 w-5" />
-                        </span>
-                        <Link
-                          href={`/services?category=${cat.key}#${cat.key}`}
-                          aria-label={`View all services in ${cat.label}`}
-                          className="btn-press absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--red-600)] text-white shadow-sm hover:bg-[var(--red-700)]"
-                        >
-                          <ArrowRight
-                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                            aria-hidden="true"
-                          />
-                        </Link>
-                      </div>
-
-                      <h3 className="text-lg font-bold text-[var(--ink)]">
-                        {cat.label}
-                      </h3>
-                      <span
-                        className="mt-2 h-0.5 w-8 rounded-full bg-gradient-to-r from-[var(--red-600)] to-[var(--green-600)] transition-all duration-200 group-hover:w-12"
-                        aria-hidden="true"
-                      />
-                      <p className="mt-2.5 text-sm leading-relaxed text-[var(--text)]">
-                        {cat.homeDescription}
-                      </p>
-                      <ul className="mt-3.5 flex-1 space-y-2 border-t border-[var(--border)] pt-3">
-                        {cat.exampleServices.map((svcName) => (
-                          <li
-                            key={svcName}
-                            className="flex items-start gap-2 text-sm text-[var(--text)]"
-                          >
-                            <CheckCircle2
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--green-600)]"
-                              aria-hidden="true"
-                            />
-                            <span>{svcName}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <Link
-                        href={`/services?category=${cat.key}#${cat.key}`}
-                        className="link-underline-slide mt-5 inline-flex w-fit items-center gap-1.5 py-1 text-sm font-semibold text-[var(--red-700)] transition-colors hover:text-[var(--red-600)]"
-                      >
-                        <span>View all</span>
-                        <ChevronRight
-                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </article>
-                  </TiltCard3D>
-                </MotionReveal>
-              );
-            })}
-          </div>
+          <HomeServicesGrid />
 
           <div className="mt-10 text-center">
             <Link
@@ -210,8 +131,8 @@ export default function HomePage() {
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                 {[
-                  "40 Digital Services",
-                  "7 Specialized Categories",
+                  "15 Digital Services",
+                  "6 Specialized Categories",
                   "Transparent Delivery",
                 ].map((badge) => (
                   <span
@@ -291,21 +212,21 @@ export default function HomePage() {
       </section>
 
       {/* ===================== WHAT WE STAND FOR (Pillars, Ivory) ===================== */}
-      <section className="bg-[var(--ivory)] py-16 lg:py-20">
+      <section className="bg-[var(--ivory)] py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <AnimatedHeading
             eyebrow="What We Stand For"
             title="The Four Pillars of KarrierXcel"
           />
 
-          <div className="mt-12 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:items-center lg:gap-6">
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-4 min-[480px]:grid-cols-2 sm:mt-12 sm:gap-5 lg:grid-cols-3 lg:items-center lg:gap-6">
             <div className="contents lg:block lg:space-y-6">
               {PILLARS.slice(0, 2).map((pillar) => {
                 const Icon = PILLAR_ICON_MAP[pillar.iconName];
                 return (
                   <MotionReveal key={pillar.title} className="h-full lg:h-auto">
                     <TiltCard3D className="h-full rounded-2xl lg:h-auto">
-                      <div className="group card-hover-lift flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs hover:border-[var(--green-100)] hover:shadow-md lg:items-start lg:text-left">
+                      <div className="group card-hover-lift flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-5 text-center shadow-xs hover:border-[var(--green-100)] hover:shadow-md sm:p-6 lg:items-start lg:text-left">
                         <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--green-100)] text-[var(--green-700)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
                           <Icon className="h-6 w-6" aria-hidden="true" />
                         </span>
@@ -323,7 +244,7 @@ export default function HomePage() {
             </div>
 
             {/* Central Logo Emblem */}
-            <MotionReveal className="order-first sm:col-span-2 lg:order-none lg:col-span-1">
+            <MotionReveal className="order-first min-[480px]:col-span-2 lg:order-none lg:col-span-1">
               <TiltCard3D tiltMaxDeg={4} className="mx-auto max-w-xs rounded-3xl">
                 <div className="flex flex-col items-center justify-center rounded-3xl border border-[var(--green-100)] bg-white p-6 text-center shadow-md sm:p-8">
                   <div className="flex h-24 w-24 items-center justify-center rounded-2xl bg-[var(--cool-grey)] p-3.5 sm:h-28 sm:w-28 sm:p-4">
@@ -412,9 +333,9 @@ export default function HomePage() {
       </section>
 
       {/* ===================== CONTACT QUICK BRIEF (Ivory) ===================== */}
-      <section className="bg-[var(--ivory)] py-16 lg:py-20">
+      <section className="bg-[var(--ivory)] py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
             <div>
               <AnimatedHeading
                 eyebrow="Contact Us"
@@ -456,7 +377,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-[var(--border)] bg-white p-6 shadow-sm sm:p-7">
+            <div className="rounded-3xl border border-[var(--border)] bg-white p-4 shadow-sm sm:p-7">
               <QuoteForm source="home-brief" />
             </div>
           </div>

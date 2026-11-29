@@ -12,7 +12,7 @@ import { ServicesCta } from "./ServicesCta";
 export const metadata: Metadata = {
   title: "Services — Social Media, Paid Ads, Web Development, SEO & Automation",
   description:
-    "Explore all 40 digital services across 7 categories at KarrierXcel — Social Media Marketing, Paid Advertising, Website Development, Graphic Design & Video Editing, SEO, and Automation.",
+    "Explore all 15 digital services across 6 categories at KarrierXcel — Social Media Marketing, Paid Advertising, Website Development, Graphic Design & Video Editing, SEO, and Automation.",
   alternates: {
     canonical: `${SITE_CONFIG.siteUrl}/services`,
   },

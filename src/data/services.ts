@@ -1,11 +1,8 @@
 /**
- * Single source of truth for all 40 KarrierXcel services across 7 categories.
+ * Single source of truth for all 15 KarrierXcel services across 6 categories.
  * Every consumer — Services page, individual /services/[slug] pages, Home section,
  * Footer, Quote form dropdown, Zod server validation, sitemap, and JSON-LD —
  * imports from this file so nothing goes out of sync.
- *
- * NOTE (needs client review): All generated service descriptions, category
- * intros, and included bullet points below are drafted for client sign-off.
  */
 
 import type { LucideIcon } from "lucide-react";
@@ -15,38 +12,19 @@ import {
   BookOpen,
   Bot,
   Brush,
-  Cpu,
   FileText,
   Film,
-  Filter,
-  Globe,
-  ImageIcon,
-  Layers,
   Layout,
-  Link2,
-  Mail,
-  MapPin,
   Megaphone,
   MessageSquare,
   MonitorSmartphone,
   Palette,
-  PenTool,
   PlayCircle,
-  Plug,
-  RotateCcw,
-  Scissors,
   Search,
   Share2,
-  Shield,
   ShoppingCart,
-  Store,
   Target,
-  ThumbsUp,
-  TrendingUp,
-  UserCheck,
   Users,
-  Video,
-  Wrench,
   Zap,
 } from "lucide-react";
 
@@ -60,68 +38,60 @@ export type ServiceCategoryKey =
   | "website-development"
   | "graphic-design-video"
   | "seo-online-marketing"
-  | "automation-lead-management"
-  | "additional-services";
+  | "automation-lead-management";
 
 interface ServiceCategory {
   key: ServiceCategoryKey;
   label: string;
-  /** One-line intro for the category — needs client review */
   intro: string;
-  /** Short card summary for Home category grid — needs client review */
   homeDescription: string;
   icon: LucideIcon;
-  /** Local WebP category visual artwork */
   image: string;
   imageAlt: string;
-  /** Example services shown on Home cards (3 titles from this category) */
-  exampleServices: [string, string, string];
-  /** True for the 6 main categories featured on Home */
+  exampleServices: string[];
   featuredOnHome: boolean;
 }
 
 export interface ServiceItem {
-  /** Unique numeric id (1–40) */
+  /** Unique numeric id (1–15) */
   id: number;
-  /** URL-safe slug (e.g. instagram-account-management) */
+  /** URL-safe slug (e.g. facebook-instagram-ads-management) */
   slug: string;
-  /** Exact service name as specified by the client */
+  /** Exact service name */
   title: string;
   /** Parent category key */
   categoryKey: ServiceCategoryKey;
   /** Human-readable category label */
   categoryLabel: string;
-  /** 1–2 sentence benefit-focused description — needs client review */
+  /** 1–2 sentence benefit-focused description */
   description: string;
-  /** 3 short bullet points of what is included — needs client review */
+  /** 3 concise deliverables shown on cards and detail pages */
   bullets: [string, string, string];
   /** lucide-react icon component */
   icon: LucideIcon;
-  /** Category illustration path */
+  /** Service poster illustration path */
   image: string;
   imageAlt: string;
 }
 
 /* ------------------------------------------------------------------ */
-/*  Categories (7: 6 main + Additional Services)                       */
+/*  Categories (6 Featured Categories)                                 */
 /* ------------------------------------------------------------------ */
 
-// needs client review — generated category copy
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     key: "social-media-marketing",
     label: "Social Media Marketing",
     intro:
-      "Build a consistent, engaging brand presence across your social channels with structured content and community management.",
+      "Build a consistent, engaging brand presence across social feeds and YouTube with structured content and community management.",
     homeDescription:
-      "Consistent social media management, custom post design, Reels creation, and tailored growth strategies.",
+      "Full social media account management, audience engagement, and end-to-end YouTube channel growth.",
     icon: Share2,
     image: servicesImagesManifest.categories["social-media-marketing"],
     imageAlt: "Social Media Marketing",
     exampleServices: [
-      "Facebook Page Management",
-      "Instagram Account Management",
-      "Reels Creation & Editing",
+      "Social Media Management",
+      "YouTube Channel Management",
     ],
     featuredOnHome: true,
   },
@@ -129,16 +99,16 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     key: "paid-advertising",
     label: "Paid Advertising Services",
     intro:
-      "Reach your target audience through structured paid campaigns across Meta, Google Search, Display, and YouTube.",
+      "Capture ready-to-buy prospects through targeted campaigns across Facebook, Instagram, Google Ads, and conversion lead funnels.",
     homeDescription:
-      "Targeted Meta lead ads, Google Search & Display campaigns, YouTube video ads, and remarketing.",
+      "Targeted Meta & Google Ads management paired with dedicated lead generation systems.",
     icon: Target,
     image: servicesImagesManifest.categories["paid-advertising"],
     imageAlt: "Paid Advertising Services",
     exampleServices: [
-      "Facebook Ads Setup & Management",
-      "Google Search Ads",
-      "Retargeting & Remarketing Ads",
+      "Facebook & Instagram Ads Management",
+      "Google Ads Management",
+      "Lead Generation Services",
     ],
     featuredOnHome: true,
   },
@@ -146,14 +116,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     key: "website-development",
     label: "Website & Development",
     intro:
-      "Create fast, mobile-responsive websites, high-converting landing pages, and scalable e-commerce storefronts.",
+      "Create fast, mobile-responsive websites, scalable online stores, and high-converting campaign landing pages.",
     homeDescription:
-      "Responsive business sites, WordPress builds, e-commerce stores, landing pages, and ongoing care.",
+      "Responsive business websites, full-featured e-commerce stores, and conversion-focused landing pages.",
     icon: MonitorSmartphone,
     image: servicesImagesManifest.categories["website-development"],
     imageAlt: "Website & Development",
     exampleServices: [
-      "Business Website Design",
+      "Website Design & Development",
       "E-commerce Website Development",
       "Landing Page Design",
     ],
@@ -163,16 +133,15 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     key: "graphic-design-video",
     label: "Graphic Design & Video Editing",
     intro:
-      "Communicate your brand clearly with cohesive visual identity, social banners, Canva assets, and short-form video edits.",
+      "Communicate your brand clearly with cohesive visual designs, Canva templates, and scroll-stopping Reels edits.",
     homeDescription:
-      "Logo & brand identity kits, Canva templates, banners, promotional videos, and Reels/Shorts editing.",
+      "Custom brand graphics, editable Canva assets, promotional videos, and short-form Reels creation.",
     icon: Palette,
     image: servicesImagesManifest.categories["graphic-design-video"],
     imageAlt: "Graphic Design & Video Editing",
     exampleServices: [
-      "Logo Design & Branding",
-      "Social Media Banner Design",
-      "Promotional Video Editing",
+      "Graphic Design & Canva Design",
+      "Video Editing & Reels Creation",
     ],
     featuredOnHome: true,
   },
@@ -180,16 +149,16 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     key: "seo-online-marketing",
     label: "SEO & Online Marketing",
     intro:
-      "Strengthen your organic visibility on search engines, Google Maps, YouTube, and content-driven channels.",
+      "Strengthen your organic visibility on Google Search, Google Maps, and authority content marketing channels.",
     homeDescription:
-      "On-page & technical SEO, local map listings, Google Business Profile care, YouTube SEO, and content.",
+      "Technical & on-page SEO, Google Business Profile optimization, and lead-focused content marketing.",
     icon: Search,
     image: servicesImagesManifest.categories["seo-online-marketing"],
     imageAlt: "SEO & Online Marketing",
     exampleServices: [
-      "Search Engine Optimization (SEO)",
-      "Local SEO",
+      "SEO (Search Engine Optimization)",
       "Google Business Profile Management",
+      "Content Marketing",
     ],
     featuredOnHome: true,
   },
@@ -197,35 +166,17 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     key: "automation-lead-management",
     label: "Automation & Lead Management",
     intro:
-      "Capture, organize, and follow up on customer enquiries automatically through WhatsApp, CRM workflows, and email funnels.",
+      "Capture, qualify, and follow up on customer enquiries automatically through WhatsApp Business and AI-powered chatbots.",
     homeDescription:
-      "WhatsApp Business API & automation, CRM setup, email campaigns, funnels, and lead follow-ups.",
+      "Automated WhatsApp reply flows, interactive catalogs, and smart AI chatbot lead workflows.",
     icon: Zap,
     image: servicesImagesManifest.categories["automation-lead-management"],
     imageAlt: "Automation & Lead Management",
     exampleServices: [
       "WhatsApp Business Automation",
-      "CRM & Lead Management",
-      "Email Marketing",
+      "AI Chatbot & Marketing Automation",
     ],
     featuredOnHome: true,
-  },
-  {
-    key: "additional-services",
-    label: "Additional Services",
-    intro:
-      "Expand your digital toolkit with AI chatbots, marketing automation, creator collaborations, affiliate setup, and reputation care.",
-    homeDescription:
-      "AI chatbots, marketing automation, e-commerce marketing, influencer & affiliate programs, and ORM.",
-    icon: Layers,
-    image: servicesImagesManifest.categories["additional-services"],
-    imageAlt: "Additional Services",
-    exampleServices: [
-      "AI Chatbot Development",
-      "Influencer Marketing",
-      "Online Reputation Management",
-    ],
-    featuredOnHome: false,
   },
 ];
 
@@ -234,7 +185,7 @@ const CATEGORY_MAP = new Map<ServiceCategoryKey, ServiceCategory>(
 );
 
 /* ------------------------------------------------------------------ */
-/*  All 40 Services (needs client review on descriptions & bullets)    */
+/*  All 15 Official Services (Ordered to Match Client Spec)            */
 /* ------------------------------------------------------------------ */
 
 interface RawServiceDef {
@@ -247,580 +198,216 @@ interface RawServiceDef {
   icon: LucideIcon;
 }
 
-// needs client review — all generated descriptions & bullets
 const RAW_SERVICES: RawServiceDef[] = [
-  /* ── 1. Social Media Marketing (6) ── */
   {
     id: 1,
-    slug: "facebook-page-management",
-    title: "Facebook Page Management",
-    categoryKey: "social-media-marketing",
+    slug: "facebook-instagram-ads-management",
+    title: "Facebook & Instagram Ads Management",
+    categoryKey: "paid-advertising",
     description:
-      "Keep your Facebook business page active and informative with structured publishing, audience engagement, and clear monthly summaries.",
+      "Grow your business with structured Meta ad campaigns combining pixel tracking, audience testing, high-converting creatives, and clear monthly reports.",
     bullets: [
-      "Monthly content calendar & scheduling",
-      "Comment and inbox moderation support",
-      "Monthly page activity & reach summary",
+      "Campaign setup & conversion pixel tracking",
+      "Audience targeting, creatives & A/B tests",
+      "Budget optimization & monthly performance reports",
     ],
-    icon: ThumbsUp,
+    icon: Megaphone,
   },
   {
     id: 2,
-    slug: "instagram-account-management",
-    title: "Instagram Account Management",
-    categoryKey: "social-media-marketing",
-    description:
-      "Build a cohesive Instagram presence with organised grid planning, Stories, hashtag research, and responsive community engagement.",
-    bullets: [
-      "Profile bio, highlights & grid alignment",
-      "Consistent feed posts & Story workflows",
-      "Relevant hashtag sets & audience engagement",
-    ],
-    icon: Megaphone,
-  },
-  {
-    id: 3,
-    slug: "social-media-content-creation",
-    title: "Social Media Content Creation",
-    categoryKey: "social-media-marketing",
-    description:
-      "Receive original copy, carousels, and visual concepts tailored to your brand voice and formatted for the platforms your audience uses.",
-    bullets: [
-      "Platform-adapted captions & messaging hooks",
-      "Carousel & educational post frameworks",
-      "Cross-channel content repurposing",
-    ],
-    icon: BookOpen,
-  },
-  {
-    id: 4,
-    slug: "social-media-post-design",
-    title: "Social Media Post Design",
-    categoryKey: "social-media-marketing",
-    description:
-      "Communicate offers, updates, and brand stories with clean, consistent graphics sized properly for feeds, Stories, and covers.",
-    bullets: [
-      "Reusable templates matching brand guidelines",
-      "Launch, offer & announcement creatives",
-      "Sized deliverables for feed & Story formats",
-    ],
-    icon: ImageIcon,
-  },
-  {
-    id: 5,
-    slug: "reels-creation-editing",
-    title: "Reels Creation & Editing",
-    categoryKey: "social-media-marketing",
-    description:
-      "Turn raw clips or product footage into engaging vertical short-form videos structured for Instagram Reels and Facebook.",
-    bullets: [
-      "Hook ideation & short-form structuring",
-      "Paced cuts, captions & audio syncing",
-      "Clean cover thumbnails ready to publish",
-    ],
-    icon: Film,
-  },
-  {
-    id: 6,
-    slug: "social-media-growth-strategy",
-    title: "Social Media Growth Strategy",
-    categoryKey: "social-media-marketing",
-    description:
-      "Follow a practical, goal-oriented roadmap that defines your content pillars, posting cadence, and audience engagement priorities.",
-    bullets: [
-      "Audience & competitor landscape review",
-      "Clear content pillars & publishing cadence",
-      "Trackable metrics & strategy checkpoints",
-    ],
-    icon: TrendingUp,
-  },
-
-  /* ── 2. Paid Advertising Services (7) ── */
-  {
-    id: 7,
-    slug: "facebook-ads-setup-management",
-    title: "Facebook Ads Setup & Management",
+    slug: "lead-generation-services",
+    title: "Lead Generation Services",
     categoryKey: "paid-advertising",
     description:
-      "Plan, configure, and monitor targeted Facebook ad campaigns with structured audience segmentation and creative testing.",
+      "Fill your pipeline with qualified enquiries through custom lead forms, focused landing funnels, and prompt CRM/WhatsApp routing.",
     bullets: [
-      "Campaign architecture & audience targeting",
-      "Ad copy, creative variants & A/B testing",
-      "Ongoing monitoring & performance reporting",
-    ],
-    icon: ThumbsUp,
-  },
-  {
-    id: 8,
-    slug: "instagram-ads-management",
-    title: "Instagram Ads Management",
-    categoryKey: "paid-advertising",
-    description:
-      "Connect with relevant audiences across Instagram Feed, Stories, and Reels using visual ad formats and disciplined conversion tracking.",
-    bullets: [
-      "Story, Reels & Feed ad placements",
-      "Creative iteration & audience refinement",
-      "Pixel/event tracking & clear cost breakdowns",
-    ],
-    icon: Megaphone,
-  },
-  {
-    id: 9,
-    slug: "meta-lead-generation-ads",
-    title: "Meta Lead Generation Ads",
-    categoryKey: "paid-advertising",
-    description:
-      "Collect structured enquiries directly within Facebook and Instagram using mobile-friendly instant lead forms synced to your workflow.",
-    bullets: [
-      "Friction-light Instant Form configuration",
-      "Qualification questions to improve lead fit",
-      "Sheet or CRM sync for fast team follow-up",
+      "Instant lead forms & conversion landing pages",
+      "Lead qualification questions to lower cost per lead",
+      "CRM & WhatsApp follow-up workflow integration",
     ],
     icon: Users,
   },
   {
-    id: 10,
-    slug: "google-search-ads",
-    title: "Google Search Ads",
-    categoryKey: "paid-advertising",
+    id: 3,
+    slug: "social-media-management",
+    title: "Social Media Management",
+    categoryKey: "social-media-marketing",
     description:
-      "Reach prospective customers actively searching for your products or services on Google with structured keyword and ad-copy campaigns.",
+      "Build a consistent, memorable social presence with organized content calendars, community engagement, profile optimization, and reach summaries.",
     bullets: [
-      "High-intent keyword & negative keyword setup",
-      "Responsive search ads & call/sitelink assets",
-      "Conversion tracking & bid monitoring",
+      "Monthly content planning & scheduled posting",
+      "Profile optimization & community engagement",
+      "Clear monthly reach & activity reporting",
     ],
-    icon: Search,
+    icon: Share2,
   },
   {
-    id: 11,
-    slug: "google-display-ads",
-    title: "Google Display Ads",
-    categoryKey: "paid-advertising",
-    description:
-      "Build consistent brand visibility across websites, news portals, and apps in the Google Display Network with clean responsive creatives.",
-    bullets: [
-      "Multi-size responsive & static banner sets",
-      "Topic, affinity & placement targeting controls",
-      "Placement exclusions & reach reporting",
-    ],
-    icon: Globe,
-  },
-  {
-    id: 12,
-    slug: "youtube-ads",
-    title: "YouTube Ads",
-    categoryKey: "paid-advertising",
-    description:
-      "Put your video message in front of relevant viewers through skippable in-stream, in-feed, and awareness campaigns on YouTube.",
-    bullets: [
-      "In-stream & in-feed format configuration",
-      "Interest, keyword & channel targeting",
-      "View-rate & call-to-action performance tracking",
-    ],
-    icon: PlayCircle,
-  },
-  {
-    id: 13,
-    slug: "retargeting-remarketing-ads",
-    title: "Retargeting & Remarketing Ads",
-    categoryKey: "paid-advertising",
-    description:
-      "Stay top-of-mind with people who already visited your website or engaged with your page through sequenced reminder campaigns.",
-    bullets: [
-      "Pixel & remarketing audience segment setup",
-      "Tailored messaging for warm prospects",
-      "Frequency controls & multi-platform delivery",
-    ],
-    icon: RotateCcw,
-  },
-
-  /* ── 3. Website & Development (5) ── */
-  {
-    id: 14,
-    slug: "business-website-design",
-    title: "Business Website Design",
+    id: 4,
+    slug: "website-design-development",
+    title: "Website Design & Development",
     categoryKey: "website-development",
     description:
-      "Present your company professionally with a mobile-responsive website designed around clear navigation, fast loading, and enquiry capture.",
+      "Launch a modern, fast, mobile-responsive business website built around clear navigation, SEO structure, and instant enquiry capture.",
     bullets: [
-      "Custom mobile-responsive page layouts",
-      "Contact forms, WhatsApp & map integration",
-      "Clean on-page structure & speed hygiene",
+      "Custom mobile-responsive page design",
+      "Fast-loading, SEO-ready page architecture",
+      "Contact forms, WhatsApp button & ongoing support",
     ],
     icon: Layout,
   },
   {
-    id: 15,
-    slug: "ecommerce-website-development",
+    id: 5,
+    slug: "e-commerce-website-development",
     title: "E-commerce Website Development",
     categoryKey: "website-development",
     description:
-      "Build a dependable online store featuring organised product catalogues, smooth checkout flows, and standard payment gateway setup.",
+      "Launch a dependable online store built to sell 24/7 with structured product catalogs, mobile checkout UX, and secure payment gateways.",
     bullets: [
-      "Product catalogue, categories & filters",
-      "Payment gateway & shipping zone configuration",
-      "Order management & mobile checkout UX",
+      "Product catalog, collections & search filters",
+      "Secure payment gateway & shipping setup",
+      "Mobile-first checkout & inventory management",
     ],
     icon: ShoppingCart,
   },
   {
-    id: 16,
-    slug: "landing-page-design",
-    title: "Landing Page Design",
-    categoryKey: "website-development",
-    description:
-      "Launch focused single-page experiences crafted specifically for ad campaigns, service enquiries, or event registrations.",
-    bullets: [
-      "Focused copy hierarchy & clear CTAs",
-      "Lead form or WhatsApp click-through integration",
-      "Fast mobile load & analytics event hooks",
-    ],
-    icon: FileText,
-  },
-  {
-    id: 17,
-    slug: "wordpress-website-development",
-    title: "WordPress Website Development",
-    categoryKey: "website-development",
-    description:
-      "Get an adaptable WordPress website with an intuitive editing dashboard so your team can update pages and articles effortlessly.",
-    bullets: [
-      "Clean theme setup & custom page templates",
-      "Essential SEO, cache & security plugins",
-      "Admin walkthrough for easy content edits",
-    ],
-    icon: Layers,
-  },
-  {
-    id: 18,
-    slug: "website-redesign-maintenance",
-    title: "Website Redesign & Maintenance",
-    categoryKey: "website-development",
-    description:
-      "Modernize an outdated website layout, resolve mobile or speed issues, and keep plugins, backups, and security updates on schedule.",
-    bullets: [
-      "Visual refresh & mobile UX improvements",
-      "Scheduled updates, backups & health checks",
-      "Bug fixes, broken link cleanup & uptime care",
-    ],
-    icon: Wrench,
-  },
-
-  /* ── 4. Graphic Design & Video Editing (5) ── */
-  {
-    id: 19,
-    slug: "canva-graphic-design",
-    title: "Canva Graphic Design",
-    categoryKey: "graphic-design-video",
-    description:
-      "Receive clean, editable Canva templates and marketing graphics for social feeds, flyers, pitch decks, and brochures.",
-    bullets: [
-      "Editable Canva brand templates for your team",
-      "Flyers, brochures & presentation slides",
-      "Consistent typography & multi-format exports",
-    ],
-    icon: Brush,
-  },
-  {
-    id: 20,
-    slug: "logo-design-branding",
-    title: "Logo Design & Branding",
-    categoryKey: "graphic-design-video",
-    description:
-      "Establish a memorable visual identity with custom logo concepts, a defined colour palette, typography pairings, and usage basics.",
-    bullets: [
-      "Original logo concepts & revision rounds",
-      "Brand colour palette & font pairing guide",
-      "Print-ready vector & social icon exports",
-    ],
-    icon: PenTool,
-  },
-  {
-    id: 21,
-    slug: "social-media-banner-design",
-    title: "Social Media Banner Design",
-    categoryKey: "graphic-design-video",
-    description:
-      "Make a strong first impression on profile visitors with properly proportioned cover banners for Facebook, LinkedIn, and YouTube.",
-    bullets: [
-      "Exact safe-area sizing per social network",
-      "Promotional, seasonal & campaign headers",
-      "Desktop & mobile crop verification",
-    ],
-    icon: ImageIcon,
-  },
-  {
-    id: 22,
-    slug: "promotional-video-editing",
-    title: "Promotional Video Editing",
-    categoryKey: "graphic-design-video",
-    description:
-      "Turn product clips, testimonials, or brand footage into cohesive promo videos complete with clean pacing, titles, and balanced audio.",
-    bullets: [
-      "Story-paced cuts, transitions & colour balance",
-      "Brand lower thirds, titles & motion callouts",
-      "Licensed music sync & clean audio mix",
-    ],
-    icon: Video,
-  },
-  {
-    id: 23,
-    slug: "reels-shorts-editing",
-    title: "Reels & Shorts Editing",
-    categoryKey: "graphic-design-video",
-    description:
-      "Repurpose webinars, podcasts, or raw clips into dynamic vertical edits tailored for Instagram Reels and YouTube Shorts viewing.",
-    bullets: [
-      "Strong opening hooks & vertical framing",
-      "Engaging dynamic subtitles & visual B-roll",
-      "9:16 exports formatted for Reels & Shorts",
-    ],
-    icon: Scissors,
-  },
-
-  /* ── 5. SEO & Online Marketing (5) ── */
-  {
-    id: 24,
-    slug: "search-engine-optimization-seo",
-    title: "Search Engine Optimization (SEO)",
+    id: 6,
+    slug: "seo-search-engine-optimization",
+    title: "SEO (Search Engine Optimization)",
     categoryKey: "seo-online-marketing",
     description:
-      "Strengthen your website's search engine readiness through technical audits, keyword mapping, on-page improvements, and structured metadata.",
+      "Strengthen your website's organic visibility on Google through technical audits, keyword mapping, on-page optimization, and local SEO fixes.",
     bullets: [
-      "Technical crawl & site-health audit fixes",
-      "Keyword research & on-page tag optimisation",
+      "Technical crawl & site-health optimization",
+      "Keyword research & on-page metadata tuning",
       "Internal linking & Search Console tracking",
     ],
     icon: Search,
   },
   {
-    id: 25,
-    slug: "local-seo",
-    title: "Local SEO",
-    categoryKey: "seo-online-marketing",
+    id: 7,
+    slug: "google-ads-management",
+    title: "Google Ads Management",
+    categoryKey: "paid-advertising",
     description:
-      "Help customers in your city or service area discover you more easily on local search results and map listings.",
+      "Reach high-intent prospects across Google Search, Display, Shopping, and YouTube with disciplined keyword bidding and conversion tracking.",
     bullets: [
-      "City & neighbourhood keyword targeting",
-      "Consistent business name, address & phone citations",
-      "Local landing page & schema recommendations",
+      "Search, Display, Shopping & YouTube ad campaigns",
+      "High-intent keyword & negative keyword setup",
+      "Conversion tracking & transparent cost reporting",
     ],
-    icon: MapPin,
+    icon: Target,
   },
   {
-    id: 26,
-    slug: "google-business-profile-management",
-    title: "Google Business Profile Management",
-    categoryKey: "seo-online-marketing",
+    id: 8,
+    slug: "graphic-design-canva-design",
+    title: "Graphic Design & Canva Design",
+    categoryKey: "graphic-design-video",
     description:
-      "Keep your Google Business Profile complete, accurate, and active with updated categories, photos, posts, and timely review replies.",
+      "Stand out with cohesive marketing graphics including social posts, Stories, logos, banners, flyers, and editable brand-matched Canva templates.",
     bullets: [
-      "Profile setup, categories & services audit",
-      "Regular updates, photos & offer posts",
-      "Structured review monitoring & reply templates",
+      "Social media posts, Stories, logos & banners",
+      "Reusable brand-matched Canva templates",
+      "Print-ready exports & editable source files",
     ],
-    icon: BarChart3,
+    icon: Brush,
   },
   {
-    id: 27,
-    slug: "youtube-seo",
-    title: "YouTube SEO",
-    categoryKey: "seo-online-marketing",
+    id: 9,
+    slug: "video-editing-reels-creation",
+    title: "Video Editing & Reels Creation",
+    categoryKey: "graphic-design-video",
     description:
-      "Help your YouTube videos get discovered through keyword-aligned titles, structured descriptions, chapters, tags, and clear thumbnails.",
+      "Turn raw footage into engaging vertical Reels, Shorts, and promo videos complete with opening hooks, paced cuts, subtitles, and sound design.",
     bullets: [
-      "Topic & search-intent keyword research",
-      "Optimised titles, descriptions & video chapters",
-      "Playlist organisation & click-friendly thumbnails",
+      "Instagram Reels & YouTube Shorts editing",
+      "Dynamic captions, licensed music & motion polish",
+      "Promo & ad video cuts tailored for high retention",
     ],
-    icon: PlayCircle,
+    icon: Film,
   },
   {
-    id: 28,
-    slug: "content-marketing",
-    title: "Content Marketing",
-    categoryKey: "seo-online-marketing",
-    description:
-      "Attract and educate prospective customers through well-researched blog posts, service guides, newsletters, and downloadable resources.",
-    bullets: [
-      "Search-informed editorial calendar",
-      "Well-structured blog articles & resource pages",
-      "Topic clusters & engagement performance review",
-    ],
-    icon: BookOpen,
-  },
-
-  /* ── 6. Automation & Lead Management (6) ── */
-  {
-    id: 29,
+    id: 10,
     slug: "whatsapp-business-automation",
     title: "WhatsApp Business Automation",
     categoryKey: "automation-lead-management",
     description:
-      "Respond promptly to customer enquiries with structured WhatsApp Business greetings, quick-reply flows, labels, and product catalogues.",
+      "Respond instantly to customer enquiries 24/7 with structured WhatsApp Business greetings, interactive catalogs, chat labels, and reply flows.",
     bullets: [
-      "Business profile, hours & catalogue setup",
-      "Automated welcome & away reply flows",
-      "Organised chat labels & broadcast workflows",
+      "Instant auto-replies, welcome & away flows",
+      "Product catalog & structured quick-reply menus",
+      "Organised chat labels & lead follow-up routing",
     ],
     icon: MessageSquare,
   },
   {
-    id: 30,
-    slug: "crm-lead-management",
-    title: "CRM & Lead Management",
-    categoryKey: "automation-lead-management",
+    id: 11,
+    slug: "youtube-channel-management",
+    title: "YouTube Channel Management",
+    categoryKey: "social-media-marketing",
     description:
-      "Keep every enquiry organised in one central CRM pipeline with clear deal stages, assignee ownership, and follow-up reminders.",
+      "Turn your YouTube channel into a steady organic engine with complete channel branding, keyword-optimized titles/tags, custom thumbnails, and analytics.",
     bullets: [
-      "Pipeline stage design & CRM configuration",
-      "Automatic lead capture from website & ads",
-      "Activity views, tags & team task reminders",
+      "Channel setup, banners & branding optimization",
+      "SEO titles, descriptions, tags & thumbnails",
+      "Consistent upload scheduling & growth reports",
     ],
-    icon: Users,
+    icon: PlayCircle,
   },
   {
-    id: 31,
-    slug: "whatsapp-api-integration",
-    title: "WhatsApp API Integration",
-    categoryKey: "automation-lead-management",
+    id: 12,
+    slug: "content-marketing",
+    title: "Content Marketing",
+    categoryKey: "seo-online-marketing",
     description:
-      "Connect the official WhatsApp Business API to your forms, CRM, or e-commerce store for approved template alerts and multi-agent routing.",
+      "Attract, educate, and convert prospective buyers with search-informed blog articles, persuasive copywriting, and strategic content calendars.",
     bullets: [
-      "API onboarding & approved message templates",
-      "Webhook sync with website forms & stores",
-      "Automated order updates & multi-agent inbox",
+      "Editorial calendar & search-informed topics",
+      "SEO-focused blogs, service guides & copy",
+      "Lead-generating content assets & tracking",
     ],
-    icon: Plug,
+    icon: BookOpen,
   },
   {
-    id: 32,
-    slug: "email-marketing",
-    title: "Email Marketing",
-    categoryKey: "automation-lead-management",
+    id: 13,
+    slug: "landing-page-design",
+    title: "Landing Page Design",
+    categoryKey: "website-development",
     description:
-      "Stay connected with subscribers and past buyers through well-crafted newsletters, welcome sequences, and segmented email campaigns.",
+      "Launch fast, conversion-focused single-page experiences crafted specifically for paid ad campaigns, service enquiries, and lead capture.",
     bullets: [
-      "Subscriber list segmentation & hygiene",
-      "Responsive email templates & automated drips",
-      "Open, click & deliverability tracking",
+      "Conversion-focused section & CTA hierarchy",
+      "Compelling copywriting & mobile-first forms",
+      "Pixel/analytics tracking & lightning-fast loading",
     ],
-    icon: Mail,
+    icon: FileText,
   },
   {
-    id: 33,
-    slug: "marketing-funnel-setup",
-    title: "Marketing Funnel Setup",
-    categoryKey: "automation-lead-management",
+    id: 14,
+    slug: "google-business-profile-management",
+    title: "Google Business Profile Management",
+    categoryKey: "seo-online-marketing",
     description:
-      "Design a cohesive customer journey linking your ads, landing pages, lead forms, and nurture messages into one connected system.",
+      "Boost visibility on Google Maps and local search with profile verification, fresh photos and posts, review workflows, and call insights.",
     bullets: [
-      "Lead capture page & thank-you step design",
-      "Form-to-email & WhatsApp trigger wiring",
-      "Conversion pixel & step drop-off tracking",
+      "Profile setup, verification & category tuning",
+      "Regular posts, photos & service updates",
+      "Customer review replies & local call insights",
     ],
-    icon: Filter,
+    icon: BarChart3,
   },
   {
-    id: 34,
-    slug: "lead-follow-up-automation",
-    title: "Lead Follow-up Automation",
+    id: 15,
+    slug: "ai-chatbot-marketing-automation",
+    title: "AI Chatbot & Marketing Automation",
     categoryKey: "automation-lead-management",
     description:
-      "Ensure incoming enquiries receive prompt acknowledgement and scheduled reminders across WhatsApp and email without manual copy-pasting.",
+      "Let smart automation handle repetitive customer questions, capture bookings 24/7, trigger follow-ups across website and WhatsApp, and streamline workflows.",
     bullets: [
-      "Instant enquiry acknowledgement workflows",
-      "Scheduled multi-step nurture reminders",
-      "Sales-team notifications for warm replies",
-    ],
-    icon: Zap,
-  },
-
-  /* ── 7. Additional Services (6) ── */
-  {
-    id: 35,
-    slug: "ai-chatbot-development",
-    title: "AI Chatbot Development",
-    categoryKey: "additional-services",
-    description:
-      "Deploy a helpful website or messaging assistant that answers common FAQs, collects visitor contact details, and routes enquiries smoothly.",
-    bullets: [
-      "Custom FAQ & lead-qualification flows",
-      "Website widget or messaging channel setup",
-      "Clean human handoff & conversation logs",
+      "Website & WhatsApp AI assistant setup",
+      "Automated lead capture, qualification & bookings",
+      "Smart follow-up & AI campaign workflows",
     ],
     icon: Bot,
-  },
-  {
-    id: 36,
-    slug: "ai-marketing-automation",
-    title: "AI Marketing Automation",
-    categoryKey: "additional-services",
-    description:
-      "Streamline repetitive marketing tasks by combining AI drafting assistants, content scheduling workflows, and automated lead routing.",
-    bullets: [
-      "Content & campaign workflow automation",
-      "Enquiry tagging, enrichment & routing rules",
-      "Team prompt playbooks & tool integration",
-    ],
-    icon: Cpu,
-  },
-  {
-    id: 37,
-    slug: "ecommerce-marketing",
-    title: "E-commerce Marketing",
-    categoryKey: "additional-services",
-    description:
-      "Promote your online catalogue across shopping ads, dynamic remarketing, abandoned-cart reminders, and retention email flows.",
-    bullets: [
-      "Product feed & shopping campaign setup",
-      "Dynamic catalogue retargeting campaigns",
-      "Cart recovery & repeat-buyer email flows",
-    ],
-    icon: Store,
-  },
-  {
-    id: 38,
-    slug: "influencer-marketing",
-    title: "Influencer Marketing",
-    categoryKey: "additional-services",
-    description:
-      "Connect your brand with relevant regional or niche creators through structured creator shortlisting, briefing, and deliverable coordination.",
-    bullets: [
-      "Niche & regional creator discovery & vetting",
-      "Campaign briefs & deliverable coordination",
-      "Post tracking & reach/engagement summary",
-    ],
-    icon: UserCheck,
-  },
-  {
-    id: 39,
-    slug: "affiliate-marketing",
-    title: "Affiliate Marketing",
-    categoryKey: "additional-services",
-    description:
-      "Set up and manage a structured referral and affiliate programme with clean tracking links, commission rules, and partner onboarding assets.",
-    bullets: [
-      "Commission tiers & tracking link configuration",
-      "Partner onboarding kit & creative assets",
-      "Referral attribution & payout reporting",
-    ],
-    icon: Link2,
-  },
-  {
-    id: 40,
-    slug: "online-reputation-management",
-    title: "Online Reputation Management",
-    categoryKey: "additional-services",
-    description:
-      "Monitor brand mentions and public reviews, encourage satisfied customers to share feedback, and respond professionally across platforms.",
-    bullets: [
-      "Review & brand-mention monitoring workflow",
-      "Feedback collection link & card setup",
-      "Thoughtful, brand-safe review response guides",
-    ],
-    icon: Shield,
   },
 ];
 

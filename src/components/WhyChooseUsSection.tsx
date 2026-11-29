@@ -71,10 +71,10 @@ export function WhyChooseUsSection({
                     </span>
                     <div>
                       <p className="text-xs font-bold text-[var(--ink)] sm:text-sm">
-                        40+ Services
+                        15 Services
                       </p>
                       <p className="text-[10px] font-medium text-[var(--text)] sm:text-[11px]">
-                        7 Specialized Categories
+                        6 Specialized Categories
                       </p>
                     </div>
                   </div>
@@ -99,7 +99,7 @@ export function WhyChooseUsSection({
               const Icon = BENEFIT_ICONS[idx % BENEFIT_ICONS.length];
               return (
                 <MotionReveal key={b.title} delayMs={idx * 70}>
-                  <div className="group flex items-start gap-4 rounded-2xl border border-[var(--border)] bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--red-600)]/30 hover:shadow-md">
+                  <div className="group flex items-start gap-3.5 rounded-2xl border border-[var(--border)] bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--red-600)]/30 hover:shadow-md sm:gap-4 sm:p-5">
                     <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--navy-100)] text-[var(--navy)] transition-transform duration-200 group-hover:scale-110 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
@@ -118,13 +118,13 @@ export function WhyChooseUsSection({
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-4 sm:gap-4">
           {WHY_CHOOSE_US.statTiles.map((tile) => (
             <div
               key={tile.label}
-              className={`rounded-2xl p-5 text-center shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${tileBg}`}
+              className={`rounded-2xl p-4 text-center shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5 ${tileBg}`}
             >
-              <p className="text-2xl font-bold text-[var(--navy)]">
+              <p className="text-xl font-bold text-[var(--navy)] sm:text-2xl">
                 {tile.value}
               </p>
               <p className="mt-1 text-xs font-semibold text-[var(--text)]">

@@ -195,7 +195,7 @@ export default async function ServiceDetailPage({
                     className="inline-flex items-center gap-1 font-semibold text-[var(--red-700)] hover:underline"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                    All 40 Services
+                    All {SERVICES.length} Services
                   </Link>
                 </div>
               </div>

@@ -62,7 +62,7 @@ export function ProcessStepper() {
               aria-controls={`step-panel-${s.step}`}
               id={`step-tab-${s.step}`}
               onClick={() => setActiveStep(idx)}
-              className={`btn-press relative inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors duration-200 sm:min-h-[44px] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm ${
+              className={`btn-press relative inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors duration-200 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm ${
                 isActive
                   ? "bg-[var(--navy)] text-white shadow-md"
                   : isCompleted

@@ -144,7 +144,8 @@ export function Navbar() {
               alt={SITE_CONFIG.logo.alt}
               width={SITE_CONFIG.logo.width}
               height={SITE_CONFIG.logo.height}
-              priority
+              loading="eager"
+              fetchPriority="high"
               className="h-9 w-auto sm:h-12"
             />
           </Link>

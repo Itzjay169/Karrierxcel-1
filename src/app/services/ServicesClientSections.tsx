@@ -24,7 +24,7 @@ import {
 export type FilterKey = "all" | ServiceCategoryKey;
 
 const VALID_KEYS = new Set<string>(SERVICE_CATEGORIES.map((c) => c.key));
-const MOBILE_INITIAL_BATCH = 12;
+const MOBILE_INITIAL_BATCH = 10;
 
 function normalizeCategoryKey(value?: string | null): FilterKey {
   if (value && VALID_KEYS.has(value)) {
@@ -200,7 +200,7 @@ function ServiceCard({
     <TiltCard3D className="h-full rounded-2xl">
       <article
         id={service.slug}
-        className="group card-hover-lift flex h-full scroll-mt-40 flex-col rounded-2xl border border-[var(--border)] bg-white p-5 shadow-xs hover:border-[var(--navy-100)] hover:shadow-lg"
+        className="group card-hover-lift flex h-full scroll-mt-40 flex-col rounded-2xl border border-[var(--border)] bg-white p-4 shadow-xs hover:border-[var(--navy-100)] hover:shadow-lg sm:p-5"
       >
         {/* Top Responsive Portrait Poster Frame */}
         <div className="relative mb-4 aspect-[3/4] max-h-[380px] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] sm:max-h-[420px] lg:max-h-none">

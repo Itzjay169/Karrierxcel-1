@@ -166,7 +166,8 @@ export function HeroVisualStage() {
             alt="KarrierXcel crimson 3D rocket launch digital growth illustration"
             width={1200}
             height={896}
-            priority
+            loading="eager"
+            fetchPriority="high"
             unoptimized
             sizes="(max-width: 1024px) 100vw, 610px"
             onError={() => setImgFailed(true)}
@@ -220,7 +221,8 @@ export function HeroVisualStage() {
             alt="KarrierXcel digital marketing 3D crimson rocket illustration"
             width={1200}
             height={896}
-            priority
+            loading="eager"
+            fetchPriority="high"
             unoptimized
             sizes="(max-width: 1024px) 100vw, 620px"
             onError={() => setImgFailed(true)}

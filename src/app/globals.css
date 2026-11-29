@@ -114,26 +114,30 @@
 
 /* Fluid scale helpers */
 .heading-hero {
-  font-size: clamp(2.125rem, 3.6vw + 1rem, 3.5rem);
-  line-height: 1.1;
+  font-size: clamp(1.85rem, 3.4vw + 1rem, 3.5rem);
+  line-height: 1.12;
   letter-spacing: -0.025em;
 }
 
 .heading-section {
-  font-size: clamp(1.65rem, 2.3vw + 0.85rem, 2.625rem);
+  font-size: clamp(1.5rem, 2.2vw + 0.85rem, 2.625rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 .heading-sub {
-  font-size: clamp(1.2rem, 1.4vw + 0.75rem, 1.625rem);
+  font-size: clamp(1.15rem, 1.4vw + 0.75rem, 1.625rem);
   line-height: 1.3;
 }
 
-/* Soft mesh & gradient surfaces (Deep Emerald Green CTA + Footer bands) */
+/* Soft mesh & gradient surfaces (Deep Emerald Green CTA + Crimson Red Footer) */
 .bg-green-cta,
 .bg-navy-cta {
   background: linear-gradient(135deg, #073b2a 0%, #0b5a41 55%, #12805c 100%);
+}
+
+.bg-red-footer {
+  background: linear-gradient(135deg, #b3263a 0%, #c63347 55%, #cf3b4f 100%);
 }
 
 .bg-green-badge {
@@ -216,16 +220,6 @@
   }
 }
 
-@keyframes kx-rocket-bob {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(3px, -11px, 0);
-  }
-}
-
 @keyframes kx-flame-flicker {
   0%,
   100% {
@@ -234,18 +228,6 @@
   }
   50% {
     transform: scaleY(1.1) scaleX(0.95);
-    opacity: 1;
-  }
-}
-
-@keyframes kx-smoke-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.88;
-  }
-  50% {
-    transform: translate3d(-4px, -6px, 0) scale(1.04);
     opacity: 1;
   }
 }
@@ -337,16 +319,6 @@
   }
 }
 
-@keyframes kx-border-shift {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-
 @keyframes kx-hero-3d-sway {
   0%,
   100% {
@@ -385,17 +357,9 @@
   animation: kx-float-alt 6.5s ease-in-out infinite;
 }
 
-.animate-rocket-bob {
-  animation: kx-rocket-bob 4.8s ease-in-out infinite;
-}
-
 .animate-flame-flicker {
   transform-origin: center top;
   animation: kx-flame-flicker 0.65s ease-in-out infinite;
-}
-
-.animate-smoke-drift {
-  animation: kx-smoke-drift 6s ease-in-out infinite;
 }
 
 .animate-sparkle-twinkle {
@@ -429,9 +393,7 @@
 /* Pause decorative motion outside viewport or when tab is hidden */
 [data-paused="true"] .animate-float-slow,
 [data-paused="true"] .animate-float-alt,
-[data-paused="true"] .animate-rocket-bob,
 [data-paused="true"] .animate-flame-flicker,
-[data-paused="true"] .animate-smoke-drift,
 [data-paused="true"] .animate-sparkle-twinkle,
 [data-paused="true"] .animate-hub-spin,
 [data-paused="true"] .animate-hub-spin-reverse,
@@ -626,9 +588,7 @@
   .animate-marquee-reverse,
   .animate-float-slow,
   .animate-float-alt,
-  .animate-rocket-bob,
   .animate-flame-flicker,
-  .animate-smoke-drift,
   .animate-sparkle-twinkle,
   .animate-hub-spin,
   .animate-hub-spin-reverse,

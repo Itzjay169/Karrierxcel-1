@@ -9,19 +9,19 @@ import {
 } from "@/data/services";
 
 describe("services catalog integrity", () => {
-  it("contains exactly 40 unique services across 7 categories in exact client order", () => {
-    expect(SERVICE_CATEGORIES).toHaveLength(7);
-    expect(SERVICES).toHaveLength(40);
+  it("contains exactly 15 unique services across 6 categories in exact client order", () => {
+    expect(SERVICE_CATEGORIES).toHaveLength(6);
+    expect(SERVICES).toHaveLength(15);
     const titles = SERVICES.map((s) => s.title);
     const slugs = SERVICES.map((s) => s.slug);
-    expect(new Set(titles).size).toBe(40);
-    expect(new Set(slugs).size).toBe(40);
+    expect(new Set(titles).size).toBe(15);
+    expect(new Set(slugs).size).toBe(15);
     expect(SERVICES.every((s) => s.bullets.length === 3)).toBe(true);
     expect(SERVICES.every((s) => s.image.startsWith("/images/"))).toBe(true);
     expect(SERVICES.every((s) => !s.image.toLowerCase().endsWith(".svg"))).toBe(true);
     expect(SERVICE_CATEGORIES.every((c) => c.image.startsWith("/images/"))).toBe(true);
     expect(SERVICE_CATEGORIES.every((c) => !c.image.toLowerCase().endsWith(".svg"))).toBe(true);
-    expect(VALID_SERVICE_VALUES).toHaveLength(42);
+    expect(VALID_SERVICE_VALUES).toHaveLength(17);
   });
 });
 
@@ -38,10 +38,10 @@ describe("addon data manifests & founders integrity", () => {
 });
 
 describe("enquirySchema", () => {
-  it("accepts a valid service from the 40-service list and catch-all options", () => {
+  it("accepts valid services from the 15-service list and catch-all options", () => {
     for (const svc of [
-      "Instagram Account Management",
-      "Online Reputation Management",
+      "Facebook & Instagram Ads Management",
+      "AI Chatbot & Marketing Automation",
       "Multiple Services / Not Sure",
       "Something else",
     ]) {
@@ -60,7 +60,7 @@ describe("enquirySchema", () => {
     }
   });
 
-  it("rejects any service value not in the official 40-service allowlist", () => {
+  it("rejects any service value not in the official 15-service allowlist", () => {
     for (const badService of [
       "Gyaan Pro — Digital & Freelance Suite",
       "Unlisted Arbitrary Service",
@@ -87,7 +87,7 @@ describe("enquirySchema", () => {
       const parsed = enquirySchema.safeParse({
         name: "Test User",
         mobile: badMobile,
-        service: "Facebook Page Management",
+        service: "Social Media Management",
       });
       expect(parsed.success).toBe(false);
     }
@@ -98,7 +98,7 @@ describe("enquirySchema", () => {
       name: "Samir Behera",
       mobile: "9876543210",
       email: "",
-      service: "Facebook Page Management",
+      service: "Social Media Management",
     });
     expect(blankEmail.success).toBe(true);
 
@@ -106,7 +106,7 @@ describe("enquirySchema", () => {
       name: "Samir Behera",
       mobile: "9876543210",
       email: "not-an-email",
-      service: "Facebook Page Management",
+      service: "Social Media Management",
     });
     expect(badEmail.success).toBe(false);
   });
@@ -115,7 +115,7 @@ describe("enquirySchema", () => {
     const parsed = enquirySchema.safeParse({
       name: "Test User",
       mobile: "9876543210",
-      service: "Facebook Page Management",
+      service: "Social Media Management",
       unexpectedAdminFlag: true,
     });
     expect(parsed.success).toBe(false);
@@ -125,14 +125,14 @@ describe("enquirySchema", () => {
     const shortName = enquirySchema.safeParse({
       name: "A",
       mobile: "9876543210",
-      service: "Facebook Page Management",
+      service: "Social Media Management",
     });
     expect(shortName.success).toBe(false);
 
     const hugeBrief = enquirySchema.safeParse({
       name: "Test User",
       mobile: "9876543210",
-      service: "Facebook Page Management",
+      service: "Social Media Management",
       brief: "x".repeat(1501),
     });
     expect(hugeBrief.success).toBe(false);
@@ -147,8 +147,8 @@ describe("buildWhatsAppUrl", () => {
         mobile: "8596907823",
         email: "rohan@example.com",
         company: "Acme Co",
-        service: "Instagram Account Management",
-        brief: "Interested in Reels and account growth",
+        service: "Facebook & Instagram Ads Management",
+        brief: "Interested in Meta ads and lead growth",
       },
       "918596907823",
     );
@@ -156,7 +156,7 @@ describe("buildWhatsAppUrl", () => {
     const decoded = decodeURIComponent(url.split("?text=")[1]);
     expect(decoded).toContain("Name: Rohan Das");
     expect(decoded).toContain("Mobile: +91 8596907823");
-    expect(decoded).toContain("Interested In: Instagram Account Management");
+    expect(decoded).toContain("Interested In: Facebook & Instagram Ads Management");
     expect(decoded).not.toContain("\r");
   });
 });

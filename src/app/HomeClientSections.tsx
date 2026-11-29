@@ -7,7 +7,6 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { MagneticWrapper } from "@/components/MagneticButton";
 
 type Variant =
-  | "hero-cta"
   | "services-cta"
   | "final-cta"
   | "process-stepper"
@@ -15,26 +14,6 @@ type Variant =
 
 export function HomeClientSections({ variant }: { variant: Variant }) {
   const { openQuoteModal } = useQuoteModal();
-
-  if (variant === "hero-cta") {
-    return (
-      <MagneticWrapper>
-        <button
-          type="button"
-          onClick={() => openQuoteModal()}
-          className="group btn-press btn-shimmer bg-crimson-btn inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-md hover:shadow-lg"
-        >
-          <span>Get Free Quote</span>
-          <span
-            aria-hidden="true"
-            className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-white transition-transform duration-200 group-hover:rotate-45"
-          >
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </span>
-        </button>
-      </MagneticWrapper>
-    );
-  }
 
   if (variant === "services-cta") {
     return (

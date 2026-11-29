@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * Prebuild / CI validator for all manifest-backed image assets in public/images/:
- *  1. services-images.json (7 categories + 40 services, < 250 KB each)
+ * Prebuild / CI validator for all image assets in public/images/:
+ *  1. services-images.json (6 categories + 15 services, raster-only < 250 KB each)
  *  2. hero-images.json (< 150 KB each)
  *  3. industries-images.json (8 industries, < 150 KB each)
  *  4. channels-images.json (6 channels + hub logo, < 150 KB each)
  *  5. about-images.json (4 collage images, < 150 KB each)
  *  6. team-images.json (optional portrait slots; validates if non-empty path supplied, < 150 KB)
+ *  7. Ensures zero unreferenced / unused SVG or image files remain in public/images/
  */
 
 import fs from "node:fs";
@@ -19,6 +20,19 @@ const ALLOWED_EXTS = new Set([".svg", ".webp", ".jpg", ".jpeg", ".png"]);
 const SERVICE_RASTER_EXTS = new Set([".webp", ".jpg", ".jpeg", ".png"]);
 const SERVICES_MAX_BYTES = 250 * 1024;
 const SECTION_MAX_BYTES = 150 * 1024;
+
+// Direct non-manifest assets referenced by layout, home page, and Why Choose Us
+const STATIC_PUBLIC_IMAGES = new Set([
+  "logo.png",
+  "og-image.png",
+  "favicon-16x16.png",
+  "favicon-32x32.png",
+  "apple-touch-icon.png",
+  "icon-192x192.png",
+  "icon-512x512.png",
+  "why-choose-us-woman.webp",
+  "faq-illustration.svg",
+]);
 
 function fail(message) {
   console.error(`\n[check:images] ERROR: ${message}\n`);
@@ -38,6 +52,7 @@ function readJson(filename) {
 }
 
 const errors = [];
+const referencedPublicFiles = new Set(STATIC_PUBLIC_IMAGES);
 let checkedCount = 0;
 
 function validateEntry(
@@ -92,6 +107,9 @@ function validateEntry(
     return;
   }
 
+  if (normalizedRel.startsWith("images/")) {
+    referencedPublicFiles.add(normalizedRel.slice("images/".length));
+  }
   checkedCount += 1;
 }
 
@@ -112,11 +130,11 @@ const svcBlockMatch = servicesSource.match(/const RAW_SERVICES[^=]*=\s*\[([\s\S]
 if (!svcBlockMatch) fail("Could not parse RAW_SERVICES from src/data/services.ts");
 const serviceSlugs = [...svcBlockMatch[1].matchAll(/\bslug:\s*"([^"]+)"/g)].map((m) => m[1]);
 
-if (categoryKeys.length !== 7) {
-  fail(`Expected 7 category keys in src/data/services.ts, found ${categoryKeys.length}`);
+if (categoryKeys.length !== 6) {
+  fail(`Expected 6 category keys in src/data/services.ts, found ${categoryKeys.length}`);
 }
-if (serviceSlugs.length !== 40) {
-  fail(`Expected 40 service slugs in src/data/services.ts, found ${serviceSlugs.length}`);
+if (serviceSlugs.length !== 15) {
+  fail(`Expected 15 service slugs in src/data/services.ts, found ${serviceSlugs.length}`);
 }
 
 for (const key of categoryKeys) {
@@ -149,15 +167,7 @@ for (const slug of serviceSlugs) {
   }
 }
 
-// Ensure zero legacy service/category SVGs remain in public/images/
-const publicImagesDir = path.join(ROOT, "public", "images");
-for (const fname of fs.readdirSync(publicImagesDir)) {
-  if (/^(\d{2}-|category-).*\.svg$/i.test(fname)) {
-    errors.push(`public/images/${fname}: legacy service SVG must be removed`);
-  }
-}
-
-// 2. Validate hero-images.json, industries-images.json, channels-images.json, about-images.json
+// 2. Validate hero-images.json, industries-images.json, channels-images.json, about-images.json, team-images.json
 const manifestChecks = [
   { file: "hero-images.json", label: "hero", allowEmpty: false },
   { file: "industries-images.json", label: "industry", allowEmpty: false },
@@ -176,6 +186,21 @@ for (const { file, label, allowEmpty } of manifestChecks) {
   }
 }
 
+// 3. Validate static public images exist and no unused orphan files remain in public/images/
+const publicImagesDir = path.join(ROOT, "public", "images");
+for (const fname of STATIC_PUBLIC_IMAGES) {
+  const p = path.join(publicImagesDir, fname);
+  if (!fs.existsSync(p)) {
+    errors.push(`static image "public/images/${fname}": missing on disk`);
+  }
+}
+
+for (const fname of fs.readdirSync(publicImagesDir)) {
+  if (!referencedPublicFiles.has(fname)) {
+    errors.push(`public/images/${fname}: unused orphan asset (not referenced by any manifest or component)`);
+  }
+}
+
 if (errors.length > 0) {
   console.error("\n[check:images] Image manifest validation failed:");
   for (const err of errors) {
@@ -186,5 +211,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `[check:images] OK: Validated services (47), hero, industries, channels, about & team manifests (${checkedCount} active files on disk, within size limits).`,
+  `[check:images] OK: Validated services (21), hero, industries, channels, about & team manifests (${checkedCount} manifest entries, zero unused files).`,
 );

@@ -11,7 +11,6 @@ export interface StatItem {
   value: number;
   suffix: string;
   label: string;
-  sublabel?: string;
   iconName?: "book" | "users" | "award" | "layers";
 }
 
@@ -191,8 +190,8 @@ export const HERO_CONTENT = {
       iconName: "award",
     },
     {
-      value: 40,
-      suffix: "+",
+      value: 15,
+      suffix: "",
       label: "Digital Marketing Services",
       iconName: "layers",
     },
@@ -298,8 +297,8 @@ export const WHY_CHOOSE_US = {
     },
   ],
   statTiles: [
-    { value: "40+", label: "Digital Services" },
-    { value: "7", label: "Service Categories" },
+    { value: "15", label: "Digital Services" },
+    { value: "6", label: "Service Categories" },
     { value: "98%", label: "Satisfaction Rate" },
     { value: "24h", label: "Response Window" },
   ],
@@ -612,7 +611,7 @@ export const FAQS: FaqItem[] = [
     id: "what-services-does-karrierxcel-offer",
     question: "What digital services does KarrierXcel offer?",
     answer:
-      "KarrierXcel offers 40 structured services across 7 categories: Social Media Marketing, Paid Advertising Services (Meta, Google Search/Display & YouTube Ads), Website & Development, Graphic Design & Video Editing, SEO & Online Marketing, Automation & Lead Management (WhatsApp, CRM, Email & Funnels), plus Additional Services including AI chatbots, e-commerce, influencer, affiliate, and reputation management.",
+      "KarrierXcel offers 15 focused digital services across 6 categories: Social Media Marketing (Social Media Management & YouTube Channel Management), Paid Advertising (Facebook & Instagram Ads, Google Ads & Lead Generation), Website & Development (Websites, E-commerce & Landing Pages), Graphic Design & Video Editing (Canva Design & Reels Creation), SEO & Online Marketing (SEO, Google Business Profile & Content Marketing), plus WhatsApp Business Automation and AI Chatbot & Marketing Automation.",
   },
   {
     id: "how-to-choose-services",
@@ -624,7 +623,7 @@ export const FAQS: FaqItem[] = [
     id: "can-i-bundle-services",
     question: "Can I combine website design, social media, and lead automation together?",
     answer:
-      "Yes. Many businesses combine services from multiple categories — for example, Business Website Design or Landing Page Design alongside Meta Lead Generation Ads and WhatsApp Business Automation or CRM setup — so enquiries flow smoothly from ad click to follow-up.",
+      "Yes. Many businesses combine services from multiple categories — for example, Website Design & Development or Landing Page Design alongside Facebook & Instagram Ads Management and WhatsApp Business Automation or AI Chatbot workflows — so enquiries flow smoothly from ad click to follow-up.",
   },
   {
     id: "how-does-getting-a-quote-work",
@@ -636,13 +635,13 @@ export const FAQS: FaqItem[] = [
     id: "custom-service-scopes",
     question: "Can services be tailored to my monthly budget and business stage?",
     answer:
-      "Yes. Whether you are launching your first website, running local lead generation ads, or scaling automation across WhatsApp and CRM, we tailor the scope cleanly around your goals without unnecessary retainers.",
+      "Yes. Whether you are launching your first website, running local lead generation ads, or scaling automation across WhatsApp and AI chatbots, we tailor the scope cleanly around your goals without unnecessary retainers.",
   },
   {
     id: "working-hours-and-support",
     question: "How does ongoing support and maintenance work after launch?",
     answer:
-      "We offer dedicated Website Redesign & Maintenance, Google Business Profile Management, ongoing ad monitoring, and scheduled WhatsApp/CRM check-ins. For support or enquiries, call +91 8596907823 or email info.karrierxcel@gmail.com.",
+      "We offer dedicated Google Business Profile Management, ongoing ad monitoring, social media management, and scheduled WhatsApp/automation check-ins. For support or enquiries, call +91 8596907823 or email info.karrierxcel@gmail.com.",
   },
 ];
 
@@ -665,7 +664,7 @@ export const CHANNELS_SECTION = {
       imageAlt: "3D icon tile representing Google Ads",
       side: "left",
       accentHex: "#12805C",
-      href: "/services?category=paid-advertising#google-search-ads",
+      href: "/services?category=paid-advertising#google-ads-management",
     },
     {
       key: "meta-ads",
@@ -676,7 +675,7 @@ export const CHANNELS_SECTION = {
       imageAlt: "3D icon tile representing Meta Ads",
       side: "left",
       accentHex: "#B3263A",
-      href: "/services?category=paid-advertising#meta-lead-generation-ads",
+      href: "/services?category=paid-advertising#facebook-instagram-ads-management",
     },
     {
       key: "instagram",
@@ -687,24 +686,24 @@ export const CHANNELS_SECTION = {
       imageAlt: "3D icon tile representing Instagram Growth",
       side: "left",
       accentHex: "#D6455A",
-      href: "/services?category=social-media-marketing#instagram-account-management",
+      href: "/services?category=social-media-marketing#social-media-management",
     },
     {
       key: "youtube",
       title: "YouTube",
       description: "Engage viewers with long-form authority and Shorts visibility.",
-      coverageTag: "Video Ads + Shorts + Channel SEO",
+      coverageTag: "Channel Setup + Shorts + SEO",
       image: channelsManifest.youtube || "/images/channel-youtube.svg",
       imageAlt: "3D icon tile representing YouTube",
       side: "right",
       accentHex: "#B3263A",
-      href: "/services?category=paid-advertising#youtube-ads",
+      href: "/services?category=social-media-marketing#youtube-channel-management",
     },
     {
       key: "whatsapp",
       title: "WhatsApp",
       description: "Turn ad clicks into fast two-way conversations automatically.",
-      coverageTag: "Business API + Flows + Follow-ups",
+      coverageTag: "Business Flows + Catalog + Chatbots",
       image: channelsManifest.whatsapp || "/images/channel-whatsapp.svg",
       imageAlt: "3D icon tile representing WhatsApp Automation",
       side: "right",
@@ -720,7 +719,7 @@ export const CHANNELS_SECTION = {
       imageAlt: "3D icon tile representing Search Engine Optimization",
       side: "right",
       accentHex: "#0B5A41",
-      href: "/services?category=seo-online-marketing#search-engine-optimization-seo",
+      href: "/services?category=seo-online-marketing#seo-search-engine-optimization",
     },
   ] satisfies MarketingChannelItem[],
   highlightChips: [
@@ -736,7 +735,7 @@ export const ABOUT_PAGE_CONTENT = {
   storyTitle: "Practical Digital Services & Skill Growth Across India",
   storyParagraphs: [
     "Headquartered in Jagatpur, Cuttack, Odisha, KarrierXcel EdTech Private Limited helps businesses strengthen their digital presence while continuing to empower learners across India. From Social Media Marketing, Paid Advertising, and SEO to Website Development, Graphic Design, Video Editing, and WhatsApp/CRM Automation, our team builds cohesive growth systems under one roof.",
-    "Across our 40 digital marketing, design, web, and automation services, we pair reliable creative and technical execution with structured mentoring for founders, creators, and growing teams.",
+    "Across our 15 digital marketing, design, web, and automation services, we pair reliable creative and technical execution with structured mentoring for founders, creators, and growing teams.",
   ],
   mission:
     "To deliver reliable, transparent digital marketing, web development, creative, and lead-automation services for growing businesses while bridging practical digital capability across India.",

@@ -148,7 +148,7 @@ export default function ContactPage() {
                 Fill in your details and our advisor will get back to you within
                 24 hours.
               </p>
-              <div className="mt-6 rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
+              <div className="mt-6 rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm sm:p-6">
                 <QuoteForm source="contact-page" />
               </div>
             </div>
@@ -171,7 +171,7 @@ export default function ContactPage() {
                   src={SITE_CONFIG.contact.googleMapsEmbedUrl}
                   width="100%"
                   height="420"
-                  className="w-full border-0"
+                  className="h-[280px] w-full border-0 sm:h-[360px] lg:h-[420px]"
                   allowFullScreen={false}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

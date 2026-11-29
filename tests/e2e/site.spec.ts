@@ -5,7 +5,10 @@ import { SERVICES, SERVICE_CATEGORIES } from "../../src/data/services";
 const PAGES = [
   { path: "/", titleMatch: /KarrierXcel/ },
   { path: "/services", titleMatch: /Services/ },
-  { path: "/services/instagram-account-management", titleMatch: /Instagram Account Management/ },
+  {
+    path: "/services/facebook-instagram-ads-management",
+    titleMatch: /Facebook & Instagram Ads Management/,
+  },
   { path: "/about", titleMatch: /About Us/ },
   { path: "/contact", titleMatch: /Contact Us/ },
   { path: "/privacy-policy", titleMatch: /Privacy Policy/ },
@@ -111,8 +114,8 @@ test.describe("Core Pages, Navigation, SEO & Security Headers", () => {
     const sitemapText = await sitemapRes.text();
     expect(sitemapText).toContain("/services");
     expect(sitemapText).not.toContain("/courses");
-    expect(sitemapText).toContain("/services/instagram-account-management");
-    expect(sitemapText).toContain("/services/online-reputation-management");
+    expect(sitemapText).toContain("/services/facebook-instagram-ads-management");
+    expect(sitemapText).toContain("/services/ai-chatbot-marketing-automation");
 
     const robotsRes = await request.get("/robots.txt");
     expect(robotsRes.status()).toBe(200);
@@ -120,8 +123,8 @@ test.describe("Core Pages, Navigation, SEO & Security Headers", () => {
   });
 });
 
-test.describe("Services Catalog, Filtering, Home Section & Package Removal", () => {
-  test("home displays 6 main category cards, View All Services CTA, zero package section, and Why Choose Us image", async ({
+test.describe("Services Catalog, Filtering, Home Section & Footer", () => {
+  test("home displays 6 main category cards (side-wise on mobile), red footer, View All Services CTA, and Why Choose Us image", async ({
     page,
   }) => {
     await page.goto("/");
@@ -159,13 +162,40 @@ test.describe("Services Catalog, Filtering, Home Section & Package Removal", () 
       .allInnerTexts();
     expect(navLinks).toEqual(["Home", "Services", "About Us", "Contact"]);
 
-    // Footer lists all 6 main categories + View All Services and no Courses link
-    const footer = page.locator("footer");
+    // Footer uses red theme and lists all 6 main categories + View All Services and no Courses link
+    const footer = page.getByRole("contentinfo");
+    await expect(footer).toHaveClass(/bg-red-footer/);
     for (const cat of SERVICE_CATEGORIES.filter((c) => c.featuredOnHome)) {
       await expect(footer.getByRole("link", { name: cat.label, exact: true })).toBeVisible();
     }
     await expect(footer.getByRole("link", { name: /View All Services/i })).toBeVisible();
     await expect(footer.locator('a[href="/courses"]')).toHaveCount(0);
+  });
+
+  test("home services display side-by-side in horizontal rail on mobile 375px without page overflow", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/");
+
+    const nextCatBtn = page.getByRole("button", { name: "Next service category" });
+    await expect(nextCatBtn).toBeVisible();
+    const cards = page.locator("#services article");
+    await expect(cards).toHaveCount(6);
+
+    // First two cards share vertical row coordinates (side-by-side horizontally, not stacked vertically)
+    const box0 = await cards.nth(0).boundingBox();
+    const box1 = await cards.nth(1).boundingBox();
+    expect(box0).not.toBeNull();
+    expect(box1).not.toBeNull();
+    expect(box1!.x).toBeGreaterThan(box0!.x);
+    expect(Math.abs(box1!.y - box0!.y)).toBeLessThan(10);
+
+    await nextCatBtn.click();
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(hasOverflow).toBe(false);
   });
 
   test("about page renders founders Sushil Nayak & Suvrajyoti Sahoo cleanly without removed team members", async ({
@@ -181,19 +211,19 @@ test.describe("Services Catalog, Filtering, Home Section & Package Removal", () 
     expect(body).not.toMatch(forbidden);
   });
 
-  test("services page lists all 40 services in 7 categories, filters via click/keyboard/URL, and opens pre-filled Get Quote modal", async ({
+  test("services page lists all 15 services in 6 categories, filters via click/keyboard/URL, and opens pre-filled Get Quote modal", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/services");
 
-    // Verify all 40 service cards exist, exact names match, and all service posters are non-SVG raster images
+    // Verify all 15 service cards exist, exact names match, and all service posters are non-SVG raster images
     const cards = page.locator("#services-grid article");
-    await expect(cards).toHaveCount(40);
+    await expect(cards).toHaveCount(15);
     const serviceImgSrcs = await page
       .locator("#services-grid img")
       .evaluateAll((els) => els.map((img) => img.getAttribute("src") || ""));
-    expect(serviceImgSrcs.length).toBe(47);
+    expect(serviceImgSrcs.length).toBe(21);
     for (const src of serviceImgSrcs) {
       expect(src).not.toMatch(/\.svg(\?|$)/i);
     }
@@ -207,7 +237,7 @@ test.describe("Services Catalog, Filtering, Home Section & Package Removal", () 
     const adsTab = page.getByRole("tab", { name: /Paid Advertising Services/i });
     await adsTab.click();
     await expect(adsTab).toHaveAttribute("aria-selected", "true");
-    await expect(cards).toHaveCount(7);
+    await expect(cards).toHaveCount(3);
     await expect(page).toHaveURL(/category=paid-advertising/);
 
     // Reloading shared category URL restores the filter cleanly
@@ -215,24 +245,24 @@ test.describe("Services Catalog, Filtering, Home Section & Package Removal", () 
     await expect(
       page.getByRole("tab", { name: /Paid Advertising Services/i }),
     ).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#services-grid article")).toHaveCount(7);
+    await expect(page.locator("#services-grid article")).toHaveCount(3);
 
-    // Keyboard ArrowRight moves to Website & Development (5 services)
+    // Keyboard ArrowRight moves to Website & Development (3 services)
     const activeTab = page.getByRole("tab", { name: /Paid Advertising Services/i });
     await activeTab.focus();
     await page.keyboard.press("ArrowRight");
     await expect(
       page.getByRole("tab", { name: /Website & Development/i }),
     ).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#services-grid article")).toHaveCount(5);
+    await expect(page.locator("#services-grid article")).toHaveCount(3);
 
-    // Clicking Get Quote on Business Website Design opens QuoteModal with it pre-selected
-    const targetCard = page.locator("#business-website-design");
+    // Clicking Get Quote on Website Design & Development opens QuoteModal with it pre-selected
+    const targetCard = page.locator("#website-design-development");
     await targetCard.getByRole("button", { name: /Get Quote/i }).click();
     const modal = page.getByRole("dialog");
     await expect(modal).toBeVisible();
     await expect(modal.getByLabel(/Service Interested In/i)).toHaveValue(
-      "Business Website Design",
+      "Website Design & Development",
     );
     await page.keyboard.press("Escape");
     await expect(modal).toBeHidden();
@@ -245,11 +275,11 @@ test.describe("Services Catalog, Filtering, Home Section & Package Removal", () 
     await page.goto("/services");
 
     const visibleCards = page.locator("#services-grid article:visible");
-    await expect(visibleCards).toHaveCount(12);
+    await expect(visibleCards).toHaveCount(10);
     const showMoreBtn = page.getByRole("button", { name: /Show More/i });
     await expect(showMoreBtn).toBeVisible();
     await showMoreBtn.click();
-    await expect(visibleCards).toHaveCount(40);
+    await expect(visibleCards).toHaveCount(15);
   });
 
   test("responsive layout has zero horizontal overflow across 320, 360, 375, 414, 768, 1024, 1280, 1440, 1920 widths", async ({
@@ -296,7 +326,7 @@ test.describe("Interactive Components, Reduced Motion & Accessibility", () => {
     await expect(drawer).toBeHidden();
   });
 
-  test("quote modal opens, validates inputs with shake feedback, includes all 7 optgroups, and handles Escape", async ({
+  test("quote modal opens, validates inputs with shake feedback, includes all 6 optgroups, and handles Escape", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -380,7 +410,7 @@ test.describe("Interactive Components, Reduced Motion & Accessibility", () => {
       data: {
         name: "Test",
         mobile: "8596907823",
-        service: "Facebook Page Management",
+        service: "Social Media Management",
       },
     });
     expect(unauthRes.status()).toBe(403);
@@ -412,7 +442,7 @@ test.describe("Interactive Components, Reduced Motion & Accessibility", () => {
     await form.getByLabel(/Full Name/i).fill("<script>alert(1)</script> Rohan");
     await form.getByLabel(/Mobile Number/i).fill("8596907823");
     await form.getByLabel(/Email Address/i).fill("rohan@example.com");
-    await form.getByLabel(/Service Interested In/i).selectOption("Google Search Ads");
+    await form.getByLabel(/Service Interested In/i).selectOption("Google Ads Management");
     await form.getByLabel(/Brief About/i).fill("' OR '1'='1'; DROP TABLE users;--");
 
     await form.getByRole("button", { name: "Send", exact: true }).click();
@@ -424,7 +454,7 @@ test.describe("Interactive Components, Reduced Motion & Accessibility", () => {
   for (const p of [
     "/",
     "/services",
-    "/services/instagram-account-management",
+    "/services/facebook-instagram-ads-management",
     "/about",
     "/contact",
   ]) {

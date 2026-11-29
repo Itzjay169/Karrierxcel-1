@@ -83,7 +83,7 @@ export function IndustryCard({
           style={{
             background: `linear-gradient(135deg, ${industry.tint.gradientFrom} 0%, ${industry.tint.gradientVia} 52%, ${industry.tint.gradientTo} 100%)`,
           }}
-          className="industry-card-hover relative flex h-full min-h-[218px] flex-col justify-between overflow-hidden rounded-[22px] border border-[var(--border)]/80 p-5 shadow-sm hover:shadow-xl sm:min-h-[252px] sm:rounded-[24px] sm:p-6 md:min-h-[268px] md:p-7"
+          className="industry-card-hover relative flex h-full min-h-[208px] flex-col justify-between overflow-hidden rounded-[22px] border border-[var(--border)]/80 p-4 shadow-sm hover:shadow-xl sm:min-h-[252px] sm:rounded-[24px] sm:p-6 md:min-h-[268px] md:p-7"
         >
           {/* Radial soft glow & floating miniature dots behind illustration */}
           <div
@@ -93,7 +93,7 @@ export function IndustryCard({
           />
 
           {/* Left safe text column — mirrors desktop side-by-side Bento look on mobile as well */}
-          <div className="relative z-10 flex max-w-[60%] flex-col justify-between min-[420px]:max-w-[56%] md:max-w-[47%]">
+          <div className="relative z-10 flex max-w-[63%] flex-col justify-between min-[420px]:max-w-[58%] md:max-w-[49%]">
             <div>
               {/* Circular white icon badge top-left */}
               <span
