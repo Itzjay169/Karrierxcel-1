@@ -188,10 +188,10 @@ function CategoryTabs({
 
 function ServiceCard({
   service,
-  priority = false,
+  eager = false,
 }: {
   service: ServiceItem;
-  priority?: boolean;
+  eager?: boolean;
 }) {
   const { openQuoteModal } = useQuoteModal();
   const Icon = service.icon;
@@ -202,16 +202,16 @@ function ServiceCard({
         id={service.slug}
         className="group card-hover-lift flex h-full scroll-mt-40 flex-col rounded-2xl border border-[var(--border)] bg-white p-5 shadow-xs hover:border-[var(--navy-100)] hover:shadow-lg"
       >
-        {/* Top 4:3 Visual Frame (ServiceImage with fallback + icon + arrow link) */}
-        <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--cool-grey)]">
+        {/* Top Responsive Portrait Poster Frame */}
+        <div className="relative mb-4 aspect-[3/4] max-h-[380px] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] sm:max-h-[420px] lg:max-h-none">
           <ServiceImage
             src={service.image}
             alt={service.imageAlt}
             slug={service.slug}
             categoryKey={service.categoryKey}
-            priority={priority}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="transition-transform duration-300 group-hover:scale-105"
+            eager={eager}
+            sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 48px), 360px"
+            className="transition-transform duration-300 group-hover:scale-[1.03]"
           />
           <span
             className="absolute bottom-3 left-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--navy-100)] bg-white/95 text-[var(--navy)] shadow-sm transition-all duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-600)] group-hover:text-white"
@@ -410,7 +410,7 @@ export function ServicesGrid({
                 }`}
               >
                 <MotionReveal>
-                  <div className="mb-8 flex flex-row items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-4 sm:p-6">
+                  <div className="mb-8 flex flex-row items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-4 sm:gap-5 sm:p-6">
                     <div className="min-w-0 flex-1">
                       <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--red-100)] bg-white px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--red-700)] sm:gap-2 sm:px-3.5 sm:py-1 sm:text-xs">
                         <span aria-hidden="true">✦</span>
@@ -431,14 +431,15 @@ export function ServicesGrid({
                       </p>
                     </div>
 
-                    {/* Manifest-backed category header illustration */}
-                    <div className="relative hidden aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-xs min-[420px]:block sm:w-44">
+                    {/* Manifest-backed responsive category poster */}
+                    <div className="relative aspect-[3/4] w-[72px] shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-xs min-[420px]:w-24 sm:w-32">
                       <ServiceImage
                         src={cat.image}
                         alt={cat.imageAlt}
                         categoryKey={cat.key}
-                        priority={catIdx === 0}
-                        sizes="(max-width: 640px) 112px, 176px"
+                        eager={catIdx === 0}
+                        sizes="(max-width: 420px) 72px, (max-width: 640px) 96px, 128px"
+                        className="p-0.5"
                       />
                     </div>
                   </div>
@@ -460,7 +461,7 @@ export function ServicesGrid({
                       >
                         <ServiceCard
                           service={svc}
-                          priority={catIdx === 0 && idx < 3}
+                          eager={catIdx === 0 && idx < 3}
                         />
                       </MotionReveal>
                     );

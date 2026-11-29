@@ -830,7 +830,7 @@ export const SERVICES: ServiceItem[] = RAW_SERVICES.map((raw) => {
   return {
     ...raw,
     categoryLabel: cat.label,
-    image: manifestMap[raw.slug] ?? cat.image,
+    image: manifestMap[raw.slug] || cat.image,
     imageAlt: raw.title,
   };
 });

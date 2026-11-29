@@ -88,7 +88,7 @@ All **6 3D extruded tile SVGs** (`< 150 KB` each) + center hub PNG (`logo.png`) 
 | `sushil-nayak` | `public/images/team-sushil-nayak.webp` (`800×800`) | Awaiting client headshot (displays `"SN"` gradient ring initials) |
 | `suvrajyoti-sahoo` | `public/images/team-suvrajyoti-sahoo.webp` (`800×800`) | Awaiting client headshot (displays `"SS"` gradient ring initials) |
 
-## Editorial & Per-Service Illustrations (`src/data/services-images.json`)
+## Editorial & Service Posters (`src/data/services-images.json`)
 
 - Editorial visuals in `public/images/`: `why-choose-us-woman.webp`, `faq-illustration.svg`, `hero-illustration.webp`, `course-freelancing.webp`, `bento-*.svg`, `topic-*.svg`.
-- **7 category headers** (`category-*.svg`) and **40 service illustrations** (`01-*.svg` … `40-*.svg`) in `public/images/`, all `< 250 KB`, validated by `npm run check:images`.
+- **12 portrait raster service posters** (`public/images/svc-*.webp`, all `< 250 KB`, zero service `.svg` files) mapped across all **7 category headers** and **40 services** via `src/data/services-images.json`, validated by `npm run check:images`.

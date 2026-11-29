@@ -14,7 +14,7 @@ interface ServiceImageProps {
   alt: string;
   slug?: string;
   categoryKey?: ServiceCategoryKey;
-  priority?: boolean;
+  eager?: boolean;
   sizes?: string;
   className?: string;
 }
@@ -31,16 +31,17 @@ function renderFallbackGlyph(slug?: string, categoryKey?: ServiceCategoryKey) {
 }
 
 /**
- * Manifest-backed service/category image with 4:3 container, automatic SVG `unoptimized` handling,
- * and an accessible Lucide fallback tile + dev warning if a client asset file is missing.
+ * Manifest-backed responsive service/category poster image rendered inside an explicit
+ * `relative aspect-[3/4]` container using `fill` + `object-contain` so full vertical
+ * posters remain uncropped across all viewports, with an accessible icon fallback.
  */
 export function ServiceImage({
   src,
   alt,
   slug,
   categoryKey,
-  priority = false,
-  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
+  eager = false,
+  sizes = "(max-width: 640px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 48px), 360px",
   className = "",
 }: ServiceImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -65,12 +66,11 @@ export function ServiceImage({
     <Image
       src={src}
       alt={alt}
-      width={800}
-      height={600}
-      priority={priority}
-      loading={priority ? undefined : "lazy"}
+      fill
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
       sizes={sizes}
-      unoptimized={isSvg}
+      unoptimized={isSvg ? true : undefined}
       onError={() => {
         if (process.env.NODE_ENV === "development") {
           console.warn(
@@ -79,7 +79,7 @@ export function ServiceImage({
         }
         setFailedSrc(src);
       }}
-      className={`h-full w-full object-cover ${className}`}
+      className={`object-contain p-1.5 ${className}`}
     />
   );
 }

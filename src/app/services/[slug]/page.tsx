@@ -170,16 +170,16 @@ export default async function ServiceDetailPage({
               </div>
             </div>
 
-            <TiltCard3D tiltMaxDeg={3} className="mx-auto w-full max-w-lg rounded-3xl">
-              <div className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-white p-6 shadow-md">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[var(--cool-grey)]">
+            <TiltCard3D tiltMaxDeg={3} className="mx-auto w-full max-w-xs rounded-3xl sm:max-w-sm lg:max-w-[420px]">
+              <div className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-white p-4 shadow-md sm:p-5">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)]">
                   <ServiceImage
                     src={service.image}
                     alt={service.imageAlt}
                     slug={service.slug}
                     categoryKey={service.categoryKey}
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 512px"
+                    eager
+                    sizes="(max-width: 640px) 320px, (max-width: 1024px) 384px, 420px"
                   />
                   <span
                     className="absolute bottom-4 left-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--navy-100)] bg-white text-[var(--navy)] shadow-md"
@@ -234,14 +234,14 @@ export default async function ServiceDetailPage({
                   >
                     <TiltCard3D className="h-full rounded-2xl">
                       <article className="group card-hover-lift flex h-full flex-col rounded-2xl border border-[var(--border)] bg-white p-5 shadow-xs hover:border-[var(--navy-100)] hover:shadow-md">
-                        <div className="relative mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--cool-grey)]">
+                        <div className="relative mb-3 aspect-[3/4] max-h-[380px] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] sm:max-h-[420px] lg:max-h-none">
                           <ServiceImage
                             src={rel.image}
                             alt={rel.imageAlt}
                             slug={rel.slug}
                             categoryKey={rel.categoryKey}
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                            className="transition-transform duration-300 group-hover:scale-105"
+                            sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 48px), 360px"
+                            className="transition-transform duration-300 group-hover:scale-[1.03]"
                           />
                           <span
                             className="absolute bottom-2.5 left-2.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--navy-100)] bg-white/95 text-[var(--navy)] shadow-xs transition-all duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-600)] group-hover:text-white"

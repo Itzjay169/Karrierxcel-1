@@ -18,7 +18,9 @@ describe("services catalog integrity", () => {
     expect(new Set(slugs).size).toBe(40);
     expect(SERVICES.every((s) => s.bullets.length === 3)).toBe(true);
     expect(SERVICES.every((s) => s.image.startsWith("/images/"))).toBe(true);
+    expect(SERVICES.every((s) => !s.image.toLowerCase().endsWith(".svg"))).toBe(true);
     expect(SERVICE_CATEGORIES.every((c) => c.image.startsWith("/images/"))).toBe(true);
+    expect(SERVICE_CATEGORIES.every((c) => !c.image.toLowerCase().endsWith(".svg"))).toBe(true);
     expect(VALID_SERVICE_VALUES).toHaveLength(42);
   });
 });

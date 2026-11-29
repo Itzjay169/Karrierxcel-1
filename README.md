@@ -122,17 +122,17 @@ All copy, stats, testimonials, and service definitions live in `src/data/content
 
 ### How to change a service image
 
-All 7 category visuals and 40 individual service illustrations live in `public/images/` and are mapped dynamically via `src/data/services-images.json`.
+All 7 category visuals and 40 individual services are backed by responsive portrait poster files (`svc-*.webp`) inside `public/images/` and mapped dynamically via `src/data/services-images.json` (zero service SVGs).
 
 #### Option 1: Keep the same file name (fastest)
-1. Prepare a clean `800×600` (4:3 aspect ratio) image under **250 KB** (`.svg`, `.webp`, `.jpg`, `.jpeg`, or `.png`).
+1. Prepare a clean `3:4` or `4:5` portrait image under **250 KB** (`.webp`, `.jpg`, `.jpeg`, or `.png`).
 2. Replace the existing file inside `public/images/` keeping the exact same file name.
 
-#### Option 2: Swap to a different format
-1. Place your new image inside `public/images/` (for example: `public/images/02-instagram-account-management.webp`).
+#### Option 2: Swap to a different format or poster file
+1. Place your new poster inside `public/images/` (for example: `public/images/svc-instagram-account-management.webp`).
 2. Update the matching key in `src/data/services-images.json`:
    ```json
-   "instagram-account-management": "/images/02-instagram-account-management.webp"
+   "instagram-account-management": "/images/svc-instagram-account-management.webp"
    ```
 
 No component or TypeScript code edits are needed when replacing or updating image files.

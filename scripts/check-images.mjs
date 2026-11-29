@@ -16,6 +16,7 @@ const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "src", "data");
 const SERVICES_TS_PATH = path.join(DATA_DIR, "services.ts");
 const ALLOWED_EXTS = new Set([".svg", ".webp", ".jpg", ".jpeg", ".png"]);
+const SERVICE_RASTER_EXTS = new Set([".webp", ".jpg", ".jpeg", ".png"]);
 const SERVICES_MAX_BYTES = 250 * 1024;
 const SECTION_MAX_BYTES = 150 * 1024;
 
@@ -39,7 +40,14 @@ function readJson(filename) {
 const errors = [];
 let checkedCount = 0;
 
-function validateEntry(group, key, relPath, maxBytes, allowEmpty = false) {
+function validateEntry(
+  group,
+  key,
+  relPath,
+  maxBytes,
+  allowEmpty = false,
+  allowedExts = ALLOWED_EXTS,
+) {
   if (allowEmpty && relPath === "") {
     return;
   }
@@ -52,9 +60,9 @@ function validateEntry(group, key, relPath, maxBytes, allowEmpty = false) {
   const fullPath = path.join(ROOT, "public", normalizedRel);
   const ext = path.extname(fullPath).toLowerCase();
 
-  if (!ALLOWED_EXTS.has(ext)) {
+  if (!allowedExts.has(ext)) {
     errors.push(
-      `${group} "${key}" (${relPath}): disallowed extension "${ext}". Allowed: ${[...ALLOWED_EXTS].join(", ")}`,
+      `${group} "${key}" (${relPath}): disallowed extension "${ext}". Allowed: ${[...allowedExts].join(", ")}`,
     );
     return;
   }
@@ -115,7 +123,14 @@ for (const key of categoryKeys) {
   if (!(key in servicesManifest.categories)) {
     errors.push(`service-category "${key}": missing from services-images.json`);
   } else {
-    validateEntry("service-category", key, servicesManifest.categories[key], SERVICES_MAX_BYTES);
+    validateEntry(
+      "service-category",
+      key,
+      servicesManifest.categories[key],
+      SERVICES_MAX_BYTES,
+      false,
+      SERVICE_RASTER_EXTS,
+    );
   }
 }
 
@@ -123,7 +138,22 @@ for (const slug of serviceSlugs) {
   if (!(slug in servicesManifest.services)) {
     errors.push(`service "${slug}": missing from services-images.json`);
   } else {
-    validateEntry("service", slug, servicesManifest.services[slug], SERVICES_MAX_BYTES);
+    validateEntry(
+      "service",
+      slug,
+      servicesManifest.services[slug],
+      SERVICES_MAX_BYTES,
+      false,
+      SERVICE_RASTER_EXTS,
+    );
+  }
+}
+
+// Ensure zero legacy service/category SVGs remain in public/images/
+const publicImagesDir = path.join(ROOT, "public", "images");
+for (const fname of fs.readdirSync(publicImagesDir)) {
+  if (/^(\d{2}-|category-).*\.svg$/i.test(fname)) {
+    errors.push(`public/images/${fname}: legacy service SVG must be removed`);
   }
 }
 

@@ -117,14 +117,14 @@ export default function HomePage() {
                 >
                   <TiltCard3D className="h-full rounded-2xl">
                     <article className="group card-hover-lift flex h-full flex-col rounded-2xl border border-[var(--border)] bg-white p-5 shadow-xs hover:border-[var(--green-100)] hover:shadow-lg">
-                      <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--cool-grey)]">
+                      <div className="relative mb-4 aspect-[3/4] max-h-[380px] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] sm:max-h-[420px] lg:max-h-none">
                         <ServiceImage
                           src={cat.image}
                           alt={cat.imageAlt}
                           categoryKey={cat.key}
-                          priority={idx < 3}
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="transition-transform duration-300 group-hover:scale-105"
+                          eager={idx < 3}
+                          sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 48px), 360px"
+                          className="transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                         <span
                           className="absolute bottom-3 left-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--green-100)] bg-white/95 text-[var(--green-700)] shadow-sm transition-all duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-600)] group-hover:text-white"

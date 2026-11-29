@@ -187,9 +187,16 @@ test.describe("Services Catalog, Filtering, Home Section & Package Removal", () 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/services");
 
-    // Verify all 40 service cards exist and exact names match
+    // Verify all 40 service cards exist, exact names match, and all service posters are non-SVG raster images
     const cards = page.locator("#services-grid article");
     await expect(cards).toHaveCount(40);
+    const serviceImgSrcs = await page
+      .locator("#services-grid img")
+      .evaluateAll((els) => els.map((img) => img.getAttribute("src") || ""));
+    expect(serviceImgSrcs.length).toBe(47);
+    for (const src of serviceImgSrcs) {
+      expect(src).not.toMatch(/\.svg(\?|$)/i);
+    }
     for (const svc of SERVICES) {
       await expect(
         page.locator("#services-grid h3", { hasText: svc.title }).first(),
