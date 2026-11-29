@@ -19,7 +19,7 @@ export function SectionEyebrow({
   if (tone === "green-pill") {
     return (
       <div
-        className={`badge-shimmer mb-3 inline-flex items-center gap-2 rounded-full bg-green-badge px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow-sm ${alignMarginClass}`}
+        className={`badge-shimmer mb-3 inline-flex items-center gap-1.5 rounded-full bg-green-badge px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white shadow-sm sm:gap-2 sm:px-4 sm:text-xs ${alignMarginClass}`}
       >
         <span aria-hidden="true" className="text-[var(--gold)]">
           ✦

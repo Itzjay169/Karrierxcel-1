@@ -83,33 +83,33 @@ export function IndustryCard({
           style={{
             background: `linear-gradient(135deg, ${industry.tint.gradientFrom} 0%, ${industry.tint.gradientVia} 52%, ${industry.tint.gradientTo} 100%)`,
           }}
-          className="industry-card-hover relative flex h-full min-h-[268px] flex-col justify-between overflow-hidden rounded-[24px] border border-[var(--border)]/80 p-6 shadow-sm hover:shadow-xl sm:p-7"
+          className="industry-card-hover relative flex h-full min-h-[218px] flex-col justify-between overflow-hidden rounded-[22px] border border-[var(--border)]/80 p-5 shadow-sm hover:shadow-xl sm:min-h-[252px] sm:rounded-[24px] sm:p-6 md:min-h-[268px] md:p-7"
         >
           {/* Radial soft glow & floating miniature dots behind illustration */}
           <div
             aria-hidden="true"
             style={{ background: `radial-gradient(circle, ${industry.tint.glowColor} 0%, transparent 70%)` }}
-            className="pointer-events-none absolute -bottom-10 -right-8 h-64 w-64 rounded-full"
+            className="pointer-events-none absolute -bottom-10 -right-8 h-52 w-52 rounded-full sm:h-64 sm:w-64"
           />
 
-          {/* Left safe text column (occupies <=46% on tablet/desktop so text never meets bleeding artwork) */}
-          <div className="relative z-10 flex max-w-full flex-col justify-between md:max-w-[47%]">
+          {/* Left safe text column — mirrors desktop side-by-side Bento look on mobile as well */}
+          <div className="relative z-10 flex max-w-[60%] flex-col justify-between min-[420px]:max-w-[56%] md:max-w-[47%]">
             <div>
-              {/* ~62px circular white icon badge top-left */}
+              {/* Circular white icon badge top-left */}
               <span
                 aria-hidden="true"
                 style={{
                   borderColor: industry.tint.badgeRing,
                   color: industry.tint.iconColor,
                 }}
-                className="mb-4 inline-flex h-[58px] w-[58px] items-center justify-center rounded-full border bg-white shadow-sm transition-transform duration-200 group-hover:scale-110"
+                className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full border bg-white shadow-sm transition-transform duration-200 group-hover:scale-110 sm:mb-4 sm:h-[58px] sm:w-[58px]"
               >
-                <Icon className="h-6 w-6" />
+                <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
               </span>
 
               <h3
                 style={{ color: industry.tint.headingColor }}
-                className="flex items-center gap-2 text-xl font-bold tracking-tight"
+                className="flex items-center gap-1.5 text-lg font-bold tracking-tight sm:gap-2 sm:text-xl"
               >
                 <span>{industry.title}</span>
                 <ArrowUpRight
@@ -118,30 +118,30 @@ export function IndustryCard({
                 />
               </h3>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink)]/85">
+              <p className="mt-2 text-xs leading-relaxed text-[var(--ink)]/85 sm:mt-2.5 sm:text-sm">
                 {industry.description}
               </p>
             </div>
 
             {industry.isCta && (
-              <span className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--red-600)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors group-hover:bg-[var(--red-700)]">
+              <span className="mt-3.5 inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--red-600)] px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-xs transition-colors group-hover:bg-[var(--red-700)] sm:mt-4 sm:px-4 sm:py-2 sm:text-xs">
                 <span>Contact Our Team</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             )}
           </div>
 
-          {/* Bleed-off 3D artwork on right/bottom edge */}
+          {/* Bleed-off 3D artwork on right/bottom edge across all screen sizes */}
           <div
             ref={artRef}
             aria-hidden="true"
-            className="pointer-events-none relative mt-4 h-40 w-full self-end transition-transform duration-300 ease-out md:absolute md:-bottom-[4%] md:-right-[2%] md:mt-0 md:h-[82%] md:w-[55%]"
+            className="pointer-events-none absolute -bottom-[4%] -right-[3%] h-[68%] w-[44%] transition-transform duration-300 ease-out sm:h-[76%] sm:w-[48%] md:-right-[2%] md:h-[82%] md:w-[55%]"
           >
-            <div className="animate-float-slow flex h-full w-full items-center justify-end md:items-end">
+            <div className="animate-float-slow flex h-full w-full items-end justify-end">
               {imgFailed ? (
-                <div className="mr-6 mb-4 flex h-28 w-28 items-center justify-center rounded-3xl border border-white bg-white/85 shadow-sm">
+                <div className="mb-3 mr-3 flex h-20 w-20 items-center justify-center rounded-2xl border border-white bg-white/85 shadow-sm sm:mb-4 sm:mr-6 sm:h-28 sm:w-28 sm:rounded-3xl">
                   <Icon
-                    className="h-12 w-12"
+                    className="h-9 w-9 sm:h-12 sm:w-12"
                     style={{ color: industry.tint.iconColor }}
                   />
                 </div>
@@ -153,9 +153,9 @@ export function IndustryCard({
                   height={600}
                   unoptimized={isSvg}
                   loading="lazy"
-                  sizes="(max-width: 768px) 80vw, 380px"
+                  sizes="(max-width: 768px) 48vw, 380px"
                   onError={() => setImgFailed(true)}
-                  className="h-full w-full object-contain object-right-bottom"
+                  className="h-full w-full object-contain object-right-bottom opacity-95 md:opacity-100"
                 />
               )}
             </div>

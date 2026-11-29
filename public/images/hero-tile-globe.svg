@@ -1,15 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
   <defs>
-    <filter id="gl-sh" x="-15%" y="-15%" width="140%" height="145%">
-      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0B5A41" flood-opacity="0.16"/>
+    <filter id="gl-sh" x="-15%" y="-10%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0B5A41" flood-opacity="0.18"/>
     </filter>
+    <linearGradient id="gl-card" x1="14" y1="14" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <radialGradient id="gl-sphere" cx="40%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#D4F2E4"/>
+      <stop offset="60%" stop-color="#E5F6EE"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </radialGradient>
   </defs>
   <g transform="rotate(5 60 60)" filter="url(#gl-sh)">
-    <rect x="14" y="14" width="92" height="92" rx="22" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1.5"/>
-    <circle cx="60" cy="60" r="24" stroke="#0B5A41" stroke-width="3.2" fill="#E5F6EE"/>
-    <ellipse cx="60" cy="60" rx="12" ry="24" stroke="#12805C" stroke-width="2.6"/>
-    <line x1="36" y1="60" x2="84" y2="60" stroke="#12805C" stroke-width="2.6"/>
-    <path d="M40 48 Q60 54 80 48" stroke="#12805C" stroke-width="2.2" fill="none"/>
-    <path d="M40 72 Q60 66 80 72" stroke="#12805C" stroke-width="2.2" fill="none"/>
+    <rect x="14" y="14" width="92" height="92" rx="22" fill="url(#gl-card)" stroke="#E4E7EC" stroke-width="1.5"/>
+    <!-- Globe sphere with 3D shading -->
+    <circle cx="60" cy="60" r="24" fill="url(#gl-sphere)" stroke="#0B5A41" stroke-width="3"/>
+    <!-- Latitude/longitude lines -->
+    <ellipse cx="60" cy="60" rx="12" ry="24" stroke="#12805C" stroke-width="2.4"/>
+    <line x1="36" y1="60" x2="84" y2="60" stroke="#12805C" stroke-width="2.4"/>
+    <path d="M40 48 Q60 54 80 48" stroke="#12805C" stroke-width="2" fill="none"/>
+    <path d="M40 72 Q60 66 80 72" stroke="#12805C" stroke-width="2" fill="none"/>
+    <!-- Specular highlight for 3D sphere effect -->
+    <ellipse cx="50" cy="50" rx="10" ry="7" fill="#FFFFFF" fill-opacity="0.35" transform="rotate(-25 50 50)"/>
+    <!-- Small location dot -->
+    <circle cx="68" cy="52" r="3" fill="#B3263A"/>
+    <circle cx="68" cy="52" r="1.5" fill="#FFFFFF" fill-opacity="0.6"/>
   </g>
 </svg>

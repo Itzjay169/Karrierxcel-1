@@ -1,4 +1,5 @@
 {
+  "scene": "/images/hero-rocket-stage.webp",
   "glow": "/images/hero-glow.svg",
   "dots": "/images/hero-dots.svg",
   "plane-path": "/images/hero-plane-path.svg",
@@ -12,5 +13,5 @@
   "tile-globe": "/images/hero-tile-globe.svg",
   "tile-chart": "/images/hero-tile-chart.svg",
   "sparkles": "/images/hero-sparkles.svg",
-  "poster": "/images/hero-poster.svg"
+  "poster": "/images/hero-rocket-stage.webp"
 }

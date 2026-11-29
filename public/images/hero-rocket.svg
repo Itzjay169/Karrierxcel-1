@@ -1,12 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" fill="none">
   <defs>
-    <linearGradient id="rk-body" x1="400" y1="125" x2="465" y2="275" gradientUnits="userSpaceOnUse">
+    <linearGradient id="rk-body" x1="395" y1="115" x2="460" y2="280" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="55%" stop-color="#F1F5F9"/>
+      <stop offset="30%" stop-color="#F8FAFC"/>
+      <stop offset="65%" stop-color="#F1F5F9"/>
       <stop offset="100%" stop-color="#CBD5E1"/>
     </linearGradient>
-    <linearGradient id="rk-red" x1="425" y1="115" x2="465" y2="170" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#D6455A"/>
+    <linearGradient id="rk-red" x1="420" y1="115" x2="460" y2="175" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E96D7E"/>
+      <stop offset="50%" stop-color="#D6455A"/>
       <stop offset="100%" stop-color="#8F1D2E"/>
     </linearGradient>
     <linearGradient id="rk-green-ring" x1="406" y1="162" x2="444" y2="200" gradientUnits="userSpaceOnUse">
@@ -14,28 +16,48 @@
       <stop offset="100%" stop-color="#0B5A41"/>
     </linearGradient>
     <radialGradient id="rk-glass" cx="35%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="0%" stop-color="#475569"/>
       <stop offset="100%" stop-color="#0B1324"/>
     </radialGradient>
+    <linearGradient id="rk-body-shade" x1="440" y1="130" x2="420" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#94A3B8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#64748B" stop-opacity="0.25"/>
+    </linearGradient>
+    <filter id="rk-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
   </defs>
   <g transform="rotate(24 416 212)">
-    <!-- Left & Right crimson swept tail fins -->
+    <!-- Left & Right crimson swept tail fins with 3D shading -->
     <path d="M384 222 C360 236 355 262 365 280 L390 258 Z" fill="url(#rk-red)"/>
+    <path d="M384 222 C360 236 355 262 365 280 L390 258 Z" fill="#000000" fill-opacity="0.08"/>
     <path d="M448 222 C472 236 477 262 467 280 L442 258 Z" fill="url(#rk-red)"/>
-    <!-- Engine nozzle collar -->
+    <!-- Engine nozzle collar with metallic gradient -->
     <path d="M394 256 L438 256 L444 274 L388 274 Z" fill="#475569"/>
+    <path d="M394 256 L438 256 L442 264 L396 264 Z" fill="#64748B"/>
     <ellipse cx="416" cy="274" rx="28" ry="6" fill="#0F172A"/>
+    <ellipse cx="416" cy="274" rx="24" ry="4" fill="#1E293B"/>
     <!-- Pearl-white aerodynamic fuselage -->
     <path d="M416 112 C448 150 456 208 442 258 L390 258 C376 208 384 150 416 112 Z" fill="url(#rk-body)"/>
-    <!-- Soft specular highlight streak -->
-    <path d="M405 142 C394 176 394 216 401 250" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.85"/>
-    <!-- Crimson nosecone tip -->
+    <!-- Fuselage shadow overlay for 3D depth -->
+    <path d="M416 112 C448 150 456 208 442 258 L418 258 C422 208 420 150 416 112 Z" fill="url(#rk-body-shade)"/>
+    <!-- Main specular highlight streak (wider, more luminous) -->
+    <path d="M405 140 C394 176 394 220 401 252" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-opacity="0.9"/>
+    <!-- Secondary thinner highlight -->
+    <path d="M408 155 C400 185 400 225 404 250" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-opacity="0.5"/>
+    <!-- Crimson nosecone tip with 3D highlight -->
     <path d="M416 112 C429 127 438 143 442 156 L390 156 C394 143 403 127 416 112 Z" fill="url(#rk-red)"/>
-    <!-- Emerald green circular porthole frame -->
+    <path d="M416 112 C422 122 428 135 432 148 L406 148 C408 135 410 122 416 112 Z" fill="#FFFFFF" fill-opacity="0.2"/>
+    <!-- Emerald green circular porthole frame with 3D ring -->
+    <circle cx="416" cy="184" r="22" fill="#073B2A"/>
     <circle cx="416" cy="184" r="20" fill="url(#rk-green-ring)"/>
     <circle cx="416" cy="184" r="14" fill="url(#rk-glass)"/>
-    <ellipse cx="411" cy="179" rx="5" ry="3" transform="rotate(-35 411 179)" fill="#FFFFFF" fill-opacity="0.55"/>
+    <!-- Porthole glass reflection -->
+    <ellipse cx="411" cy="179" rx="6" ry="3.5" transform="rotate(-35 411 179)" fill="#FFFFFF" fill-opacity="0.6"/>
+    <ellipse cx="419" cy="186" rx="3" ry="2" transform="rotate(-35 419 186)" fill="#FFFFFF" fill-opacity="0.2"/>
     <!-- Center crimson stabilizer fin -->
     <path d="M416 218 C421 236 422 260 416 286 C410 260 411 236 416 218 Z" fill="#8F1D2E"/>
+    <path d="M416 218 C418 236 419 255 416 275" stroke="#B3263A" stroke-width="1" stroke-opacity="0.6"/>
   </g>
 </svg>

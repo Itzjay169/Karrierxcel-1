@@ -56,10 +56,10 @@ export function Footer() {
         className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--green-600)]/45 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-[1240px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="relative mx-auto max-w-[1240px] px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 min-[360px]:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {/* Column 1: Brand + Social */}
-          <div className="space-y-4">
+          <div className="space-y-4 min-[360px]:col-span-2 lg:col-span-1">
             <Link
               href="/"
               className="inline-flex cursor-pointer items-center rounded-2xl bg-white p-2.5 shadow-sm"
@@ -162,7 +162,7 @@ export function Footer() {
           </div>
 
           {/* Column 4: Get in Touch */}
-          <div>
+          <div className="min-[360px]:col-span-2 lg:col-span-1">
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
               Get in Touch
             </h2>

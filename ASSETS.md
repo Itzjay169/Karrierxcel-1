@@ -21,12 +21,13 @@ All image assets live locally inside one consolidated folder: `public/images/`. 
 | `src/app/icon.png` | Derived from `logo.png` | Next.js App Router icon (32px) |
 | `src/app/apple-icon.png` | Derived from `logo.png` | Next.js App Router Apple icon (180px) |
 
-## Hero 3D Layered Scene (`src/data/hero-images.json`)
+## Hero 3D Scene & Accent Assets (`src/data/hero-images.json`)
 
-All 14 layers (`< 150 KB` each; `< 20 KB` combined) are original vector 3D SVGs created specifically for KarrierXcel in the Crimson (`#B3263A`) + Emerald Green (`#0B5A41` / `#12805C`) + Warm Gold (`#C9A227`) theme:
+The primary hero visual uses a bespoke Crimson-themed (`#B3263A` / `#D6455A`) 3D rocket-launching laptop illustration (`public/images/hero-rocket-stage.webp`, `1200×896` transparent WebP, `76.7 KB`) rendered in a layered interactive CSS 3D perspective stage, alongside vector accent layers (`< 150 KB` each) used in inner heroes and fallbacks:
 
 | Key | File | Notes |
 |---|---|---|
+| `scene` | `public/images/hero-rocket-stage.webp` | Primary crimson 3D rocket-launching laptop scene (transparent WebP) |
 | `laptop` | `public/images/hero-laptop.svg` | Sleek angled silver 3D laptop base |
 | `rocket` | `public/images/hero-rocket.svg` | Pearl-white rocket with crimson nose/fins & green porthole |
 | `flame` | `public/images/hero-flame.svg` | Flickering launch flame plume |
@@ -40,7 +41,7 @@ All 14 layers (`< 150 KB` each; `< 20 KB` combined) are original vector 3D SVGs 
 | `sparkles` | `public/images/hero-sparkles.svg` | 4-point concave sparkles |
 | `dots` | `public/images/hero-dots.svg` | 4×6 crimson dotted accent grid |
 | `glow` | `public/images/hero-glow.svg` | Soft ivory/mint/rose radial aura |
-| `poster` | `public/images/hero-poster.svg` | Static composed poster for `prefers-reduced-motion` / no-JS |
+| `poster` | `public/images/hero-rocket-stage.webp` | Static fallback poster for `prefers-reduced-motion` |
 
 ## Industries We Serve 3D Illustrations (`src/data/industries-images.json`)
 

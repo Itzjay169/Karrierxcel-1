@@ -51,7 +51,7 @@ export function HeroSection() {
   const currentPhrase = phrases[phraseIdx] ?? phrases[0];
 
   return (
-    <section className="relative overflow-x-clip bg-gradient-to-b from-white via-[var(--ivory)]/45 to-white pb-14 pt-6 sm:pt-8 lg:pb-20 lg:pt-10">
+    <section className="relative overflow-x-clip bg-gradient-to-b from-white via-[var(--ivory)]/45 to-white pb-12 pt-4 sm:pt-8 lg:pb-20 lg:pt-10">
       {/* Low-contrast red & green ambient radial glows (<=12% opacity, never touching at full saturation) */}
       <div
         aria-hidden="true"
@@ -64,7 +64,7 @@ export function HeroSection() {
 
       <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         {/* Two-column Hero layout */}
-        <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-10">
+        <div className="flex flex-col items-center gap-7 lg:flex-row lg:items-center lg:gap-10">
           {/* Left Column (~48% desktop) */}
           <div className="flex w-full flex-col items-start text-left lg:w-[48%] lg:shrink-0">
             <p className="mb-1.5 text-xs font-semibold tracking-wide text-[var(--green-700)]">
@@ -154,15 +154,15 @@ export function HeroSection() {
         </div>
 
         {/* Full-Width Rounded Stats Bar beneath both columns */}
-        <div className="mt-10 rounded-[28px] bg-gradient-to-r from-[var(--green-600)]/30 via-[var(--gold)]/20 to-[var(--red-600)]/30 p-[1.5px] shadow-lg shadow-emerald-950/5 lg:mt-14">
-          <div className="grid grid-cols-2 gap-5 rounded-[26.5px] bg-white px-5 py-6 sm:px-8 lg:grid-cols-4 lg:gap-8 lg:py-7">
+        <div className="mt-8 rounded-[24px] bg-gradient-to-r from-[var(--green-600)]/30 via-[var(--gold)]/20 to-[var(--red-600)]/30 p-[1.5px] shadow-lg shadow-emerald-950/5 sm:mt-10 sm:rounded-[28px] lg:mt-14">
+          <div className="grid grid-cols-2 gap-3 rounded-[22.5px] bg-white p-4 sm:gap-5 sm:rounded-[26.5px] sm:px-8 sm:py-6 lg:grid-cols-4 lg:gap-8 lg:py-7">
             {HERO_CONTENT.stats.map((stat, idx) => {
               const Icon =
                 STAT_ICONS[stat.iconName ?? "layers"] ?? Layers;
               return (
                 <div
                   key={stat.label}
-                  className={`flex items-center gap-3.5 sm:gap-4 ${
+                  className={`flex items-center gap-3 rounded-2xl bg-[var(--ivory)]/65 p-3 sm:gap-4 sm:p-3.5 lg:rounded-none lg:bg-transparent lg:p-0 ${
                     idx < HERO_CONTENT.stats.length - 1
                       ? "lg:border-r lg:border-[var(--border)] lg:pr-6"
                       : ""
@@ -170,18 +170,18 @@ export function HeroSection() {
                 >
                   <span
                     aria-hidden="true"
-                    className="bg-green-badge inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-md sm:h-[58px] sm:w-[58px]"
+                    className="bg-green-badge inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white shadow-md sm:h-[58px] sm:w-[58px]"
                   >
-                    <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                    <Icon className="h-4 w-4 sm:h-6 sm:w-6" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xl font-extrabold text-[var(--ink)] sm:text-3xl">
+                    <p className="text-lg font-extrabold text-[var(--ink)] sm:text-3xl">
                       <AnimatedCounter
                         value={stat.value}
                         suffix={stat.suffix}
                       />
                     </p>
-                    <p className="mt-0.5 text-xs font-semibold leading-snug text-[var(--text)] sm:text-sm">
+                    <p className="mt-0.5 text-[11px] font-semibold leading-snug text-[var(--text)] sm:text-sm">
                       {stat.label}
                     </p>
                   </div>

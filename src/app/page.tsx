@@ -200,7 +200,7 @@ export default function HomePage() {
 
           {/* CTA Banner beneath Services — Deep Emerald Green */}
           <MotionReveal>
-            <div className="bg-green-cta mt-14 rounded-3xl px-8 py-10 text-center text-white shadow-lg sm:px-12">
+            <div className="bg-green-cta mt-12 rounded-3xl px-5 py-8 text-center text-white shadow-lg sm:mt-14 sm:px-12 sm:py-10">
               <h3 className="text-xl font-bold text-white sm:text-2xl">
                 Let&apos;s grow your brand together
               </h3>
@@ -298,14 +298,14 @@ export default function HomePage() {
             title="The Four Pillars of KarrierXcel"
           />
 
-          <div className="mt-12 grid grid-cols-1 items-center gap-6 lg:grid-cols-3">
-            <div className="space-y-6">
+          <div className="mt-12 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:items-center lg:gap-6">
+            <div className="contents lg:block lg:space-y-6">
               {PILLARS.slice(0, 2).map((pillar) => {
                 const Icon = PILLAR_ICON_MAP[pillar.iconName];
                 return (
-                  <MotionReveal key={pillar.title}>
-                    <TiltCard3D className="rounded-2xl">
-                      <div className="group card-hover-lift flex flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs hover:border-[var(--green-100)] hover:shadow-md lg:items-start lg:text-left">
+                  <MotionReveal key={pillar.title} className="h-full lg:h-auto">
+                    <TiltCard3D className="h-full rounded-2xl lg:h-auto">
+                      <div className="group card-hover-lift flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs hover:border-[var(--green-100)] hover:shadow-md lg:items-start lg:text-left">
                         <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--green-100)] text-[var(--green-700)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
                           <Icon className="h-6 w-6" aria-hidden="true" />
                         </span>
@@ -323,17 +323,17 @@ export default function HomePage() {
             </div>
 
             {/* Central Logo Emblem */}
-            <MotionReveal>
+            <MotionReveal className="order-first sm:col-span-2 lg:order-none lg:col-span-1">
               <TiltCard3D tiltMaxDeg={4} className="mx-auto max-w-xs rounded-3xl">
-                <div className="flex flex-col items-center justify-center rounded-3xl border border-[var(--green-100)] bg-white p-8 text-center shadow-md">
-                  <div className="flex h-28 w-28 items-center justify-center rounded-2xl bg-[var(--cool-grey)] p-4">
+                <div className="flex flex-col items-center justify-center rounded-3xl border border-[var(--green-100)] bg-white p-6 text-center shadow-md sm:p-8">
+                  <div className="flex h-24 w-24 items-center justify-center rounded-2xl bg-[var(--cool-grey)] p-3.5 sm:h-28 sm:w-28 sm:p-4">
                     <Image
                       src={SITE_CONFIG.logo.src}
                       alt={SITE_CONFIG.logo.alt}
                       width={SITE_CONFIG.logo.width}
                       height={SITE_CONFIG.logo.height}
                       loading="lazy"
-                      className="h-auto w-24 object-contain"
+                      className="h-auto w-20 object-contain sm:w-24"
                     />
                   </div>
                   <p className="mt-4 font-[family-name:var(--font-poppins)] text-base font-bold text-[var(--ink)]">
@@ -346,13 +346,13 @@ export default function HomePage() {
               </TiltCard3D>
             </MotionReveal>
 
-            <div className="space-y-6">
+            <div className="contents lg:block lg:space-y-6">
               {PILLARS.slice(2, 4).map((pillar) => {
                 const Icon = PILLAR_ICON_MAP[pillar.iconName];
                 return (
-                  <MotionReveal key={pillar.title}>
-                    <TiltCard3D className="rounded-2xl">
-                      <div className="group card-hover-lift flex flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs hover:border-[var(--green-100)] hover:shadow-md lg:items-start lg:text-left">
+                  <MotionReveal key={pillar.title} className="h-full lg:h-auto">
+                    <TiltCard3D className="h-full rounded-2xl lg:h-auto">
+                      <div className="group card-hover-lift flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs hover:border-[var(--green-100)] hover:shadow-md lg:items-start lg:text-left">
                         <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--green-100)] text-[var(--green-700)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
                           <Icon className="h-6 w-6" aria-hidden="true" />
                         </span>
@@ -402,7 +402,7 @@ export default function HomePage() {
                 width={420}
                 height={352}
                 loading="lazy"
-                className="mt-6 hidden w-full max-w-sm lg:block"
+                className="mx-auto mt-6 block w-full max-w-[260px] sm:max-w-xs lg:mx-0 lg:max-w-sm"
               />
             </div>
 

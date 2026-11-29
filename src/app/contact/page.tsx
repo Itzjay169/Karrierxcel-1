@@ -83,10 +83,11 @@ export default function ContactPage() {
           <h2 id="contact-channels-heading" className="sr-only">
             Direct Contact Channels
           </h2>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-4 min-[350px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-5">
             {CONTACT_CARDS.map((card, idx) => {
               const Icon = card.icon;
               const Wrapper = card.href ? "a" : "div";
+              const isLast = idx === CONTACT_CARDS.length - 1;
               const wrapperProps = card.href
                 ? {
                     href: card.href,
@@ -101,12 +102,12 @@ export default function ContactPage() {
                 <MotionReveal
                   key={card.title}
                   delayMs={idx * 50}
-                  className="h-full"
+                  className={`h-full ${isLast ? "min-[350px]:col-span-2 md:col-span-1" : ""}`}
                 >
                   <TiltCard3D className="h-full rounded-2xl">
                     <Wrapper
                       {...wrapperProps}
-                      className="group card-hover-lift flex h-full flex-col items-center justify-between rounded-2xl border border-[var(--border)] bg-white p-5 text-center shadow-xs hover:border-[var(--navy-100)] hover:shadow-md"
+                      className="group card-hover-lift flex h-full flex-col items-center justify-between rounded-2xl border border-[var(--border)] bg-white p-4 text-center shadow-xs hover:border-[var(--navy-100)] hover:shadow-md sm:p-5"
                     >
                       <div className="flex flex-col items-center">
                         <span className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--navy-100)] text-[var(--navy)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
@@ -115,7 +116,7 @@ export default function ContactPage() {
                         <h3 className="text-sm font-bold text-[var(--ink)]">
                           {card.title}
                         </h3>
-                        <p className="mt-1 break-words text-xs text-[var(--text)]">
+                        <p className="mt-1 break-words [overflow-wrap:anywhere] text-[11px] text-[var(--text)] sm:text-xs">
                           {card.info}
                         </p>
                       </div>

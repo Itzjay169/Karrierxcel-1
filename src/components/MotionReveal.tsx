@@ -26,18 +26,13 @@ export function MotionReveal({
       return;
     }
 
-    let timer: ReturnType<typeof setTimeout> | undefined;
     let revealed = false;
 
     const reveal = () => {
       if (revealed) return;
       revealed = true;
       observer.disconnect();
-      if (delayMs > 0) {
-        timer = setTimeout(() => setVisible(true), delayMs);
-      } else {
-        setVisible(true);
-      }
+      setVisible(true);
     };
 
     // Use IntersectionObserver's boundingClientRect (no forced synchronous layout reflow)
@@ -62,16 +57,15 @@ export function MotionReveal({
     observer.observe(el);
 
     return () => {
-      if (timer) clearTimeout(timer);
       observer.disconnect();
     };
-  }, [delayMs]);
+  }, []);
 
   return (
     <div
       ref={ref}
-      style={delayMs > 0 ? { transitionDelay: `${Math.min(delayMs, 150)}ms` } : undefined}
-      className={`transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+      style={delayMs > 0 ? { transitionDelay: `${Math.min(delayMs, 120)}ms` } : undefined}
+      className={`transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
         visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       } ${className}`}
     >

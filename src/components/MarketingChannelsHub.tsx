@@ -200,32 +200,78 @@ export function MarketingChannelsHub() {
           </svg>
 
           <div className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 lg:grid-cols-12 lg:items-center lg:gap-5">
-            {/* Mobile Center Hub Top Placement (hidden on desktop) */}
+            {/* Mobile Center Hub Top Placement with matching 3D dual rings & branching connectors */}
             <div className="col-span-full flex flex-col items-center lg:hidden">
-              <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-[var(--border)] bg-white p-5 shadow-xl">
+              <div className="relative flex h-44 w-44 items-center justify-center">
                 <div
                   aria-hidden="true"
-                  className="animate-hub-spin absolute inset-1 rounded-full border-2 border-dashed border-[var(--green-600)]/45"
+                  className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-[var(--green-100)] via-white to-[var(--red-100)] opacity-85 blur-lg"
                 />
-                {logoError ? (
-                  <span className="text-lg font-extrabold text-[var(--green-700)]">
-                    {SITE_CONFIG.brandName}
-                  </span>
-                ) : (
-                  <Image
-                    src={CHANNELS_SECTION.hubLogo}
-                    alt={SITE_CONFIG.logo.alt}
-                    width={160}
-                    height={144}
-                    onError={() => setLogoError(true)}
-                    className="relative z-10 h-20 w-auto object-contain"
-                  />
-                )}
+                <div
+                  aria-hidden="true"
+                  className="animate-hub-spin pointer-events-none absolute inset-1 rounded-full border-2 border-dashed border-[var(--green-600)]/45"
+                />
+                <div
+                  aria-hidden="true"
+                  className="animate-hub-spin-reverse pointer-events-none absolute inset-4 rounded-full border border-[var(--red-600)]/35 border-t-[var(--red-600)]"
+                />
+                <div className="relative z-10 flex h-32 w-32 items-center justify-center rounded-full border-2 border-white bg-white/95 p-4 shadow-xl shadow-emerald-950/15 backdrop-blur-xs">
+                  {logoError ? (
+                    <span className="text-base font-extrabold text-[var(--green-700)]">
+                      {SITE_CONFIG.brandName}
+                    </span>
+                  ) : (
+                    <Image
+                      src={CHANNELS_SECTION.hubLogo}
+                      alt={SITE_CONFIG.logo.alt}
+                      width={160}
+                      height={144}
+                      onError={() => setLogoError(true)}
+                      className="relative z-10 h-16 w-auto object-contain"
+                    />
+                  )}
+                </div>
               </div>
-              <div
+
+              {/* Animated branching connector into the 2-column channel cards */}
+              <svg
                 aria-hidden="true"
-                className="h-8 w-[2px] bg-gradient-to-b from-[var(--green-600)] to-[var(--red-600)]/40"
-              />
+                viewBox="0 0 360 44"
+                className="h-10 w-72 overflow-visible"
+              >
+                <path
+                  d="M 180 0 C 180 22, 82 14, 82 44"
+                  fill="none"
+                  stroke="#12805C"
+                  strokeOpacity="0.22"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M 180 0 C 180 22, 82 14, 82 44"
+                  fill="none"
+                  stroke="#12805C"
+                  strokeOpacity="0.7"
+                  strokeWidth="2"
+                  strokeDasharray="6 8"
+                  className="animate-pulse-line"
+                />
+                <path
+                  d="M 180 0 C 180 22, 278 14, 278 44"
+                  fill="none"
+                  stroke="#B3263A"
+                  strokeOpacity="0.22"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M 180 0 C 180 22, 278 14, 278 44"
+                  fill="none"
+                  stroke="#B3263A"
+                  strokeOpacity="0.7"
+                  strokeWidth="2"
+                  strokeDasharray="6 8"
+                  className="animate-pulse-line"
+                />
+              </svg>
             </div>
 
             {/* Left Column Cards (Google Ads, Meta Ads, Instagram): flows in unified 2-col grid on mobile, 4-col stack on lg+ */}
@@ -286,13 +332,13 @@ export function MarketingChannelsHub() {
         </div>
 
         {/* Bottom 4 Highlight Chips */}
-        <div className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 lg:grid-cols-4 lg:gap-3.5">
           {CHANNELS_SECTION.highlightChips.map((chip) => {
             const ChipIcon = CHIP_ICON_MAP[chip.iconName];
             return (
               <div
                 key={chip.label}
-                className="flex min-h-[54px] items-center justify-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--ivory)] px-4 py-3 text-center shadow-2xs transition-colors hover:border-[var(--green-600)]/35 hover:bg-white"
+                className="flex min-h-[52px] items-center justify-start gap-2.5 rounded-2xl border border-[var(--border)] bg-[var(--ivory)] px-3 py-2.5 text-left shadow-2xs transition-colors hover:border-[var(--green-600)]/35 hover:bg-white sm:justify-center sm:gap-3 sm:px-4 sm:py-3 sm:text-center"
               >
                 <span
                   aria-hidden="true"
@@ -300,7 +346,7 @@ export function MarketingChannelsHub() {
                 >
                   <ChipIcon className="h-4 w-4" />
                 </span>
-                <span className="text-sm font-semibold text-[var(--ink)]">
+                <span className="text-xs font-semibold leading-snug text-[var(--ink)] sm:text-sm">
                   {chip.label}
                 </span>
               </div>

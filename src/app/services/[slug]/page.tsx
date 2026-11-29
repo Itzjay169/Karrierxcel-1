@@ -188,7 +188,7 @@ export default async function ServiceDetailPage({
                     <Icon className="h-6 w-6" />
                   </span>
                 </div>
-                <div className="mt-4 flex items-center justify-between text-xs text-[var(--text)]">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text)]">
                   <span>Category: {service.categoryLabel}</span>
                   <Link
                     href="/services"

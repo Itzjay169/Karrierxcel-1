@@ -64,16 +64,16 @@ export function WhyChooseUsSection({
                 </div>
 
                 {/* Floating 3D Stat Chip 1 */}
-                <div className="animate-float-slow translate-z-24 absolute -bottom-3 left-2 rounded-2xl border border-[var(--border)] bg-white/95 px-4 py-2.5 shadow-lg backdrop-blur-xs sm:left-6">
-                  <div className="flex items-center gap-2.5">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--red-100)] text-[var(--red-700)]">
-                      <Layers className="h-4 w-4" aria-hidden="true" />
+                <div className="animate-float-slow translate-z-24 absolute -bottom-3 left-1 rounded-2xl border border-[var(--border)] bg-white/95 px-3 py-2 shadow-lg backdrop-blur-xs sm:left-6 sm:px-4 sm:py-2.5">
+                  <div className="flex items-center gap-2 sm:gap-2.5">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--red-100)] text-[var(--red-700)] sm:h-8 sm:w-8">
+                      <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-sm font-bold text-[var(--ink)]">
+                      <p className="text-xs font-bold text-[var(--ink)] sm:text-sm">
                         40+ Services
                       </p>
-                      <p className="text-[11px] font-medium text-[var(--text)]">
+                      <p className="text-[10px] font-medium text-[var(--text)] sm:text-[11px]">
                         7 Specialized Categories
                       </p>
                     </div>
@@ -81,13 +81,13 @@ export function WhyChooseUsSection({
                 </div>
 
                 {/* Floating 3D Stat Chip 2 */}
-                <div className="animate-float-alt translate-z-36 absolute right-2 top-3 rounded-2xl border border-white/20 bg-[var(--navy)] px-4 py-2.5 text-white shadow-lg sm:right-6">
-                  <div className="flex items-center gap-2">
+                <div className="animate-float-alt translate-z-36 absolute right-1 top-2 rounded-2xl border border-white/20 bg-[var(--navy)] px-3 py-2 text-white shadow-lg sm:right-6 sm:top-3 sm:px-4 sm:py-2.5">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
                     <CheckCircle2
-                      className="h-4 w-4 text-[var(--gold)]"
+                      className="h-3.5 w-3.5 text-[var(--gold)] sm:h-4 sm:w-4"
                       aria-hidden="true"
                     />
-                    <span className="text-xs font-semibold">Fast Support</span>
+                    <span className="text-[11px] font-semibold sm:text-xs">Fast Support</span>
                   </div>
                 </div>
               </div>

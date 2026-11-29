@@ -48,14 +48,14 @@ export function InnerPageHero({
           </p>
         </div>
 
-        {/* Compact floating 3D tile cluster accent */}
+        {/* Compact floating 3D tile cluster accent (scaled on mobile for visual parity) */}
         <div
           aria-hidden="true"
-          className="relative hidden h-40 w-64 shrink-0 items-center justify-center md:flex"
+          className="relative flex h-28 w-56 shrink-0 items-center justify-center sm:h-36 sm:w-64 md:h-40"
         >
-          <div className="bg-dots-red absolute right-0 top-0 h-20 w-16 opacity-60" />
-          <div className="animate-float-slow relative z-10 flex items-center gap-3">
-            <div className="h-20 w-20 -rotate-6 rounded-2xl border border-[var(--border)] bg-white p-2 shadow-lg">
+          <div className="bg-dots-red absolute right-0 top-0 h-16 w-14 opacity-60 sm:h-20 sm:w-16" />
+          <div className="animate-float-slow relative z-10 flex items-center gap-2.5 sm:gap-3">
+            <div className="h-16 w-16 -rotate-6 rounded-2xl border border-[var(--border)] bg-white p-1.5 shadow-lg sm:h-20 sm:w-20 sm:p-2">
               <Image
                 src={manifest["tile-target"] || "/images/hero-tile-target.svg"}
                 alt=""
@@ -65,7 +65,7 @@ export function InnerPageHero({
                 className="h-full w-full object-contain"
               />
             </div>
-            <div className="animate-float-alt h-22 w-22 translate-y-3 rotate-6 rounded-2xl border border-[var(--border)] bg-white p-2 shadow-xl">
+            <div className="animate-float-alt h-[72px] w-[72px] translate-y-2.5 rotate-6 rounded-2xl border border-[var(--border)] bg-white p-1.5 shadow-xl sm:h-[88px] sm:w-[88px] sm:translate-y-3 sm:p-2">
               <Image
                 src={manifest["tile-chart"] || "/images/hero-tile-chart.svg"}
                 alt=""
@@ -75,7 +75,7 @@ export function InnerPageHero({
                 className="h-full w-full object-contain"
               />
             </div>
-            <div className="h-18 w-18 -translate-y-4 -rotate-3 rounded-2xl border border-[var(--border)] bg-white p-2 shadow-md">
+            <div className="h-14 w-14 -translate-y-3 -rotate-3 rounded-2xl border border-[var(--border)] bg-white p-1.5 shadow-md sm:h-[72px] sm:w-[72px] sm:-translate-y-4 sm:p-2">
               <Image
                 src={manifest["tile-globe"] || "/images/hero-tile-globe.svg"}
                 alt=""
@@ -86,7 +86,7 @@ export function InnerPageHero({
               />
             </div>
           </div>
-          <Sparkles className="animate-sparkle-twinkle absolute bottom-2 left-3 h-5 w-5 text-[var(--red-600)]" />
+          <Sparkles className="animate-sparkle-twinkle absolute bottom-1 left-2 h-4 w-4 text-[var(--red-600)] sm:bottom-2 sm:left-3 sm:h-5 sm:w-5" />
         </div>
       </div>
     </section>

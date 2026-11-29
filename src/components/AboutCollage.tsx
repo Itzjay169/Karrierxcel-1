@@ -119,8 +119,8 @@ export function AboutCollage() {
       />
 
       {/* Main Large Rounded Photo (~56% w x 72% h, centered slightly right) */}
-      <MotionReveal delayMs={40} className="absolute left-[23%] top-[14%] h-[72%] w-[56%]">
-        <div className="group/img h-full w-full overflow-hidden rounded-[24px] border-4 border-white bg-white shadow-[0_22px_50px_rgba(11,90,65,0.16)]">
+      <MotionReveal delayMs={0} className="absolute left-[23%] top-[14%] h-[72%] w-[56%]">
+        <div className="group/img h-full w-full overflow-hidden rounded-[18px] border-[3px] border-white bg-white shadow-[0_22px_50px_rgba(11,90,65,0.16)] sm:rounded-[24px] sm:border-4">
           <CollageFrame
             src={main.src}
             alt={main.alt}
@@ -138,8 +138,8 @@ export function AboutCollage() {
         ref={float1Ref}
         className="absolute left-[2%] top-[5%] z-10 h-[26%] w-[30%] transition-transform duration-300 ease-out"
       >
-        <MotionReveal delayMs={110} className="h-full w-full">
-          <div className="animate-float-slow group/img h-full w-full overflow-hidden rounded-[20px] border-[5px] border-white bg-white shadow-[0_18px_40px_rgba(11,90,65,0.15)] transition-transform duration-300 hover:-translate-y-1 sm:border-[8px]">
+        <MotionReveal delayMs={40} className="h-full w-full">
+          <div className="animate-float-slow group/img h-full w-full overflow-hidden rounded-[14px] border-4 border-white bg-white shadow-[0_18px_40px_rgba(11,90,65,0.15)] transition-transform duration-300 hover:-translate-y-1 sm:rounded-[20px] sm:border-[8px]">
             <CollageFrame
               src={small1.src}
               alt={small1.alt}
@@ -152,13 +152,13 @@ export function AboutCollage() {
         </MotionReveal>
       </div>
 
-      {/* Small Photo 2 — Bottom Left overlapping Main (~28% x 24%), hidden below 360px if very tight */}
+      {/* Small Photo 2 — Bottom Left overlapping Main (~28% x 24%) */}
       <div
         ref={float2Ref}
-        className="absolute bottom-[7%] left-[4%] z-10 hidden h-[24%] w-[28%] transition-transform duration-300 ease-out min-[360px]:block"
+        className="absolute bottom-[7%] left-[3%] z-10 h-[24%] w-[28%] transition-transform duration-300 ease-out sm:left-[4%]"
       >
-        <MotionReveal delayMs={170} className="h-full w-full">
-          <div className="animate-float-alt group/img h-full w-full overflow-hidden rounded-[20px] border-[5px] border-white bg-white shadow-[0_18px_40px_rgba(11,90,65,0.15)] transition-transform duration-300 hover:-translate-y-1 sm:border-[8px]">
+        <MotionReveal delayMs={70} className="h-full w-full">
+          <div className="animate-float-alt group/img h-full w-full overflow-hidden rounded-[14px] border-4 border-white bg-white shadow-[0_18px_40px_rgba(11,90,65,0.15)] transition-transform duration-300 hover:-translate-y-1 sm:rounded-[20px] sm:border-[8px]">
             <CollageFrame
               src={small2.src}
               alt={small2.alt}
@@ -176,8 +176,8 @@ export function AboutCollage() {
         ref={float3Ref}
         className="absolute bottom-[4%] right-[2%] z-10 h-[26%] w-[30%] transition-transform duration-300 ease-out"
       >
-        <MotionReveal delayMs={230} className="h-full w-full">
-          <div className="animate-float-slow group/img h-full w-full overflow-hidden rounded-[20px] border-[5px] border-white bg-white shadow-[0_18px_40px_rgba(11,90,65,0.15)] transition-transform duration-300 hover:-translate-y-1 sm:border-[8px]">
+        <MotionReveal delayMs={100} className="h-full w-full">
+          <div className="animate-float-slow group/img h-full w-full overflow-hidden rounded-[14px] border-4 border-white bg-white shadow-[0_18px_40px_rgba(11,90,65,0.15)] transition-transform duration-300 hover:-translate-y-1 sm:rounded-[20px] sm:border-[8px]">
             <CollageFrame
               src={small3.src}
               alt={small3.alt}

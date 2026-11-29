@@ -410,35 +410,35 @@ export function ServicesGrid({
                 }`}
               >
                 <MotionReveal>
-                  <div className="mb-8 flex flex-col gap-5 rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-                    <div>
-                      <div className="inline-flex items-center gap-2 rounded-full border border-[var(--red-100)] bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--red-700)]">
+                  <div className="mb-8 flex flex-row items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-4 sm:p-6">
+                    <div className="min-w-0 flex-1">
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--red-100)] bg-white px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--red-700)] sm:gap-2 sm:px-3.5 sm:py-1 sm:text-xs">
                         <span aria-hidden="true">✦</span>
                         <span>{cat.label}</span>
                         <span aria-hidden="true">✦</span>
                       </div>
-                      <h2 className="mt-3 flex flex-wrap items-center gap-3 text-xl font-bold text-[var(--ink)] sm:text-2xl">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--navy-100)] text-[var(--navy)]">
-                          <CatIcon className="h-5 w-5" aria-hidden="true" />
+                      <h2 className="mt-2.5 flex flex-wrap items-center gap-2 text-lg font-bold text-[var(--ink)] sm:mt-3 sm:gap-3 sm:text-2xl">
+                        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--navy-100)] text-[var(--navy)] sm:h-10 sm:w-10">
+                          <CatIcon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                         </span>
                         <span>{cat.label}</span>
                         <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-[var(--red-700)] shadow-2xs">
                           {services.length} Services
                         </span>
                       </h2>
-                      <p className="mt-2 max-w-2xl text-sm text-[var(--text)]">
+                      <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[var(--text)] sm:text-sm">
                         {cat.intro}
                       </p>
                     </div>
 
                     {/* Manifest-backed category header illustration */}
-                    <div className="relative aspect-[4/3] w-36 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-xs sm:w-44">
+                    <div className="relative hidden aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-xs min-[420px]:block sm:w-44">
                       <ServiceImage
                         src={cat.image}
                         alt={cat.imageAlt}
                         categoryKey={cat.key}
                         priority={catIdx === 0}
-                        sizes="176px"
+                        sizes="(max-width: 640px) 112px, 176px"
                       />
                     </div>
                   </div>

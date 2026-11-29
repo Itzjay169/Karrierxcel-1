@@ -1,14 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
   <defs>
-    <filter id="ch-sh" x="-15%" y="-15%" width="140%" height="145%">
+    <filter id="ch-sh" x="-15%" y="-10%" width="140%" height="150%">
       <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#B3263A" flood-opacity="0.14"/>
     </filter>
+    <linearGradient id="ch-card" x1="14" y1="14" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="ch-bar1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2FAE84"/>
+      <stop offset="100%" stop-color="#0B5A41"/>
+    </linearGradient>
+    <linearGradient id="ch-bar2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E96D7E"/>
+      <stop offset="100%" stop-color="#B3263A"/>
+    </linearGradient>
   </defs>
   <g transform="rotate(-4 60 60)" filter="url(#ch-sh)">
-    <rect x="14" y="14" width="92" height="92" rx="22" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1.5"/>
-    <rect x="31" y="68" width="10" height="16" rx="4" fill="#12805C"/>
-    <rect x="46" y="57" width="10" height="27" rx="4" fill="#B3263A"/>
-    <rect x="61" y="45" width="10" height="39" rx="4" fill="#12805C"/>
-    <rect x="76" y="34" width="10" height="50" rx="4" fill="#B3263A"/>
+    <rect x="14" y="14" width="92" height="92" rx="22" fill="url(#ch-card)" stroke="#E4E7EC" stroke-width="1.5"/>
+    <!-- Bar chart with 3D gradient bars -->
+    <rect x="31" y="68" width="10" height="16" rx="4" fill="url(#ch-bar1)"/>
+    <rect x="46" y="57" width="10" height="27" rx="4" fill="url(#ch-bar2)"/>
+    <rect x="61" y="45" width="10" height="39" rx="4" fill="url(#ch-bar1)"/>
+    <rect x="76" y="34" width="10" height="50" rx="4" fill="url(#ch-bar2)"/>
+    <!-- Bar highlights for 3D effect -->
+    <rect x="32" y="69" width="4" height="14" rx="2" fill="#FFFFFF" fill-opacity="0.25"/>
+    <rect x="47" y="58" width="4" height="25" rx="2" fill="#FFFFFF" fill-opacity="0.25"/>
+    <rect x="62" y="46" width="4" height="37" rx="2" fill="#FFFFFF" fill-opacity="0.25"/>
+    <rect x="77" y="35" width="4" height="48" rx="2" fill="#FFFFFF" fill-opacity="0.25"/>
+    <!-- Growth arrow -->
+    <path d="M36 72 L50 61 L66 50 L81 38" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3" fill="none"/>
+    <polygon points="83,34 86,42 78,40" fill="#C9A227"/>
   </g>
 </svg>

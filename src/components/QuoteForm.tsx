@@ -67,6 +67,8 @@ export function QuoteForm({
 }: QuoteFormProps) {
   const uid = useId();
   const [csrfToken, setCsrfToken] = useState("");
+  const csrfTokenRef = useRef("");
+  const csrfPromiseRef = useRef<Promise<string> | null>(null);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [shakeCount, setShakeCount] = useState(0);
   const [submitStatus, setSubmitStatus] = useState<{
@@ -109,24 +111,36 @@ export function QuoteForm({
   }, [defaultService, setValue]);
 
   const fetchCsrfToken = async (): Promise<string> => {
-    try {
-      const res = await fetch("/api/csrf", {
-        method: "GET",
-        credentials: "same-origin",
-        cache: "no-store",
-      });
-      if (!res.ok) return "";
-      const data = (await res.json()) as { csrfToken?: string };
-      const token = data.csrfToken ?? "";
-      setCsrfToken(token);
-      return token;
-    } catch {
-      return "";
+    if (csrfPromiseRef.current) {
+      return csrfPromiseRef.current;
     }
+
+    const promise = (async () => {
+      try {
+        const res = await fetch("/api/csrf", {
+          method: "GET",
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        if (!res.ok) return "";
+        const data = (await res.json()) as { csrfToken?: string };
+        const token = data.csrfToken ?? "";
+        csrfTokenRef.current = token;
+        setCsrfToken(token);
+        return token;
+      } catch {
+        return "";
+      } finally {
+        csrfPromiseRef.current = null;
+      }
+    })();
+
+    csrfPromiseRef.current = promise;
+    return promise;
   };
 
   const ensureCsrf = () => {
-    if (!csrfToken) {
+    if (!csrfTokenRef.current && !csrfToken) {
       void fetchCsrfToken();
     }
   };
@@ -176,7 +190,7 @@ export function QuoteForm({
     setSubmitStatus({ type: "idle", message: "" });
 
     try {
-      const token = csrfToken || (await fetchCsrfToken());
+      const token = csrfTokenRef.current || (await fetchCsrfToken());
       if (!token) {
         setShakeCount((c) => c + 1);
         setSubmitStatus({
@@ -208,6 +222,11 @@ export function QuoteForm({
       };
 
       if (!res.ok || !body.ok) {
+        if (res.status === 403) {
+          csrfTokenRef.current = "";
+          setCsrfToken("");
+          void fetchCsrfToken();
+        }
         setShakeCount((c) => c + 1);
         setSubmitStatus({
           type: "error",
@@ -239,6 +258,7 @@ export function QuoteForm({
       if (turnstileWidgetId.current && window.turnstile) {
         window.turnstile.reset(turnstileWidgetId.current);
       }
+      csrfTokenRef.current = "";
       void fetchCsrfToken();
       if (onSuccess) {
         onSuccess();
