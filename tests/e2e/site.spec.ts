@@ -129,6 +129,14 @@ test.describe("Services Catalog, Filtering, Home Section & Footer", () => {
   }) => {
     await page.goto("/");
 
+    // Hero renders the floating 3D online learning scene and removes the older rocket-laptop artwork
+    const heroImg = page.locator('img[src*="hero-learning-scene"]');
+    await expect(heroImg).toBeVisible();
+    await expect.poll(() =>
+      heroImg.evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0),
+    ).toBe(true);
+    await expect(page.locator('img[src*="hero-rocket-stage"]')).toHaveCount(0);
+
     const servicesSection = page.locator("#services");
     await expect(servicesSection.locator("article")).toHaveCount(6);
     await expect(

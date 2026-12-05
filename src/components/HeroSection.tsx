@@ -27,9 +27,9 @@ const STAT_ICONS = {
 } as const;
 
 /**
- * Image H-inspired Red + Green 3D animated Hero Section:
+ * Red + Green 3D animated Hero Section:
  * green gradient pill badge, bold 3-line H1 with rotating phrase, hand-drawn brush underline,
- * accent-bar copy, dual pill CTAs with circular ↗ chips, 3D layered laptop/rocket stage, and full-width stats bar.
+ * accent-bar copy, dual pill CTAs with circular arrow chips, 3D floating online learning stage, and full-width stats bar.
  */
 export function HeroSection() {
   const { openQuoteModal } = useQuoteModal();

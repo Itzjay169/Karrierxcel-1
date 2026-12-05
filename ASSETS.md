@@ -23,12 +23,12 @@ All image assets live locally inside one consolidated folder: `public/images/`. 
 
 ## Hero 3D Scene & Accent Tiles (`src/data/hero-images.json`)
 
-The primary hero visual renders a bespoke Crimson-themed 3D rocket-launching laptop scene (`public/images/hero-rocket-stage.webp`, `1200×896` transparent WebP, `76.7 KB`) inside a layered CSS 3D perspective stage, plus three 3D tile SVGs used on `InnerPageHero`:
+The primary hero visual renders a bespoke transparent online learning & mentorship study scene (`public/images/hero-learning-scene.webp`, `1200×675` transparent WebP, `142.3 KB`) inside a multi-plane CSS 3D floating perspective stage, plus three 3D tile SVGs used on `InnerPageHero`:
 
 | Key | File | Notes |
 |---|---|---|
-| `scene` | `public/images/hero-rocket-stage.webp` | Primary crimson 3D rocket-launching laptop scene |
-| `poster` | `public/images/hero-rocket-stage.webp` | Static fallback poster for `prefers-reduced-motion` |
+| `scene` | `public/images/hero-learning-scene.webp` | Primary transparent 3D floating study & mentorship scene |
+| `poster` | `public/images/hero-learning-scene.webp` | Static fallback poster for `prefers-reduced-motion` |
 | `tile-target` | `public/images/hero-tile-target.svg` | Floating 3D Target tile (`InnerPageHero`) |
 | `tile-chart` | `public/images/hero-tile-chart.svg` | Floating 3D Chart tile (`InnerPageHero`) |
 | `tile-globe` | `public/images/hero-tile-globe.svg` | Floating 3D Globe tile (`InnerPageHero`) |
