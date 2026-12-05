@@ -30,8 +30,8 @@ const STATIC_PUBLIC_IMAGES = new Set([
   "apple-touch-icon.png",
   "icon-192x192.png",
   "icon-512x512.png",
-  "why-choose-us-woman.webp",
-  "faq-illustration.svg",
+  "why-choose-us.webp",
+  "faq-scene.webp",
 ]);
 
 function fail(message) {

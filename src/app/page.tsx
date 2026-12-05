@@ -348,7 +348,7 @@ export default function HomePage() {
                 title="Frequently Asked Questions"
                 align="left"
               />
-              <div className="relative mx-auto mt-6 max-w-[290px] sm:max-w-sm lg:mx-0">
+              <div className="relative mx-auto mt-6 max-w-[340px] sm:max-w-[460px] lg:mx-0">
                 <ClaySphere3D
                   size={22}
                   theme="green"
@@ -361,14 +361,15 @@ export default function HomePage() {
                   <IsometricCube3D size={28} theme="gold" />
                 </div>
                 <TiltCard3D tiltMaxDeg={3.5} className="rounded-3xl">
-                  <div className="surface-3d rounded-3xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] p-5">
+                  <div className="surface-3d relative overflow-hidden rounded-3xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] px-3 pt-4 sm:px-5 sm:pt-5">
                     <Image
-                      src="/images/faq-illustration.svg"
-                      alt="FAQ illustration"
-                      width={420}
-                      height={352}
+                      src="/images/faq-scene.webp"
+                      alt="Frequently asked questions — learner considering KarrierXcel services and training"
+                      width={960}
+                      height={640}
+                      sizes="(max-width: 640px) 340px, 460px"
                       loading="lazy"
-                      className="mx-auto block w-full"
+                      className="mx-auto block aspect-[3/2] w-full object-contain object-bottom drop-shadow-[0_14px_22px_rgba(15,23,42,0.14)]"
                     />
                   </div>
                 </TiltCard3D>

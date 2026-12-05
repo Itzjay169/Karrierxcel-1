@@ -149,13 +149,20 @@ test.describe("Services Catalog, Filtering, Home Section & Footer", () => {
     expect(bodyText).not.toMatch(/Loading courses\.\.\./i);
     expect(bodyText).not.toMatch(/Gyaan Lite|Gyaan Plus\+|Gyaan Xpert/i);
 
-    // Why Choose Us renders updated friendly woman illustration
-    const whyImg = page.locator('img[src*="why-choose-us-woman"]');
+    // Why Choose Us & FAQ render updated transparent WebP scenes with old SVG removed
+    const whyImg = page.locator('img[src*="why-choose-us.webp"]');
     await whyImg.scrollIntoViewIfNeeded();
     await expect(whyImg).toBeVisible();
     await expect.poll(() =>
       whyImg.evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0),
     ).toBe(true);
+    const faqImg = page.locator('img[src*="faq-scene.webp"]');
+    await faqImg.scrollIntoViewIfNeeded();
+    await expect(faqImg).toBeVisible();
+    await expect.poll(() =>
+      faqImg.evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0),
+    ).toBe(true);
+    await expect(page.locator('img[src*="faq-illustration.svg"]')).toHaveCount(0);
 
     // Industries Bento Grid (8 items) & Marketing Channels Hub (6 channels) render
     await expect(page.getByRole("heading", { name: /Diverse Industries/i })).toBeVisible();

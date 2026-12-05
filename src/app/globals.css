@@ -679,11 +679,6 @@
   }
 }
 
-/* Organic blob shape for Why Choose Us frame */
-.blob-frame {
-  border-radius: 56% 44% 48% 52% / 44% 52% 48% 56%;
-}
-
 /* Dotted grid helpers for About collage and accents */
 .bg-dots-green {
   background-image: radial-gradient(

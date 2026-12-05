@@ -42,25 +42,25 @@ export function WhyChooseUsSection({
         <div className="mt-12 grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <MotionReveal>
             <TiltCard3D
-              tiltMaxDeg={3.5}
+              tiltMaxDeg={4}
               spotlight={false}
-              className="perspective-stage mx-auto w-full max-w-lg"
+              className="perspective-stage mx-auto mb-5 w-full max-w-[540px] lg:mb-0"
             >
-              <div className="preserve-3d relative p-3">
-                {/* Soft Gradient Ring behind Organic Blob Frame */}
+              <div className="preserve-3d relative pb-4 pt-2 sm:p-3">
+                {/* 3D Frosted Glass Backdrop Stage behind cutout (leaves 100% of floating 3D tiles uncropped) */}
                 <div
                   aria-hidden="true"
-                  className="blob-frame absolute inset-0 bg-gradient-to-tr from-[var(--navy-100)] via-[var(--gold-100)] to-[var(--red-100)] p-1 shadow-inner"
+                  className="pointer-events-none absolute inset-x-3 bottom-5 top-8 rounded-[26px] border border-white/85 bg-gradient-to-tr from-[var(--green-100)]/65 via-[var(--ivory)]/75 to-[var(--red-100)]/55 shadow-[0_20px_42px_-14px_rgba(15,23,42,0.14),inset_0_2px_0_rgba(255,255,255,0.95)] backdrop-blur-xs sm:inset-x-4 sm:bottom-6 sm:top-10"
                 />
-                <div className="blob-frame relative aspect-[4/3] overflow-hidden border-2 border-white bg-[var(--ivory)] shadow-xl">
+                <div className="translate-z-12 relative aspect-[16/9] w-full">
                   <Image
                     src={WHY_CHOOSE_US.illustration.src}
                     alt={WHY_CHOOSE_US.illustration.alt}
                     width={WHY_CHOOSE_US.illustration.width}
                     height={WHY_CHOOSE_US.illustration.height}
-                    sizes="(max-width: 1024px) 100vw, 520px"
+                    sizes="(max-width: 1024px) 100vw, 540px"
                     loading="lazy"
-                    className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                    className="h-full w-full object-contain drop-shadow-[0_18px_28px_rgba(15,23,42,0.18)]"
                   />
                 </div>
 
@@ -82,7 +82,7 @@ export function WhyChooseUsSection({
                 </div>
 
                 {/* Floating 3D Stat Chip 2 */}
-                <div className="animate-float-alt btn-3d-green translate-z-36 absolute right-1 top-2 rounded-2xl border border-white/25 px-3 py-2 text-white sm:right-6 sm:top-3 sm:px-4 sm:py-2.5">
+                <div className="animate-float-alt btn-3d-green translate-z-36 absolute right-1 top-0 rounded-2xl border border-white/25 px-3 py-2 text-white sm:right-6 sm:top-2 sm:px-4 sm:py-2.5">
                   <div className="flex items-center gap-1.5 sm:gap-2">
                     <CheckCircle2
                       className="h-3.5 w-3.5 text-[var(--gold)] sm:h-4 sm:w-4"
@@ -93,13 +93,13 @@ export function WhyChooseUsSection({
                 </div>
 
                 {/* Ambient 3D Geometric Ornaments */}
-                <div className="translate-z-12 absolute -left-2 top-6 hidden sm:block">
-                  <IsometricCube3D size={30} theme="gold" />
+                <div className="translate-z-12 absolute left-0 top-1 hidden sm:block">
+                  <IsometricCube3D size={28} theme="gold" />
                 </div>
                 <ClaySphere3D
                   size={20}
                   theme="green"
-                  className="translate-z-24 absolute bottom-2 right-2 hidden sm:block"
+                  className="translate-z-24 absolute -bottom-1 right-3 hidden sm:block"
                 />
               </div>
             </TiltCard3D>

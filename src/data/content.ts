@@ -269,10 +269,10 @@ export const WHY_CHOOSE_US = {
   subtitle:
   "Practical training and full-suite digital execution built around real market needs—not outdated theory.",
   illustration: {
-    src: "/images/why-choose-us-woman.webp",
-    alt: "KarrierXcel learner mentoring and growth illustration",
-    width: 960,
-    height: 720,
+    src: "/images/why-choose-us.webp",
+    alt: "KarrierXcel learner mentoring, 3D skill icons, and digital growth illustration",
+    width: 1080,
+    height: 608,
   },
   benefits: [
     {
