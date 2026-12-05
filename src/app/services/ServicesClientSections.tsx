@@ -200,10 +200,10 @@ function ServiceCard({
     <TiltCard3D className="h-full rounded-2xl">
       <article
         id={service.slug}
-        className="group card-hover-lift flex h-full scroll-mt-40 flex-col rounded-2xl border border-[var(--border)] bg-white p-4 shadow-xs hover:border-[var(--navy-100)] hover:shadow-lg sm:p-5"
+        className="group surface-3d flex h-full scroll-mt-40 flex-col rounded-2xl border border-[var(--border)] bg-white p-4 hover:border-[var(--navy-100)] sm:p-5"
       >
         {/* Top Responsive Portrait Poster Frame */}
-        <div className="relative mb-4 aspect-[3/4] max-h-[380px] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] sm:max-h-[420px] lg:max-h-none">
+        <div className="relative mb-4 aspect-[3/4] max-h-[380px] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] shadow-xs sm:max-h-[420px] lg:max-h-none">
           <ServiceImage
             src={service.image}
             alt={service.imageAlt}
@@ -214,7 +214,7 @@ function ServiceCard({
             className="transition-transform duration-300 group-hover:scale-[1.03]"
           />
           <span
-            className="absolute bottom-3 left-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--navy-100)] bg-white/95 text-[var(--navy)] shadow-sm transition-all duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-600)] group-hover:text-white"
+            className="clay-icon-white absolute bottom-3 left-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white text-[var(--navy)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6"
             aria-hidden="true"
           >
             <Icon className="h-5 w-5" />
@@ -222,7 +222,7 @@ function ServiceCard({
           <Link
             href={`/services/${service.slug}`}
             aria-label={`Learn more about ${service.title}`}
-            className="btn-press absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--red-600)] text-white shadow-sm hover:bg-[var(--red-700)]"
+            className="clay-icon-red btn-press absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full text-white"
           >
             <ArrowRight
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -271,7 +271,7 @@ function ServiceCard({
           <button
             type="button"
             onClick={() => openQuoteModal(service.title)}
-            className="btn-press btn-shimmer inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--red-600)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[var(--red-700)] hover:shadow-md"
+            className="btn-3d-red btn-shimmer inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold text-white"
           >
             <span>Get Quote</span>
             <ArrowRight
@@ -281,7 +281,7 @@ function ServiceCard({
           </button>
           <Link
             href={`/services/${service.slug}`}
-            className="btn-press inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--border)] bg-white px-4 py-2.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--navy)] hover:bg-[var(--navy-100)] hover:text-[var(--navy)]"
+            className="btn-3d-white inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--border)] px-4 py-2.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--navy)] hover:text-[var(--navy)]"
           >
             Details
           </Link>
@@ -410,19 +410,19 @@ export function ServicesGrid({
                 }`}
               >
                 <MotionReveal>
-                  <div className="mb-8 flex flex-row items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-4 sm:gap-5 sm:p-6">
+                  <div className="surface-3d mb-8 flex flex-row items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-4 sm:gap-5 sm:p-6">
                     <div className="min-w-0 flex-1">
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--red-100)] bg-white px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--red-700)] sm:gap-2 sm:px-3.5 sm:py-1 sm:text-xs">
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--red-100)] bg-white px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--red-700)] shadow-2xs sm:gap-2 sm:px-3.5 sm:py-1 sm:text-xs">
                         <span aria-hidden="true">✦</span>
                         <span>{cat.label}</span>
                         <span aria-hidden="true">✦</span>
                       </div>
                       <h2 className="mt-2.5 flex flex-wrap items-center gap-2 text-lg font-bold text-[var(--ink)] sm:mt-3 sm:gap-3 sm:text-2xl">
-                        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--navy-100)] text-[var(--navy)] sm:h-10 sm:w-10">
+                        <span className="clay-icon-green inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white sm:h-10 sm:w-10">
                           <CatIcon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                         </span>
                         <span>{cat.label}</span>
-                        <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-[var(--red-700)] shadow-2xs">
+                        <span className="rounded-full border border-[var(--border)] bg-white px-2.5 py-0.5 text-xs font-semibold text-[var(--red-700)] shadow-xs">
                           {services.length} Services
                         </span>
                       </h2>
@@ -431,8 +431,8 @@ export function ServicesGrid({
                       </p>
                     </div>
 
-                    {/* Manifest-backed responsive category poster */}
-                    <div className="relative aspect-[3/4] w-[72px] shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-xs min-[420px]:w-24 sm:w-32">
+                    {/* Manifest-backed responsive 3D category poster */}
+                    <div className="surface-3d relative aspect-[3/4] w-[72px] shrink-0 overflow-hidden rounded-xl border border-white bg-white min-[420px]:w-24 sm:w-32">
                       <ServiceImage
                         src={cat.image}
                         alt={cat.imageAlt}
@@ -476,7 +476,7 @@ export function ServicesGrid({
               <button
                 type="button"
                 onClick={() => setShowAllMobile(true)}
-                className="btn-press inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--navy)] bg-white px-7 py-3 text-sm font-semibold text-[var(--navy)] shadow-xs hover:bg-[var(--navy)] hover:text-white"
+                className="btn-3d-white inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--navy)] px-7 py-3 text-sm font-semibold text-[var(--navy)] hover:bg-[var(--navy)] hover:text-white"
               >
                 <span>
                   Show More ({SERVICES.length - MOBILE_INITIAL_BATCH} Remaining)

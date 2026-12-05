@@ -83,8 +83,8 @@ export function HomeServicesGrid() {
             >
               <MotionReveal delayMs={(idx % 3) * 60} className="h-full">
                 <TiltCard3D className="h-full rounded-2xl">
-                  <article className="group card-hover-lift flex h-full flex-col rounded-2xl border border-[var(--border)] bg-white p-4 shadow-xs hover:border-[var(--green-100)] hover:shadow-lg sm:p-5">
-                    <div className="relative mb-4 aspect-[3/4] max-h-[340px] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] sm:max-h-[420px] lg:max-h-none">
+                  <article className="group surface-3d flex h-full flex-col rounded-2xl border border-[var(--border)] bg-white p-4 hover:border-[var(--green-100)] sm:p-5">
+                    <div className="relative mb-4 aspect-[3/4] max-h-[340px] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] shadow-xs sm:max-h-[420px] lg:max-h-none">
                       <ServiceImage
                         src={cat.image}
                         alt={cat.imageAlt}
@@ -94,7 +94,7 @@ export function HomeServicesGrid() {
                         className="transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                       <span
-                        className="absolute bottom-2.5 left-2.5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--green-100)] bg-white/95 text-[var(--green-700)] shadow-sm transition-all duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-600)] group-hover:text-white sm:bottom-3 sm:left-3 sm:h-11 sm:w-11"
+                        className="clay-icon-white absolute bottom-2.5 left-2.5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white text-[var(--green-700)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 sm:bottom-3 sm:left-3 sm:h-11 sm:w-11"
                         aria-hidden="true"
                       >
                         <CatIcon className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -102,7 +102,7 @@ export function HomeServicesGrid() {
                       <Link
                         href={`/services?category=${cat.key}#${cat.key}`}
                         aria-label={`View all services in ${cat.label}`}
-                        className="btn-press absolute right-2.5 top-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--red-600)] text-white shadow-sm hover:bg-[var(--red-700)] sm:right-3 sm:top-3"
+                        className="clay-icon-red btn-press absolute right-2.5 top-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full text-white sm:right-3 sm:top-3"
                       >
                         <ArrowRight
                           className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -164,7 +164,7 @@ export function HomeServicesGrid() {
           onClick={() => scrollToIndex(activeIndex - 1)}
           disabled={activeIndex === 0}
           aria-label="Previous service category"
-          className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-white text-[var(--ink)] shadow-xs disabled:cursor-not-allowed disabled:opacity-40"
+          className="btn-3d-white inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -198,7 +198,7 @@ export function HomeServicesGrid() {
           onClick={() => scrollToIndex(activeIndex + 1)}
           disabled={activeIndex >= total - 1}
           aria-label="Next service category"
-          className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-white text-[var(--ink)] shadow-xs disabled:cursor-not-allowed disabled:opacity-40"
+          className="btn-3d-white inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>

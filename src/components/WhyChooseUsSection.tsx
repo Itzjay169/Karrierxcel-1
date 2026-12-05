@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CheckCircle2, Layers, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { MotionReveal } from "./MotionReveal";
 import { AnimatedHeading } from "./AnimatedHeading";
+import { ClaySphere3D, IsometricCube3D } from "./Objects3D";
 import { TiltCard3D } from "./TiltCard3D";
 import { WHY_CHOOSE_US } from "@/data/content";
 
@@ -64,9 +65,9 @@ export function WhyChooseUsSection({
                 </div>
 
                 {/* Floating 3D Stat Chip 1 */}
-                <div className="animate-float-slow translate-z-24 absolute -bottom-3 left-1 rounded-2xl border border-[var(--border)] bg-white/95 px-3 py-2 shadow-lg backdrop-blur-xs sm:left-6 sm:px-4 sm:py-2.5">
+                <div className="animate-float-slow surface-3d translate-z-24 absolute -bottom-3 left-1 rounded-2xl border border-[var(--border)] bg-white/95 px-3 py-2 backdrop-blur-xs sm:left-6 sm:px-4 sm:py-2.5">
                   <div className="flex items-center gap-2 sm:gap-2.5">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--red-100)] text-[var(--red-700)] sm:h-8 sm:w-8">
+                    <span className="clay-icon-red inline-flex h-7 w-7 items-center justify-center rounded-xl text-white sm:h-8 sm:w-8">
                       <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                     </span>
                     <div>
@@ -81,7 +82,7 @@ export function WhyChooseUsSection({
                 </div>
 
                 {/* Floating 3D Stat Chip 2 */}
-                <div className="animate-float-alt translate-z-36 absolute right-1 top-2 rounded-2xl border border-white/20 bg-[var(--navy)] px-3 py-2 text-white shadow-lg sm:right-6 sm:top-3 sm:px-4 sm:py-2.5">
+                <div className="animate-float-alt btn-3d-green translate-z-36 absolute right-1 top-2 rounded-2xl border border-white/25 px-3 py-2 text-white sm:right-6 sm:top-3 sm:px-4 sm:py-2.5">
                   <div className="flex items-center gap-1.5 sm:gap-2">
                     <CheckCircle2
                       className="h-3.5 w-3.5 text-[var(--gold)] sm:h-4 sm:w-4"
@@ -90,6 +91,16 @@ export function WhyChooseUsSection({
                     <span className="text-[11px] font-semibold sm:text-xs">Fast Support</span>
                   </div>
                 </div>
+
+                {/* Ambient 3D Geometric Ornaments */}
+                <div className="translate-z-12 absolute -left-2 top-6 hidden sm:block">
+                  <IsometricCube3D size={30} theme="gold" />
+                </div>
+                <ClaySphere3D
+                  size={20}
+                  theme="green"
+                  className="translate-z-24 absolute bottom-2 right-2 hidden sm:block"
+                />
               </div>
             </TiltCard3D>
           </MotionReveal>
@@ -99,8 +110,8 @@ export function WhyChooseUsSection({
               const Icon = BENEFIT_ICONS[idx % BENEFIT_ICONS.length];
               return (
                 <MotionReveal key={b.title} delayMs={idx * 70}>
-                  <div className="group flex items-start gap-3.5 rounded-2xl border border-[var(--border)] bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--red-600)]/30 hover:shadow-md sm:gap-4 sm:p-5">
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--navy-100)] text-[var(--navy)] transition-transform duration-200 group-hover:scale-110 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
+                  <div className="group surface-3d flex items-start gap-3.5 rounded-2xl border border-[var(--border)] bg-white p-4 hover:border-[var(--red-600)]/30 sm:gap-4 sm:p-5">
+                    <span className="clay-icon-green inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
@@ -122,7 +133,7 @@ export function WhyChooseUsSection({
           {WHY_CHOOSE_US.statTiles.map((tile) => (
             <div
               key={tile.label}
-              className={`rounded-2xl p-4 text-center shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5 ${tileBg}`}
+              className={`surface-3d rounded-2xl p-4 text-center sm:p-5 ${tileBg}`}
             >
               <p className="text-xl font-bold text-[var(--navy)] sm:text-2xl">
                 {tile.value}

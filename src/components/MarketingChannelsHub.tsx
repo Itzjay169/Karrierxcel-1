@@ -7,6 +7,7 @@ import Link from "next/link";
 import { BarChart3, Layers, Target, Zap } from "lucide-react";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { MotionReveal } from "@/components/MotionReveal";
+import { ClaySphere3D, OrbitalHalo3D } from "@/components/Objects3D";
 import { ParticleCanvas } from "@/components/ParticleCanvas";
 import { CHANNELS_SECTION, SITE_CONFIG, type MarketingChannelItem } from "@/data/content";
 
@@ -78,7 +79,7 @@ function ChannelCard3D({
           ref={cardRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          className="preserve-3d relative flex h-full flex-col items-start gap-3 overflow-hidden rounded-2xl border border-[var(--border)] bg-white/95 p-3.5 shadow-sm backdrop-blur-xs transition-[transform,box-shadow,border-color] duration-200 ease-out hover:border-[var(--green-600)]/40 hover:shadow-lg active:scale-[0.985] sm:flex-row sm:gap-4 sm:p-5"
+          className="preserve-3d surface-3d relative flex h-full flex-col items-start gap-3 overflow-hidden rounded-2xl border border-[var(--border)] bg-white/95 p-3.5 backdrop-blur-xs hover:border-[var(--green-600)]/40 active:scale-[0.985] sm:flex-row sm:gap-4 sm:p-5"
         >
           <div
             ref={spotRef}
@@ -86,8 +87,8 @@ function ChannelCard3D({
             className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300"
           />
 
-          {/* 3D Extruded Tile Asset with graceful icon fallback */}
-          <div className="translate-z-24 relative h-11 w-11 shrink-0 transition-transform duration-200 group-hover:scale-105 sm:h-14 sm:w-14">
+          {/* 3D Extruded Tile Asset inside raised pedestal with graceful icon fallback */}
+          <div className="clay-icon-white translate-z-24 relative h-12 w-12 shrink-0 rounded-2xl border border-white p-1.5 transition-transform duration-200 group-hover:scale-105 sm:h-15 sm:w-15">
             {imgError ? (
               <div
                 style={{ backgroundColor: channel.accentHex }}
@@ -215,7 +216,7 @@ export function MarketingChannelsHub() {
                   aria-hidden="true"
                   className="animate-hub-spin-reverse pointer-events-none absolute inset-4 rounded-full border border-[var(--red-600)]/35 border-t-[var(--red-600)]"
                 />
-                <div className="relative z-10 flex h-32 w-32 items-center justify-center rounded-full border-2 border-white bg-white/95 p-4 shadow-xl shadow-emerald-950/15 backdrop-blur-xs">
+                <div className="animate-float-slow relative z-10 flex h-32 w-32 items-center justify-center rounded-full border-2 border-white bg-[radial-gradient(circle_at_30%_25%,#ffffff_0%,#f8fafc_60%,#e2e8f0_100%)] p-4 shadow-[0_6px_0_#cbd5e1,0_18px_36px_rgba(11,90,65,0.2)]">
                   {logoError ? (
                     <span className="text-base font-extrabold text-[var(--green-700)]">
                       {SITE_CONFIG.brandName}
@@ -283,7 +284,7 @@ export function MarketingChannelsHub() {
 
             {/* Center 3D Glowing Orb Hub (desktop) */}
             <div className="hidden items-center justify-center lg:col-span-4 lg:flex">
-              <div className="relative flex h-60 w-60 items-center justify-center">
+              <div className="relative flex h-64 w-64 items-center justify-center">
                 {/* Soft Aura behind Orb */}
                 <div
                   aria-hidden="true"
@@ -291,18 +292,26 @@ export function MarketingChannelsHub() {
                 />
                 {/* Dynamic WebGL orbital points */}
                 <HubOrbWebGL />
+                {/* 3D tilted equatorial halo + orbiting crimson bead */}
+                <OrbitalHalo3D />
                 {/* Outer dashed spinning emerald ring */}
                 <div
                   aria-hidden="true"
-                  className="animate-hub-spin pointer-events-none absolute inset-2 rounded-full border-2 border-dashed border-[var(--green-600)]/45"
+                  className="animate-hub-spin pointer-events-none absolute inset-3 rounded-full border-2 border-dashed border-[var(--green-600)]/45"
                 />
                 {/* Inner counter-spinning crimson accent arc */}
                 <div
                   aria-hidden="true"
-                  className="animate-hub-spin-reverse pointer-events-none absolute inset-6 rounded-full border border-[var(--red-600)]/35 border-t-[var(--red-600)]"
+                  className="animate-hub-spin-reverse pointer-events-none absolute inset-7 rounded-full border border-[var(--red-600)]/35 border-t-[var(--red-600)]"
                 />
-                {/* Center Glowing Ceramic Hub holding client PNG logo */}
-                <div className="relative z-10 flex h-40 w-40 items-center justify-center rounded-full border-2 border-white bg-white/95 p-5 shadow-2xl shadow-emerald-950/15 backdrop-blur-xs">
+                <ClaySphere3D
+                  size={20}
+                  theme="gold"
+                  floatAlt
+                  className="absolute right-2 top-3 z-20"
+                />
+                {/* Center 3D Ceramic Dome Hub holding client PNG logo */}
+                <div className="animate-float-slow relative z-10 flex h-40 w-40 items-center justify-center rounded-full border-2 border-white bg-[radial-gradient(circle_at_30%_24%,#ffffff_0%,#f8fafc_58%,#e2e8f0_100%)] p-5 shadow-[0_8px_0_#cbd5e1,0_24px_45px_rgba(11,90,65,0.22)]">
                   {logoError ? (
                     <span className="text-lg font-extrabold text-[var(--green-700)]">
                       {SITE_CONFIG.brandName}
@@ -338,11 +347,11 @@ export function MarketingChannelsHub() {
             return (
               <div
                 key={chip.label}
-                className="flex min-h-[52px] items-center justify-start gap-2.5 rounded-2xl border border-[var(--border)] bg-[var(--ivory)] px-3 py-2.5 text-left shadow-2xs transition-colors hover:border-[var(--green-600)]/35 hover:bg-white sm:justify-center sm:gap-3 sm:px-4 sm:py-3 sm:text-center"
+                className="surface-3d flex min-h-[52px] items-center justify-start gap-2.5 rounded-2xl border border-[var(--border)] bg-[var(--ivory)] px-3 py-2.5 text-left hover:border-[var(--green-600)]/35 hover:bg-white sm:justify-center sm:gap-3 sm:px-4 sm:py-3 sm:text-center"
               >
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--green-100)] text-[var(--green-700)]"
+                  className="clay-icon-green inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white"
                 >
                   <ChipIcon className="h-4 w-4" />
                 </span>

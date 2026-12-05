@@ -7,14 +7,14 @@ import {
   ArrowRight,
   CheckCircle2,
   MessageCircle,
-  Phone,
 } from "lucide-react";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { MotionReveal } from "@/components/MotionReveal";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { ServiceImage } from "@/components/ServiceImage";
+import { StartYourJourneyBand } from "@/components/StartYourJourneyBand";
 import { TiltCard3D } from "@/components/TiltCard3D";
-import { CTA_BAND, SITE_CONFIG } from "@/data/content";
+import { SITE_CONFIG } from "@/data/content";
 import {
   SERVICES,
   getServiceBySlug,
@@ -129,7 +129,7 @@ export default async function ServiceDetailPage({
                 {service.description}
               </p>
 
-              <div className="mt-6 rounded-2xl border border-[var(--border)] bg-white p-6 shadow-xs">
+              <div className="surface-3d mt-6 rounded-2xl border border-[var(--border)] bg-white p-6">
                 <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--ink)]">
                   What Is Included
                 </h2>
@@ -159,7 +159,7 @@ export default async function ServiceDetailPage({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-press inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border)] bg-white px-6 py-3 text-sm font-semibold text-[var(--ink)] hover:border-emerald-700 hover:bg-emerald-50 hover:text-emerald-950"
+                  className="btn-3d-white inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-semibold text-[var(--ink)] hover:border-emerald-700 hover:text-emerald-950"
                 >
                   <MessageCircle
                     className="h-4 w-4 text-emerald-700"
@@ -170,8 +170,8 @@ export default async function ServiceDetailPage({
               </div>
             </div>
 
-            <TiltCard3D tiltMaxDeg={3} className="mx-auto w-full max-w-xs rounded-3xl sm:max-w-sm lg:max-w-[420px]">
-              <div className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-white p-4 shadow-md sm:p-5">
+            <TiltCard3D tiltMaxDeg={4} className="mx-auto w-full max-w-xs rounded-3xl sm:max-w-sm lg:max-w-[420px]">
+              <div className="surface-3d relative overflow-hidden rounded-3xl border border-[var(--border)] bg-white p-4 sm:p-5">
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)]">
                   <ServiceImage
                     src={service.image}
@@ -182,7 +182,7 @@ export default async function ServiceDetailPage({
                     sizes="(max-width: 640px) 320px, (max-width: 1024px) 384px, 420px"
                   />
                   <span
-                    className="absolute bottom-4 left-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--navy-100)] bg-white text-[var(--navy)] shadow-md"
+                    className="clay-icon-white absolute bottom-4 left-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white text-[var(--navy)]"
                     aria-hidden="true"
                   >
                     <Icon className="h-6 w-6" />
@@ -233,7 +233,7 @@ export default async function ServiceDetailPage({
                     className="h-full"
                   >
                     <TiltCard3D className="h-full rounded-2xl">
-                      <article className="group card-hover-lift flex h-full flex-col rounded-2xl border border-[var(--border)] bg-white p-5 shadow-xs hover:border-[var(--navy-100)] hover:shadow-md">
+                      <article className="group surface-3d flex h-full flex-col rounded-2xl border border-[var(--border)] bg-white p-5 hover:border-[var(--navy-100)]">
                         <div className="relative mb-3 aspect-[3/4] max-h-[380px] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] sm:max-h-[420px] lg:max-h-none">
                           <ServiceImage
                             src={rel.image}
@@ -244,7 +244,7 @@ export default async function ServiceDetailPage({
                             className="transition-transform duration-300 group-hover:scale-[1.03]"
                           />
                           <span
-                            className="absolute bottom-2.5 left-2.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--navy-100)] bg-white/95 text-[var(--navy)] shadow-xs transition-all duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-600)] group-hover:text-white"
+                            className="clay-icon-white absolute bottom-2.5 left-2.5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white text-[var(--navy)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6"
                             aria-hidden="true"
                           >
                             <RelIcon className="h-4 w-4" />
@@ -281,27 +281,12 @@ export default async function ServiceDetailPage({
         </section>
       )}
 
-      {/* CTA Band — Deep Navy */}
-      <section className="bg-navy-cta py-14 text-white">
-        <div className="mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
-          <AnimatedHeading
-            eyebrow={CTA_BAND.eyebrow}
-            title={CTA_BAND.title}
-            subtitle={`Interested in ${service.title}? Request a tailored quote or speak with our team directly.`}
-            tone="dark"
-          />
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <ServicesCta serviceTitle={service.title} />
-            <a
-              href={SITE_CONFIG.contact.phoneHref}
-              className="btn-press inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20"
-            >
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              {CTA_BAND.secondaryButton}
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* Start Your Journey CTA Band — Vibrant Red + 3D Elements */}
+      <StartYourJourneyBand
+        compact
+        subtitle={`Interested in ${service.title}? Request a tailored quote or speak with our team directly.`}
+        primaryAction={<ServicesCta serviceTitle={service.title} />}
+      />
     </>
   );
 }

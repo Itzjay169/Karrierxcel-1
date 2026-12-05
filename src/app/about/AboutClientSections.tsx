@@ -11,7 +11,7 @@ export function AboutClientSections() {
       <button
         type="button"
         onClick={() => openQuoteModal()}
-        className="group btn-press btn-shimmer inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-[var(--navy)] shadow-sm hover:bg-[var(--ivory)] hover:shadow-md"
+        className="group btn-3d-white btn-shimmer inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/80 px-7 py-3 text-sm font-semibold text-[var(--red-700)]"
       >
         <span>Get Free Quote</span>
         <ArrowRight

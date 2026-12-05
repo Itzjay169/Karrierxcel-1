@@ -165,6 +165,9 @@ test.describe("Services Catalog, Filtering, Home Section & Footer", () => {
     // Footer uses red theme and lists all 6 main categories + View All Services and no Courses link
     const footer = page.getByRole("contentinfo");
     await expect(footer).toHaveClass(/bg-red-footer/);
+    const journeySection = page.locator("section.bg-red-cta");
+    await expect(journeySection).toHaveCount(1);
+    await expect(journeySection).toContainText(/Start Your Journey/i);
     for (const cat of SERVICE_CATEGORIES.filter((c) => c.featuredOnHome)) {
       await expect(footer.getByRole("link", { name: cat.label, exact: true })).toBeVisible();
     }
@@ -198,7 +201,7 @@ test.describe("Services Catalog, Filtering, Home Section & Footer", () => {
     expect(hasOverflow).toBe(false);
   });
 
-  test("about page renders founders Sushil Nayak & Suvrajyoti Sahoo cleanly without removed team members", async ({
+  test("about page renders founders Sushil Nayak & Suvrajyoti Sahoo cleanly and red Start Your Journey CTA band", async ({
     page,
   }) => {
     await page.goto("/about");
@@ -209,6 +212,8 @@ test.describe("Services Catalog, Filtering, Home Section & Footer", () => {
     expect(body).toContain("Co-Founder");
     const forbidden = new RegExp(["a", "n", "u", "p"].join(""), "i");
     expect(body).not.toMatch(forbidden);
+    await expect(page.locator("section.bg-red-cta")).toHaveCount(1);
+    await expect(page.getByRole("contentinfo")).toHaveClass(/bg-red-footer/);
   });
 
   test("services page lists all 15 services in 6 categories, filters via click/keyboard/URL, and opens pre-filled Get Quote modal", async ({
@@ -216,6 +221,10 @@ test.describe("Services Catalog, Filtering, Home Section & Footer", () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/services");
+
+    // Verify red Start Your Journey section & red Footer on /services as well
+    await expect(page.locator("section.bg-red-cta")).toHaveCount(1);
+    await expect(page.getByRole("contentinfo")).toHaveClass(/bg-red-footer/);
 
     // Verify all 15 service cards exist, exact names match, and all service posters are non-SVG raster images
     const cards = page.locator("#services-grid article");

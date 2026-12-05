@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { InnerPageHero } from "@/components/InnerPageHero";
-import { ParticleCanvas } from "@/components/ParticleCanvas";
 import { ProcessStepper } from "@/components/ProcessStepper";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { SITE_CONFIG, CTA_BAND } from "@/data/content";
+import { StartYourJourneyBand } from "@/components/StartYourJourneyBand";
+import { SITE_CONFIG } from "@/data/content";
 import { SERVICES, SERVICE_CATEGORIES } from "@/data/services";
 import { ServicesGrid } from "./ServicesClientSections";
 import { ServicesCta } from "./ServicesCta";
@@ -44,7 +44,7 @@ export default async function ServicesPage({
         subtitle={`From social media marketing and paid advertising to website development, design, SEO, and lead automation — ${SERVICES.length} focused services across ${SERVICE_CATEGORIES.length} categories.`}
       />
 
-      {/* Sticky Category Filter + 40 Services Grid */}
+      {/* Sticky Category Filter + 15 Services Grid */}
       <ServicesGrid initialCategory={validCategory} />
 
       {/* Process Section */}
@@ -71,27 +71,8 @@ export default async function ServicesPage({
         </div>
       </section>
 
-      {/* CTA Band — Deep Emerald Green */}
-      <section className="bg-green-cta relative overflow-hidden py-14 text-white">
-        <ParticleCanvas density="light" />
-        <div className="relative z-10 mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
-          <AnimatedHeading
-            eyebrow={CTA_BAND.eyebrow}
-            title={CTA_BAND.title}
-            subtitle={CTA_BAND.description}
-            tone="dark"
-          />
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <ServicesCta />
-            <a
-              href={SITE_CONFIG.contact.phoneHref}
-              className="btn-press inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20"
-            >
-              {CTA_BAND.secondaryButton}
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* Start Your Journey CTA Band — Vibrant Red + 3D Elements */}
+      <StartYourJourneyBand compact primaryAction={<ServicesCta />} />
     </>
   );
 }

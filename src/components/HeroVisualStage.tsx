@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Layers, Rocket } from "lucide-react";
+import { ClaySphere3D, OrbitalHalo3D } from "@/components/Objects3D";
 import heroImagesManifest from "@/data/hero-images.json" with { type: "json" };
 
 const manifest = heroImagesManifest as Record<string, string>;
@@ -203,12 +204,27 @@ export function HeroVisualStage() {
           pointerActive ? "" : "animate-hero-3d-sway"
         }`}
       >
-        {/* 3a. Back 3D rotating orbital depth ring */}
+        {/* 3a. Back 3D rotating orbital depth ring + tilted 3D halo */}
         <div
           data-depth="-14"
           className="pointer-events-none absolute left-[34%] top-[15%] h-[58%] w-[46%] transition-transform duration-300 ease-out"
         >
           <div className="animate-hub-spin h-full w-full rounded-full border border-dashed border-[var(--red-600)]/20" />
+          <OrbitalHalo3D className="opacity-75" />
+        </div>
+
+        {/* 3a-bis. Floating 3D glossy sculpted spheres in clear negative space */}
+        <div
+          data-depth="20"
+          className="pointer-events-none absolute left-[6%] top-[68%] transition-transform duration-300 ease-out"
+        >
+          <ClaySphere3D size={20} theme="gold" />
+        </div>
+        <div
+          data-depth="26"
+          className="pointer-events-none absolute right-[5%] top-[8%] transition-transform duration-300 ease-out"
+        >
+          <ClaySphere3D size={24} theme="red" floatAlt />
         </div>
 
         {/* 3b. Core 3D Transparent Crimson Illustration Layer with real contour shadow */}

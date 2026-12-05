@@ -114,12 +114,12 @@ export function TestimonialsCarousel({ items }: TestimonialsCarouselProps) {
           return (
             <blockquote
               key={`${t.id}-${slot}`}
-              className={`${visibilityClass} h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-6 shadow-xs transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-[var(--navy-100)] hover:shadow-md`}
+              className={`${visibilityClass} surface-3d h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-6 hover:border-[var(--navy-100)]`}
             >
               <div>
                 <span
                   aria-hidden="true"
-                  className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--red-100)] text-[var(--red-700)]"
+                  className="clay-icon-red mb-3 inline-flex h-10 w-10 items-center justify-center rounded-2xl text-white"
                 >
                   <Quote className="h-4 w-4" />
                 </span>
@@ -131,9 +131,9 @@ export function TestimonialsCarousel({ items }: TestimonialsCarouselProps) {
               <footer className="mt-5 flex items-center gap-3 border-t border-[var(--border)]/70 pt-4">
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[var(--red-600)] via-[var(--gold)] to-[var(--navy)] p-[2px]"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[var(--red-600)] via-[var(--gold)] to-[var(--navy)] p-[2px] shadow-[0_3px_0_rgba(15,23,42,0.12)]"
                 >
-                  <span className="inline-flex h-full w-full items-center justify-center rounded-full bg-white text-xs font-bold text-[var(--navy)]">
+                  <span className="inline-flex h-full w-full items-center justify-center rounded-full bg-white text-xs font-bold text-[var(--navy)] shadow-inner">
                     {initials}
                   </span>
                 </span>
@@ -157,7 +157,7 @@ export function TestimonialsCarousel({ items }: TestimonialsCarouselProps) {
           type="button"
           onClick={prev}
           aria-label="Previous testimonial"
-          className="btn-press inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-white text-[var(--ink)] shadow-xs hover:border-[var(--navy)] hover:bg-[var(--navy)] hover:text-white"
+          className="btn-3d-white inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink)] hover:border-[var(--navy)] hover:text-[var(--navy)]"
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -191,7 +191,7 @@ export function TestimonialsCarousel({ items }: TestimonialsCarouselProps) {
           type="button"
           onClick={next}
           aria-label="Next testimonial"
-          className="btn-press inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-white text-[var(--ink)] shadow-xs hover:border-[var(--navy)] hover:bg-[var(--navy)] hover:text-white"
+          className="btn-3d-white inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink)] hover:border-[var(--navy)] hover:text-[var(--navy)]"
         >
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>

@@ -13,6 +13,7 @@ import {
   InstagramIcon,
   LinkedInIcon,
 } from "@/components/SocialBrandIcons";
+import { ClaySphere3D, IsometricCube3D } from "@/components/Objects3D";
 import { NAV_ITEMS, SITE_CONFIG } from "@/data/content";
 import { MAIN_SERVICE_CATEGORIES } from "@/data/services";
 
@@ -26,16 +27,25 @@ const SOCIAL_ICON_MAP: Record<string, React.ComponentType<{ className?: string }
 
 export function Footer() {
   return (
-    <footer className="bg-red-footer relative overflow-hidden text-white">
-      {/* Subtle Top Gradient Accent Strip */}
+    <footer className="bg-red-footer relative overflow-hidden border-t border-white/25 text-white shadow-[0_-10px_28px_rgba(69,10,10,0.2)]">
+      {/* Subtle 3D Metallic Top Gradient Accent Strip separating Start Your Journey & Footer */}
       <div
         aria-hidden="true"
-        className="h-1 w-full bg-gradient-to-r from-[var(--green-500)] via-amber-200 to-white/75"
+        className="h-1.5 w-full bg-gradient-to-r from-amber-300 via-white/90 to-rose-200"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-3xl"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[30%] top-12 hidden flex-col items-center gap-3 xl:flex"
+      >
+        <div className="animate-float-slow opacity-45">
+          <IsometricCube3D size={32} theme="glass" />
+        </div>
+        <ClaySphere3D size={18} theme="gold" floatAlt className="mr-5 opacity-70" />
+      </div>
 
       <div className="relative mx-auto max-w-[1240px] px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
         <div className="grid grid-cols-1 gap-8 min-[360px]:grid-cols-2 lg:grid-cols-4 lg:gap-10">
@@ -43,13 +53,14 @@ export function Footer() {
           <div className="space-y-4 min-[360px]:col-span-2 lg:col-span-1">
             <Link
               href="/"
-              className="inline-flex cursor-pointer items-center rounded-2xl bg-white p-2.5 shadow-sm"
+              className="surface-3d inline-flex cursor-pointer items-center rounded-2xl border border-white bg-white p-2.5"
             >
               <Image
                 src={SITE_CONFIG.logo.src}
                 alt={SITE_CONFIG.logo.alt}
                 width={SITE_CONFIG.logo.width}
                 height={SITE_CONFIG.logo.height}
+                sizes="64px"
                 className="h-12 w-auto"
               />
             </Link>
@@ -71,7 +82,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Follow KarrierXcel on ${social.name}`}
-                    className="btn-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/15 text-white transition-colors duration-200 hover:border-white hover:bg-white hover:text-[var(--red-700)]"
+                    className="btn-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/35 bg-[#8f1d2e]/55 text-white shadow-[0_3px_0_rgba(69,10,10,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] transition-colors duration-200 hover:border-white hover:bg-white hover:text-[var(--red-700)]"
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </a>

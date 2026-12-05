@@ -7,6 +7,8 @@ interface ParticleCanvasProps {
   density?: "full" | "light";
   /** Optional center attraction multiplier for hub sections */
   attractCenter?: boolean;
+  /** Particle palette tailored to background tone */
+  palette?: "brand" | "on-red";
   className?: string;
 }
 
@@ -20,11 +22,18 @@ interface Particle {
   alpha: number;
 }
 
-const PALETTE = [
+const BRAND_PALETTE = [
   "179, 38, 58", // Crimson #B3263A
   "18, 128, 92", // Emerald #12805C
   "11, 90, 65", // Deep Green #0B5A41
   "201, 162, 39", // Warm Gold #C9A227
+];
+
+const ON_RED_PALETTE = [
+  "255, 255, 255", // Crisp White
+  "254, 243, 199", // Warm Amber
+  "255, 228, 230", // Soft Rose Light
+  "253, 230, 138", // Luminous Gold
 ];
 
 /**
@@ -34,6 +43,7 @@ const PALETTE = [
 export function ParticleCanvas({
   density = "full",
   attractCenter = false,
+  palette = "brand",
   className = "",
 }: ParticleCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -84,6 +94,7 @@ export function ParticleCanvas({
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+      const paletteColors = palette === "on-red" ? ON_RED_PALETTE : BRAND_PALETTE;
       const count = getParticleTargetCount(width);
       particles = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * width,
@@ -91,8 +102,8 @@ export function ParticleCanvas({
         vx: (Math.random() - 0.5) * 0.28,
         vy: (Math.random() - 0.5) * 0.28,
         r: 1.6 + (i % 3) * 0.9,
-        color: PALETTE[i % PALETTE.length],
-        alpha: 0.16 + ((i * 7) % 24) / 100,
+        color: paletteColors[i % paletteColors.length],
+        alpha: (palette === "on-red" ? 0.24 : 0.16) + ((i * 7) % 24) / 100,
       }));
     };
 
@@ -245,7 +256,7 @@ export function ParticleCanvas({
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onPointerMove);
     };
-  }, [attractCenter, density]);
+  }, [attractCenter, density, palette]);
 
   return (
     <canvas

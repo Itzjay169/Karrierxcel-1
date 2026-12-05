@@ -11,14 +11,13 @@ import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { LeaderAvatar } from "@/components/LeaderAvatar";
 import { MotionReveal } from "@/components/MotionReveal";
-import { ParticleCanvas } from "@/components/ParticleCanvas";
 import { LinkedInIcon } from "@/components/SocialBrandIcons";
+import { StartYourJourneyBand } from "@/components/StartYourJourneyBand";
 import { TiltCard3D } from "@/components/TiltCard3D";
 import { WhyChooseUsSection } from "@/components/WhyChooseUsSection";
 import {
   ABOUT_PAGE_CONTENT,
   PILLARS,
-  CTA_BAND,
   SITE_CONFIG,
   HERO_CONTENT,
 } from "@/data/content";
@@ -99,9 +98,9 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <MotionReveal className="h-full">
               <TiltCard3D className="h-full rounded-2xl">
-                <div className="group card-hover-lift h-full rounded-2xl border border-[var(--border)] bg-white p-5 shadow-xs hover:border-[var(--green-100)] hover:shadow-md sm:p-8">
+                <div className="group surface-3d h-full rounded-2xl border border-[var(--border)] bg-white p-5 hover:border-[var(--green-100)] sm:p-8">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--green-100)] text-[var(--green-700)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
+                    <span className="clay-icon-green inline-flex h-10 w-10 items-center justify-center rounded-xl text-white transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6">
                       <Target className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <h3 className="text-lg font-bold text-[var(--ink)]">
@@ -116,9 +115,9 @@ export default function AboutPage() {
             </MotionReveal>
             <MotionReveal delayMs={80} className="h-full">
               <TiltCard3D className="h-full rounded-2xl">
-                <div className="group card-hover-lift h-full rounded-2xl border border-[var(--border)] bg-white p-5 shadow-xs hover:border-[var(--green-100)] hover:shadow-md sm:p-8">
+                <div className="group surface-3d h-full rounded-2xl border border-[var(--border)] bg-white p-5 hover:border-[var(--green-100)] sm:p-8">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--green-100)] text-[var(--green-700)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
+                    <span className="clay-icon-green inline-flex h-10 w-10 items-center justify-center rounded-xl text-white transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6">
                       <Sparkles className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <h3 className="text-lg font-bold text-[var(--ink)]">
@@ -152,8 +151,8 @@ export default function AboutPage() {
                   className="h-full"
                 >
                   <TiltCard3D className="h-full rounded-2xl">
-                    <div className="group card-hover-lift flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs hover:border-[var(--green-100)] hover:shadow-md">
-                      <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--green-100)] text-[var(--green-700)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
+                    <div className="group surface-3d flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center hover:border-[var(--green-100)]">
+                      <span className="clay-icon-green mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl text-white transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6">
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </span>
                       <h3 className="text-base font-bold text-[var(--ink)]">
@@ -183,7 +182,7 @@ export default function AboutPage() {
             {TEAM_LEADERS.map((leader, idx) => (
               <MotionReveal key={leader.id} delayMs={idx * 80} className="h-full">
                 <TiltCard3D className="h-full rounded-3xl">
-                  <div className="card-hover-lift flex h-full flex-col items-center rounded-3xl border border-[var(--border)] bg-white p-6 text-center shadow-sm hover:border-[var(--green-100)] hover:shadow-lg sm:p-8">
+                  <div className="surface-3d flex h-full flex-col items-center rounded-3xl border border-[var(--border)] bg-white p-6 text-center hover:border-[var(--green-100)] sm:p-8">
                     <LeaderAvatar
                       name={leader.name}
                       initials={leader.initials}
@@ -204,7 +203,7 @@ export default function AboutPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${leader.name} on LinkedIn`}
-                        className="btn-press mt-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--green-700)] hover:border-[var(--green-700)] hover:bg-[var(--green-100)]"
+                        className="btn-3d-white mt-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--green-700)] hover:border-[var(--green-700)]"
                       >
                         <LinkedInIcon className="h-4 w-4" />
                       </a>
@@ -224,7 +223,7 @@ export default function AboutPage() {
             {HERO_CONTENT.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="card-hover-lift rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-4 text-center hover:border-[var(--green-100)] hover:shadow-md sm:p-6"
+                className="surface-3d rounded-2xl border border-[var(--border)] bg-[var(--ivory)] p-4 text-center hover:border-[var(--green-100)] sm:p-6"
               >
                 <p className="text-2xl font-bold text-[var(--green-700)] sm:text-3xl">
                   <AnimatedCounter value={stat.value} suffix={stat.suffix} />
@@ -241,27 +240,8 @@ export default function AboutPage() {
       {/* Why Choose Us */}
       <WhyChooseUsSection background="ivory" />
 
-      {/* CTA Band — Deep Emerald Green */}
-      <section className="bg-green-cta relative overflow-hidden py-14 text-white">
-        <ParticleCanvas density="light" />
-        <div className="relative z-10 mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
-          <AnimatedHeading
-            eyebrow={CTA_BAND.eyebrow}
-            title={CTA_BAND.title}
-            subtitle={CTA_BAND.description}
-            tone="dark"
-          />
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <AboutClientSections />
-            <a
-              href={SITE_CONFIG.contact.phoneHref}
-              className="btn-press inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20"
-            >
-              {CTA_BAND.secondaryButton}
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* Start Your Journey CTA Band — Vibrant Red + 3D Elements */}
+      <StartYourJourneyBand compact primaryAction={<AboutClientSections />} />
     </>
   );
 }

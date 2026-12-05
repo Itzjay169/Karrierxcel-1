@@ -91,7 +91,7 @@ export function AnimatedHeading({
         : "origin-left";
 
   const headingColor = tone === "dark" ? "text-white" : "text-[var(--ink)]";
-  const subColor = tone === "dark" ? "text-slate-200" : "text-[var(--text)]";
+  const subColor = tone === "dark" ? "text-rose-50" : "text-[var(--text)]";
   const HeadingTag = as;
   const headingClass =
     as === "h1"
@@ -120,7 +120,7 @@ export function AnimatedHeading({
 
       {underlineVariant === "brush" ? (
         <HandDrawnUnderline
-          color={tone === "dark" ? "#C9A227" : "#B3263A"}
+          color={tone === "dark" ? "#FDE68A" : "#B3263A"}
           className={`mt-2.5 ${centerMarginClass}`}
         />
       ) : (

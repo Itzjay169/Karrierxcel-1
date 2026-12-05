@@ -18,9 +18,14 @@ import { HeroSection } from "@/components/HeroSection";
 import { IndustriesBentoSection } from "@/components/IndustriesBentoSection";
 import { MarketingChannelsHub } from "@/components/MarketingChannelsHub";
 import { MotionReveal } from "@/components/MotionReveal";
-import { ParticleCanvas } from "@/components/ParticleCanvas";
+import {
+  ClaySphere3D,
+  IsometricCube3D,
+  OrbitalHalo3D,
+} from "@/components/Objects3D";
 import { QuoteForm } from "@/components/QuoteForm";
 import { HomeServicesGrid } from "@/components/HomeServicesGrid";
+import { StartYourJourneyBand } from "@/components/StartYourJourneyBand";
 import { TiltCard3D } from "@/components/TiltCard3D";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { WhyChooseUsSection } from "@/components/WhyChooseUsSection";
@@ -30,7 +35,6 @@ import {
   ABOUT_PREVIEW,
   PILLARS,
   TESTIMONIALS,
-  CTA_BAND,
   SITE_CONFIG,
 } from "@/data/content";
 
@@ -109,7 +113,7 @@ export default function HomePage() {
           <div className="mt-10 text-center">
             <Link
               href="/services"
-              className="group btn-press btn-shimmer bg-crimson-btn inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-white shadow-md hover:shadow-lg"
+              className="group btn-3d-red btn-shimmer inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-white"
             >
               <span>View All Services</span>
               <ArrowRight
@@ -119,9 +123,20 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* CTA Banner beneath Services — Deep Emerald Green */}
+          {/* CTA Banner beneath Services — 3D Emerald Slab */}
           <MotionReveal>
-            <div className="bg-green-cta mt-12 rounded-3xl px-5 py-8 text-center text-white shadow-lg sm:mt-14 sm:px-12 sm:py-10">
+            <div className="bg-green-cta relative mt-12 overflow-hidden rounded-3xl border border-white/15 px-5 py-8 text-center text-white shadow-[0_8px_0_#073b2a,0_20px_38px_-10px_rgba(7,59,42,0.38)] sm:mt-14 sm:px-12 sm:py-10">
+              <ClaySphere3D
+                size={26}
+                theme="gold"
+                className="pointer-events-none absolute left-5 top-5 hidden sm:block"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-5 right-6 hidden sm:block"
+              >
+                <IsometricCube3D size={34} theme="glass" />
+              </div>
               <h3 className="text-xl font-bold text-white sm:text-2xl">
                 Let&apos;s grow your brand together
               </h3>
@@ -226,8 +241,8 @@ export default function HomePage() {
                 return (
                   <MotionReveal key={pillar.title} className="h-full lg:h-auto">
                     <TiltCard3D className="h-full rounded-2xl lg:h-auto">
-                      <div className="group card-hover-lift flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-5 text-center shadow-xs hover:border-[var(--green-100)] hover:shadow-md sm:p-6 lg:items-start lg:text-left">
-                        <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--green-100)] text-[var(--green-700)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
+                      <div className="group surface-3d flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-5 text-center hover:border-[var(--green-100)] sm:p-6 lg:items-start lg:text-left">
+                        <span className="clay-icon-green mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl text-white transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6">
                           <Icon className="h-6 w-6" aria-hidden="true" />
                         </span>
                         <h3 className="text-base font-bold text-[var(--ink)]">
@@ -243,28 +258,44 @@ export default function HomePage() {
               })}
             </div>
 
-            {/* Central Logo Emblem */}
+            {/* Central 3D Floating Logo Pedestal with Orbital Halo */}
             <MotionReveal className="order-first min-[480px]:col-span-2 lg:order-none lg:col-span-1">
-              <TiltCard3D tiltMaxDeg={4} className="mx-auto max-w-xs rounded-3xl">
-                <div className="flex flex-col items-center justify-center rounded-3xl border border-[var(--green-100)] bg-white p-6 text-center shadow-md sm:p-8">
-                  <div className="flex h-24 w-24 items-center justify-center rounded-2xl bg-[var(--cool-grey)] p-3.5 sm:h-28 sm:w-28 sm:p-4">
-                    <Image
-                      src={SITE_CONFIG.logo.src}
-                      alt={SITE_CONFIG.logo.alt}
-                      width={SITE_CONFIG.logo.width}
-                      height={SITE_CONFIG.logo.height}
-                      loading="lazy"
-                      className="h-auto w-20 object-contain sm:w-24"
-                    />
-                  </div>
-                  <p className="mt-4 font-[family-name:var(--font-poppins)] text-base font-bold text-[var(--ink)]">
-                    {SITE_CONFIG.brandName}
-                  </p>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[var(--green-700)]">
-                    {SITE_CONFIG.tagline}
-                  </p>
+              <div className="relative mx-auto max-w-xs py-4">
+                <OrbitalHalo3D className="opacity-85" />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-4 top-2 hidden sm:block"
+                >
+                  <IsometricCube3D size={36} theme="red" />
                 </div>
-              </TiltCard3D>
+                <ClaySphere3D
+                  size={24}
+                  theme="gold"
+                  floatAlt
+                  className="pointer-events-none absolute -right-2 bottom-3 hidden sm:block"
+                />
+                <TiltCard3D tiltMaxDeg={5} className="relative z-10 rounded-3xl">
+                  <div className="surface-3d flex flex-col items-center justify-center rounded-3xl border border-[var(--green-100)] bg-white p-6 text-center sm:p-8">
+                    <div className="surface-3d flex h-24 w-24 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--cool-grey)] p-3.5 sm:h-28 sm:w-28 sm:p-4">
+                      <Image
+                        src={SITE_CONFIG.logo.src}
+                        alt={SITE_CONFIG.logo.alt}
+                        width={SITE_CONFIG.logo.width}
+                        height={SITE_CONFIG.logo.height}
+                        sizes="96px"
+                        loading="lazy"
+                        className="h-auto w-20 object-contain sm:w-24"
+                      />
+                    </div>
+                    <p className="mt-4 font-[family-name:var(--font-poppins)] text-base font-bold text-[var(--ink)]">
+                      {SITE_CONFIG.brandName}
+                    </p>
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[var(--green-700)]">
+                      {SITE_CONFIG.tagline}
+                    </p>
+                  </div>
+                </TiltCard3D>
+              </div>
             </MotionReveal>
 
             <div className="contents lg:block lg:space-y-6">
@@ -273,8 +304,8 @@ export default function HomePage() {
                 return (
                   <MotionReveal key={pillar.title} className="h-full lg:h-auto">
                     <TiltCard3D className="h-full rounded-2xl lg:h-auto">
-                      <div className="group card-hover-lift flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-xs hover:border-[var(--green-100)] hover:shadow-md lg:items-start lg:text-left">
-                        <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--green-100)] text-[var(--green-700)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
+                      <div className="group surface-3d flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-6 text-center hover:border-[var(--green-100)] lg:items-start lg:text-left">
+                        <span className="clay-icon-green mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl text-white transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6">
                           <Icon className="h-6 w-6" aria-hidden="true" />
                         </span>
                         <h3 className="text-base font-bold text-[var(--ink)]">
@@ -317,14 +348,31 @@ export default function HomePage() {
                 title="Frequently Asked Questions"
                 align="left"
               />
-              <Image
-                src="/images/faq-illustration.svg"
-                alt="FAQ illustration"
-                width={420}
-                height={352}
-                loading="lazy"
-                className="mx-auto mt-6 block w-full max-w-[260px] sm:max-w-xs lg:mx-0 lg:max-w-sm"
-              />
+              <div className="relative mx-auto mt-6 max-w-[290px] sm:max-w-sm lg:mx-0">
+                <ClaySphere3D
+                  size={22}
+                  theme="green"
+                  className="pointer-events-none absolute -right-2 -top-2 z-20"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-2 -left-2 z-20"
+                >
+                  <IsometricCube3D size={28} theme="gold" />
+                </div>
+                <TiltCard3D tiltMaxDeg={3.5} className="rounded-3xl">
+                  <div className="surface-3d rounded-3xl border border-[var(--border)] bg-gradient-to-br from-[var(--ivory)] via-white to-[var(--cool-grey)] p-5">
+                    <Image
+                      src="/images/faq-illustration.svg"
+                      alt="FAQ illustration"
+                      width={420}
+                      height={352}
+                      loading="lazy"
+                      className="mx-auto block w-full"
+                    />
+                  </div>
+                </TiltCard3D>
+              </div>
             </div>
 
             <HomeClientSections variant="faq-accordion" />
@@ -333,7 +381,13 @@ export default function HomePage() {
       </section>
 
       {/* ===================== CONTACT QUICK BRIEF (Ivory) ===================== */}
-      <section className="bg-[var(--ivory)] py-12 sm:py-16 lg:py-20">
+      <section className="relative overflow-hidden bg-[var(--ivory)] py-12 sm:py-16 lg:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[6%] top-10 hidden lg:block"
+        >
+          <ClaySphere3D size={30} theme="red" floatAlt className="opacity-70" />
+        </div>
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
             <div>
@@ -377,34 +431,17 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-[var(--border)] bg-white p-4 shadow-sm sm:p-7">
+            <div className="surface-3d rounded-3xl border border-[var(--border)] bg-white p-4 sm:p-7">
               <QuoteForm source="home-brief" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===================== FINAL CTA BAND — Deep Emerald Green + Light Particles ===================== */}
-      <section className="bg-green-cta relative overflow-hidden py-16 text-white">
-        <ParticleCanvas density="light" />
-        <div className="relative z-10 mx-auto max-w-[1240px] px-4 text-center sm:px-6 lg:px-8">
-          <AnimatedHeading
-            eyebrow={CTA_BAND.eyebrow}
-            title={CTA_BAND.title}
-            subtitle={CTA_BAND.description}
-            tone="dark"
-          />
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <HomeClientSections variant="final-cta" />
-            <a
-              href={SITE_CONFIG.contact.phoneHref}
-              className="btn-press inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20"
-            >
-              {CTA_BAND.secondaryButton}
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* ===================== FINAL CTA BAND — Vibrant Red + 3D Elements ===================== */}
+      <StartYourJourneyBand
+        primaryAction={<HomeClientSections variant="final-cta" />}
+      />
     </>
   );
 }

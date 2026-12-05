@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   reactStrictMode: true,
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     dangerouslyAllowSVG: false,
     contentDispositionType: "attachment",
   },

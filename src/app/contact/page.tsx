@@ -107,10 +107,10 @@ export default function ContactPage() {
                   <TiltCard3D className="h-full rounded-2xl">
                     <Wrapper
                       {...wrapperProps}
-                      className="group card-hover-lift flex h-full flex-col items-center justify-between rounded-2xl border border-[var(--border)] bg-white p-4 text-center shadow-xs hover:border-[var(--navy-100)] hover:shadow-md sm:p-5"
+                      className="group surface-3d flex h-full flex-col items-center justify-between rounded-2xl border border-[var(--border)] bg-white p-4 text-center hover:border-[var(--navy-100)] sm:p-5"
                     >
                       <div className="flex flex-col items-center">
-                        <span className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--navy-100)] text-[var(--navy)] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[var(--red-100)] group-hover:text-[var(--red-700)]">
+                        <span className="clay-icon-green mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl text-white transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>
                         <h3 className="text-sm font-bold text-[var(--ink)]">
@@ -148,7 +148,7 @@ export default function ContactPage() {
                 Fill in your details and our advisor will get back to you within
                 24 hours.
               </p>
-              <div className="mt-6 rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm sm:p-6">
+              <div className="surface-3d mt-6 rounded-2xl border border-[var(--border)] bg-white p-4 sm:p-6">
                 <QuoteForm source="contact-page" />
               </div>
             </div>
@@ -166,7 +166,7 @@ export default function ContactPage() {
                 />
                 <span>{SITE_CONFIG.contact.address}</span>
               </p>
-              <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+              <div className="surface-3d mt-6 overflow-hidden rounded-2xl border border-[var(--border)] bg-white">
                 <iframe
                   src={SITE_CONFIG.contact.googleMapsEmbedUrl}
                   width="100%"

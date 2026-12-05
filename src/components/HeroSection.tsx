@@ -14,6 +14,7 @@ import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { HandDrawnUnderline } from "@/components/AnimatedHeading";
 import { HeroVisualStage } from "@/components/HeroVisualStage";
 import { MagneticWrapper } from "@/components/MagneticButton";
+import { ClaySphere3D, IsometricCube3D } from "@/components/Objects3D";
 import { useQuoteModal } from "@/components/QuoteModalContext";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { HERO_CONTENT } from "@/data/content";
@@ -110,18 +111,18 @@ export function HeroSection() {
               {HERO_CONTENT.description}
             </p>
 
-            {/* Dual Pill Buttons with circular ↗ arrow chips */}
+            {/* Dual 3D Extruded Pill Buttons with circular ↗ arrow chips */}
             <div className="mt-7 flex w-full flex-col items-stretch gap-3.5 sm:w-auto sm:flex-row sm:items-center">
               <MagneticWrapper>
                 <button
                   type="button"
                   onClick={() => openQuoteModal()}
-                  className="group btn-press btn-shimmer bg-crimson-btn inline-flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-md hover:shadow-lg sm:w-auto"
+                  className="group btn-3d-red btn-shimmer inline-flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 rounded-full px-6 py-3 text-sm font-semibold text-white sm:w-auto"
                 >
                   <span>{HERO_CONTENT.primaryCta}</span>
                   <span
                     aria-hidden="true"
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-white transition-transform duration-200 group-hover:rotate-45"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] transition-transform duration-200 group-hover:rotate-45"
                   >
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
@@ -130,12 +131,12 @@ export function HeroSection() {
 
               <Link
                 href="/services"
-                className="group btn-press inline-flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 rounded-full border-2 border-[var(--green-700)] bg-white px-6 py-3 text-sm font-semibold text-[var(--green-700)] shadow-xs hover:bg-[var(--green-100)] sm:w-auto"
+                className="group btn-3d-white inline-flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 rounded-full border-2 border-[var(--green-700)] px-6 py-3 text-sm font-semibold text-[var(--green-700)] sm:w-auto"
               >
                 <span>{HERO_CONTENT.secondaryCta}</span>
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--green-100)] text-[var(--green-700)] transition-transform duration-200 group-hover:rotate-45 group-hover:bg-[var(--green-700)] group-hover:text-white"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--green-100)] text-[var(--green-700)] shadow-xs transition-transform duration-200 group-hover:rotate-45 group-hover:bg-[var(--green-700)] group-hover:text-white"
                 >
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
@@ -153,41 +154,54 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Full-Width Rounded Stats Bar beneath both columns */}
-        <div className="mt-8 rounded-[24px] bg-gradient-to-r from-[var(--green-600)]/30 via-[var(--gold)]/20 to-[var(--red-600)]/30 p-[1.5px] shadow-lg shadow-emerald-950/5 sm:mt-10 sm:rounded-[28px] lg:mt-14">
-          <div className="grid grid-cols-2 gap-3 rounded-[22.5px] bg-white p-4 sm:gap-5 sm:rounded-[26.5px] sm:px-8 sm:py-6 lg:grid-cols-4 lg:gap-8 lg:py-7">
-            {HERO_CONTENT.stats.map((stat, idx) => {
-              const Icon =
-                STAT_ICONS[stat.iconName ?? "layers"] ?? Layers;
-              return (
-                <div
-                  key={stat.label}
-                  className={`flex items-center gap-3 rounded-2xl bg-[var(--ivory)]/65 p-3 sm:gap-4 sm:p-3.5 lg:rounded-none lg:bg-transparent lg:p-0 ${
-                    idx < HERO_CONTENT.stats.length - 1
-                      ? "lg:border-r lg:border-[var(--border)] lg:pr-6"
-                      : ""
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="bg-green-badge inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white shadow-md sm:h-[58px] sm:w-[58px]"
+        {/* Full-Width 3D Extruded Stats Bar beneath both columns */}
+        <div className="relative mt-8 sm:mt-10 lg:mt-14">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-3 -top-5 z-20 hidden lg:block"
+          >
+            <IsometricCube3D size={36} theme="green" />
+          </div>
+          <ClaySphere3D
+            size={22}
+            theme="red"
+            className="pointer-events-none absolute -bottom-3 -left-3 z-20 hidden lg:block"
+          />
+          <div className="surface-3d rounded-[24px] border border-[var(--border)] bg-gradient-to-r from-[var(--green-600)]/25 via-[var(--gold)]/20 to-[var(--red-600)]/25 p-[1.5px] sm:rounded-[28px]">
+            <div className="grid grid-cols-2 gap-3 rounded-[22.5px] bg-white p-4 sm:gap-5 sm:rounded-[26.5px] sm:px-8 sm:py-6 lg:grid-cols-4 lg:gap-8 lg:py-7">
+              {HERO_CONTENT.stats.map((stat, idx) => {
+                const Icon =
+                  STAT_ICONS[stat.iconName ?? "layers"] ?? Layers;
+                return (
+                  <div
+                    key={stat.label}
+                    className={`flex items-center gap-3 rounded-2xl border border-[var(--border)]/60 bg-[var(--ivory)]/75 p-3 shadow-xs sm:gap-4 sm:p-3.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none ${
+                      idx < HERO_CONTENT.stats.length - 1
+                        ? "lg:border-r lg:border-[var(--border)] lg:pr-6"
+                        : ""
+                    }`}
                   >
-                    <Icon className="h-4 w-4 sm:h-6 sm:w-6" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-lg font-extrabold text-[var(--ink)] sm:text-3xl">
-                      <AnimatedCounter
-                        value={stat.value}
-                        suffix={stat.suffix}
-                      />
-                    </p>
-                    <p className="mt-0.5 text-[11px] font-semibold leading-snug text-[var(--text)] sm:text-sm">
-                      {stat.label}
-                    </p>
+                    <span
+                      aria-hidden="true"
+                      className="clay-icon-green inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white sm:h-[58px] sm:w-[58px]"
+                    >
+                      <Icon className="h-4 w-4 sm:h-6 sm:w-6" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-lg font-extrabold text-[var(--ink)] sm:text-3xl">
+                        <AnimatedCounter
+                          value={stat.value}
+                          suffix={stat.suffix}
+                        />
+                      </p>
+                      <p className="mt-0.5 text-[11px] font-semibold leading-snug text-[var(--text)] sm:text-sm">
+                        {stat.label}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

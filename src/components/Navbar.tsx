@@ -144,6 +144,7 @@ export function Navbar() {
               alt={SITE_CONFIG.logo.alt}
               width={SITE_CONFIG.logo.width}
               height={SITE_CONFIG.logo.height}
+              sizes="64px"
               loading="eager"
               fetchPriority="high"
               className="h-9 w-auto sm:h-12"
@@ -207,7 +208,7 @@ export function Navbar() {
               type="button"
               onClick={() => openQuoteModal()}
               aria-label="Get Free Quote"
-              className="group btn-press btn-shimmer bg-crimson-btn inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:shadow-md sm:min-h-[44px] sm:gap-2 sm:px-5 sm:py-2 sm:text-sm"
+              className="group btn-3d-red btn-shimmer inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white sm:min-h-[44px] sm:gap-2 sm:px-5 sm:py-2 sm:text-sm"
             >
               <span className="whitespace-nowrap">Get Free Quote</span>
               <span
@@ -269,6 +270,7 @@ export function Navbar() {
                     alt={SITE_CONFIG.brandName}
                     width={SITE_CONFIG.logo.width}
                     height={SITE_CONFIG.logo.height}
+                    sizes="64px"
                     className="h-10 w-auto"
                   />
                   <button

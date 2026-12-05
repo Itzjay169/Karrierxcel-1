@@ -27,9 +27,9 @@ export function FaqAccordion() {
         return (
           <MotionReveal key={faq.id}>
             <div
-              className={`overflow-hidden rounded-xl border bg-white shadow-xs transition-colors duration-200 ${
+              className={`surface-3d overflow-hidden rounded-xl border bg-white ${
                 isOpen
-                  ? "border-[var(--red-600)]/40 shadow-sm"
+                  ? "border-[var(--red-600)]/40"
                   : "border-[var(--border)] hover:border-[var(--navy)]/30"
               }`}
             >
@@ -43,10 +43,10 @@ export function FaqAccordion() {
               >
                 <span>{faq.question}</span>
                 <span
-                  className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${
+                  className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-200 ${
                     isOpen
-                      ? "bg-[var(--red-600)] text-white"
-                      : "bg-[var(--ivory)] text-[var(--navy)]"
+                      ? "clay-icon-red text-white"
+                      : "clay-icon-white text-[var(--navy)]"
                   }`}
                   aria-hidden="true"
                 >

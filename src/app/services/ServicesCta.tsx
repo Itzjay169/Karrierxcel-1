@@ -19,8 +19,8 @@ export function ServicesCta({
 
   const classes =
     variant === "on-light"
-      ? "group btn-press btn-shimmer inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--red-600)] px-7 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[var(--red-700)] hover:shadow-md"
-      : "group btn-press btn-shimmer inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-[var(--navy)] shadow-sm hover:bg-[var(--ivory)] hover:shadow-md";
+      ? "group btn-3d-red btn-shimmer inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white"
+      : "group btn-3d-white btn-shimmer inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/80 px-7 py-3 text-sm font-semibold text-[var(--red-700)]";
 
   return (
     <MagneticWrapper>

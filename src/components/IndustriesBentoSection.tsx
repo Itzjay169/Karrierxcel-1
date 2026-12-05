@@ -82,8 +82,9 @@ export function IndustryCard({
           onPointerLeave={handlePointerLeave}
           style={{
             background: `linear-gradient(135deg, ${industry.tint.gradientFrom} 0%, ${industry.tint.gradientVia} 52%, ${industry.tint.gradientTo} 100%)`,
+            borderBottomColor: industry.tint.badgeRing,
           }}
-          className="industry-card-hover relative flex h-full min-h-[208px] flex-col justify-between overflow-hidden rounded-[22px] border border-[var(--border)]/80 p-4 shadow-sm hover:shadow-xl sm:min-h-[252px] sm:rounded-[24px] sm:p-6 md:min-h-[268px] md:p-7"
+          className="industry-card-hover relative flex h-full min-h-[208px] flex-col justify-between overflow-hidden rounded-[22px] border border-[var(--border)]/80 border-b-[5px] p-4 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.9),0_14px_26px_-10px_rgba(15,23,42,0.14)] hover:shadow-xl sm:min-h-[252px] sm:rounded-[24px] sm:p-6 md:min-h-[268px] md:p-7"
         >
           {/* Radial soft glow & floating miniature dots behind illustration */}
           <div
@@ -95,14 +96,14 @@ export function IndustryCard({
           {/* Left safe text column — mirrors desktop side-by-side Bento look on mobile as well */}
           <div className="relative z-10 flex max-w-[63%] flex-col justify-between min-[420px]:max-w-[58%] md:max-w-[49%]">
             <div>
-              {/* Circular white icon badge top-left */}
+              {/* Sculpted 3D white circular icon puck top-left */}
               <span
                 aria-hidden="true"
                 style={{
                   borderColor: industry.tint.badgeRing,
                   color: industry.tint.iconColor,
                 }}
-                className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full border bg-white shadow-sm transition-transform duration-200 group-hover:scale-110 sm:mb-4 sm:h-[58px] sm:w-[58px]"
+                className="clay-icon-white mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full border transition-transform duration-200 group-hover:scale-110 sm:mb-4 sm:h-[58px] sm:w-[58px]"
               >
                 <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
               </span>
