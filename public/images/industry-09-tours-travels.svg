@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" fill="none">
+  <defs>
+    <radialGradient id="ind-glow-travel" cx="55%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="suitcase-grad" x1="340" y1="210" x2="540" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="plane-grad" x1="470" y1="100" x2="720" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="495" cy="335" rx="325" ry="225" fill="url(#ind-glow-travel)"/>
+  <circle cx="200" cy="155" r="10" fill="#0284C7" fill-opacity="0.26"/>
+  <circle cx="760" cy="140" r="14" fill="#B3263A" fill-opacity="0.22"/>
+  <circle cx="235" cy="465" r="12" fill="#12805C" fill-opacity="0.22"/>
+  <ellipse cx="490" cy="512" rx="238" ry="26" fill="#0F172A" fill-opacity="0.09"/>
+
+  <!-- Globe sphere behind suitcase -->
+  <circle cx="595" cy="275" r="118" fill="#E0F2FE" stroke="#0284C7" stroke-width="7"/>
+  <ellipse cx="595" cy="275" rx="58" ry="118" stroke="#38BDF8" stroke-width="5"/>
+  <line x1="477" y1="275" x2="713" y2="275" stroke="#38BDF8" stroke-width="5"/>
+  <path d="M492 225 C 550 238, 640 238, 698 225" stroke="#38BDF8" stroke-width="4" fill="none"/>
+  <path d="M492 325 C 550 312, 640 312, 698 325" stroke="#38BDF8" stroke-width="4" fill="none"/>
+
+  <!-- Flight route dashed arc -->
+  <path d="M265 280 C 330 165, 480 120, 650 138" stroke="#C9A227" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round" fill="none"/>
+
+  <!-- Stylized 3D Airplane -->
+  <g transform="translate(555, 86) rotate(-14)">
+    <path d="M18 46 L146 22 L162 34 L146 48 L18 58 Z" fill="url(#plane-grad)" stroke="#0369A1" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M72 36 L44 4 L70 4 L106 32 Z" fill="#B3263A"/>
+    <path d="M68 54 L46 88 L72 86 L98 52 Z" fill="#0284C7"/>
+    <path d="M18 46 L2 22 L20 22 L34 45 Z" fill="#C9A227"/>
+    <circle cx="116" cy="36" r="5" fill="#0369A1"/>
+    <circle cx="96" cy="39" r="5" fill="#0369A1"/>
+  </g>
+
+  <!-- 3D Suitcase foreground -->
+  <rect x="385" y="210" width="58" height="44" rx="12" stroke="#0F172A" stroke-width="10" fill="none"/>
+  <rect x="328" y="246" width="172" height="232" rx="28" fill="url(#suitcase-grad)" stroke="#075985" stroke-width="7"/>
+  <rect x="356" y="274" width="22" height="176" rx="11" fill="#BAE6FD" fill-opacity="0.5"/>
+  <rect x="403" y="274" width="22" height="176" rx="11" fill="#BAE6FD" fill-opacity="0.5"/>
+  <rect x="450" y="274" width="22" height="176" rx="11" fill="#BAE6FD" fill-opacity="0.5"/>
+  <!-- Travel badge sticker on suitcase -->
+  <circle cx="468" cy="318" r="24" fill="#FDE68A" stroke="#C9A227" stroke-width="5"/>
+  <circle cx="364" cy="488" r="14" fill="#0F172A"/>
+  <circle cx="464" cy="488" r="14" fill="#0F172A"/>
+
+  <!-- Crimson 3D Location Pin -->
+  <path d="M665 308 C 665 276, 718 276, 718 308 C 718 334, 691.5 366, 691.5 366 C 691.5 366, 665 334, 665 308 Z" fill="#B3263A" stroke="#FFFFFF" stroke-width="5"/>
+  <circle cx="691.5" cy="306" r="10" fill="#FFFFFF"/>
+</svg>

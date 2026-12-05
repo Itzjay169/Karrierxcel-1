@@ -164,8 +164,10 @@ test.describe("Services Catalog, Filtering, Home Section & Footer", () => {
     ).toBe(true);
     await expect(page.locator('img[src*="faq-illustration.svg"]')).toHaveCount(0);
 
-    // Industries Bento Grid (8 items) & Marketing Channels Hub (6 channels) render
+    // Industries Bento Grid (9 items with Tours & Travels before And Many More) & Marketing Channels Hub (6 channels) render
     await expect(page.getByRole("heading", { name: /Diverse Industries/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Tours & Travels", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "And Many More", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: /connected under one roof/i })).toBeVisible();
     for (const ch of ["Google Ads", "Meta Ads", "Instagram", "YouTube", "WhatsApp", "SEO"]) {
       await expect(page.getByRole("heading", { name: ch, exact: true }).first()).toBeVisible();
@@ -177,9 +179,13 @@ test.describe("Services Catalog, Filtering, Home Section & Footer", () => {
       .allInnerTexts();
     expect(navLinks).toEqual(["Home", "Services", "About Us", "Contact"]);
 
-    // Footer uses red theme and lists all 6 main categories + View All Services and no Courses link
+    // Footer uses red theme, updated address (Khapuria / 753010), lists all 6 main categories + View All Services, and no Courses link
     const footer = page.getByRole("contentinfo");
     await expect(footer).toHaveClass(/bg-red-footer/);
+    await expect(footer).toContainText(
+      "Khapuria, Linkroad Kataka, Madhupatna Colony, Near Baya Matha, Kataka, Odisha Pin-753010",
+    );
+    await expect(footer).not.toContainText(/Jagatpur/i);
     const journeySection = page.locator("section.bg-red-cta");
     await expect(journeySection).toHaveCount(1);
     await expect(journeySection).toContainText(/Start Your Journey/i);

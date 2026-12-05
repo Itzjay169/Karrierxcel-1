@@ -27,7 +27,7 @@ import { AboutClientSections } from "./AboutClientSections";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about KarrierXcel EdTech Private Limited in Jagatpur, Cuttack — led by Founder & CEO Sushil Nayak and Co-Founder Suvrajyoti Sahoo.",
+    "Learn about KarrierXcel EdTech Private Limited in Khapuria, Linkroad, Kataka, Odisha — led by Founder & CEO Sushil Nayak and Co-Founder Suvrajyoti Sahoo.",
   alternates: {
     canonical: `${SITE_CONFIG.siteUrl}/about`,
   },

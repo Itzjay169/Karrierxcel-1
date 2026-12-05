@@ -35,7 +35,7 @@ The primary hero visual renders a bespoke transparent online learning & mentorsh
 
 ## Industries We Serve 3D Illustrations (`src/data/industries-images.json`)
 
-All **8 transparent SVG illustrations** (`900×600`, `< 150 KB` each) are original layered vector art authored for KarrierXcel:
+All **9 transparent SVG illustrations** (`900×600`, `< 150 KB` each) are original layered vector art authored for KarrierXcel:
 
 | Industry Key | File | Origin |
 |---|---|---|
@@ -46,6 +46,7 @@ All **8 transparent SVG illustrations** (`900×600`, `< 150 KB` each) are origin
 | `retail-consumer` | `public/images/industry-05-retail-consumer.svg` | Original project SVG |
 | `healthcare` | `public/images/industry-06-healthcare.svg` | Original project SVG |
 | `food-restaurant` | `public/images/industry-07-food-restaurant.svg` | Original project SVG |
+| `tours-travels` | `public/images/industry-09-tours-travels.svg` | Original project SVG |
 | `and-many-more` | `public/images/industry-08-and-many-more.svg` | Original project SVG |
 
 ## Marketing Channels 3D Tiles (`src/data/channels-images.json`)

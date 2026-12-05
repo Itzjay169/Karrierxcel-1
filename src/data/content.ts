@@ -50,6 +50,7 @@ export interface IndustryItem {
   | "bag"
   | "heart"
   | "utensils"
+  | "plane"
   | "sparkles";
   image: string;
   imageAlt: string;
@@ -102,12 +103,13 @@ export const SITE_CONFIG = {
     whatsappDigits: "918596907823",
     email: "info.karrierxcel@gmail.com",
     emailHref: "mailto:info.karrierxcel@gmail.com",
-    address: "Jagatpur, Cuttack, Odisha Pin- 754021",
+    address:
+      "Khapuria, Linkroad Kataka, Madhupatna Colony, Near Baya Matha, Kataka, Odisha Pin-753010",
     workingHours: "09:00 AM - 08:00 PM (Mon – Sat)",
     googleMapsEmbedUrl:
-      "https://www.google.com/maps?q=Jagatpur,Cuttack,Odisha+754021&output=embed",
+      "https://www.google.com/maps?q=Khapuria,Linkroad,Madhupatna+Colony,Cuttack,Odisha+753010&output=embed",
     googleMapsLink:
-      "https://www.google.com/maps/search/?api=1&query=Jagatpur%2C+Cuttack%2C+Odisha+754021",
+      "https://www.google.com/maps/search/?api=1&query=Khapuria%2C+Linkroad+Kataka%2C+Madhupatna+Colony%2C+Near+Baya+Matha%2C+Kataka%2C+Odisha+753010",
   },
   socialLinks: [
     {
@@ -306,70 +308,32 @@ export const WHY_CHOOSE_US = {
 
 const industryManifest = industriesImagesManifest as Record<string, string>;
 
-// NOTE (confirm list with client): 7 core industries + "And Many More" custom CTA card matching bento grid
+// 8 core industries (shuffled order + Tours & Travels before And Many More) + "And Many More" CTA card last
 export const INDUSTRIES_SERVED: IndustryItem[] = [
   {
-    key: "e-commerce",
-    title: "E-commerce",
+    key: "healthcare",
+    title: "Healthcare",
     description:
-    "Turn casual browsers into repeat buyers with conversion-focused online stores, catalog ads, and automated cart-recovery flows.",
-    iconName: "cart",
-    image: industryManifest["e-commerce"] || "/images/industry-01-e-commerce.svg",
-    imageAlt: "3D illustration of shopping cart filled with parcels and rising growth chart",
-    href: "/services?category=website-development#website-development",
+      "Build lasting patient trust for clinics and wellness practices using accurate local SEO, reputation care, and appointment-ready websites.",
+    iconName: "heart",
+    image: industryManifest.healthcare || "/images/industry-06-healthcare.svg",
+    imageAlt: "3D illustration of medical cross shield, stethoscope, and heartbeat waveform",
+    href: "/services?category=seo-online-marketing#seo-online-marketing",
     tint: {
-      gradientFrom: "#EAF5FF",
+      gradientFrom: "#ECFDF5",
       gradientVia: "#FFFFFF",
-      gradientTo: "#D7ECFF",
-      headingColor: "#0B5085",
-      iconColor: "#0B5085",
-      badgeRing: "#CBE4FA",
-      glowColor: "rgba(11, 80, 133, 0.14)",
-    },
-  },
-  {
-    key: "real-estate",
-    title: "Real Estate",
-    description:
-    "Capture high-intent property buyers through localized Meta Lead Ads, landing pages, and instant WhatsApp site-visit follow-ups.",
-    iconName: "building",
-    image: industryManifest["real-estate"] || "/images/industry-02-real-estate.svg",
-    imageAlt: "3D illustration of modern residential home and brass property key",
-    href: "/services?category=paid-advertising#paid-advertising",
-    tint: {
-      gradientFrom: "#FFF4EB",
-      gradientVia: "#FFFFFF",
-      gradientTo: "#FFE4D1",
-      headingColor: "#8E340E",
-      iconColor: "#A84114",
-      badgeRing: "#FAD7BF",
-      glowColor: "rgba(168, 65, 20, 0.14)",
-    },
-  },
-  {
-    key: "education",
-    title: "Education",
-    description:
-    "Attract enrolled learners with trusted digital branding, admission lead funnels, and engaging Reels tailored for students and parents.",
-    iconName: "graduation",
-    image: industryManifest.education || "/images/industry-03-education.svg",
-    imageAlt: "3D illustration of graduation cap over stacked books and globe",
-    href: "/services?category=social-media-marketing#social-media-marketing",
-    tint: {
-      gradientFrom: "#F4EFFF",
-      gradientVia: "#FFFFFF",
-      gradientTo: "#E7DCFF",
-      headingColor: "#48268A",
-      iconColor: "#5830A6",
-      badgeRing: "#DDD0FA",
-      glowColor: "rgba(88, 48, 166, 0.14)",
+      gradientTo: "#D1FAE5",
+      headingColor: "#0B5A41",
+      iconColor: "#0B5A41",
+      badgeRing: "#B9EED8",
+      glowColor: "rgba(11, 90, 65, 0.14)",
     },
   },
   {
     key: "saas-technology",
     title: "SaaS & Technology",
     description:
-    "Drive qualified product demos through technical SEO, high-clarity landing pages, Google Search Ads, and CRM lifecycle sequences.",
+      "Drive qualified product demos through technical SEO, high-clarity landing pages, Google Search Ads, and CRM lifecycle sequences.",
     iconName: "cpu",
     image: industryManifest["saas-technology"] || "/images/industry-04-saas-technology.svg",
     imageAlt: "3D illustration of laptop dashboard with analytics charts and cloud icon",
@@ -388,7 +352,7 @@ export const INDUSTRIES_SERVED: IndustryItem[] = [
     key: "retail-consumer",
     title: "Retail & Consumer",
     description:
-    "Boost neighbourhood store footfall and online orders with festive creative campaigns, Google Business Profile care, and WhatsApp catalogs.",
+      "Boost neighbourhood store footfall and online orders with festive creative campaigns, Google Business Profile care, and WhatsApp catalogs.",
     iconName: "bag",
     image: industryManifest["retail-consumer"] || "/images/industry-05-retail-consumer.svg",
     imageAlt: "3D illustration of retail boutique storefront and shopping bags",
@@ -404,22 +368,41 @@ export const INDUSTRIES_SERVED: IndustryItem[] = [
     },
   },
   {
-    key: "healthcare",
-    title: "Healthcare",
+    key: "education",
+    title: "Education",
     description:
-    "Build lasting patient trust for clinics and wellness practices using accurate local SEO, reputation care, and appointment-ready websites.",
-    iconName: "heart",
-    image: industryManifest.healthcare || "/images/industry-06-healthcare.svg",
-    imageAlt: "3D illustration of medical cross shield, stethoscope, and heartbeat waveform",
-    href: "/services?category=seo-online-marketing#seo-online-marketing",
+      "Attract enrolled learners with trusted digital branding, admission lead funnels, and engaging Reels tailored for students and parents.",
+    iconName: "graduation",
+    image: industryManifest.education || "/images/industry-03-education.svg",
+    imageAlt: "3D illustration of graduation cap over stacked books and globe",
+    href: "/services?category=social-media-marketing#social-media-marketing",
     tint: {
-      gradientFrom: "#ECFDF5",
+      gradientFrom: "#F4EFFF",
       gradientVia: "#FFFFFF",
-      gradientTo: "#D1FAE5",
-      headingColor: "#0B5A41",
-      iconColor: "#0B5A41",
-      badgeRing: "#B9EED8",
-      glowColor: "rgba(11, 90, 65, 0.14)",
+      gradientTo: "#E7DCFF",
+      headingColor: "#48268A",
+      iconColor: "#5830A6",
+      badgeRing: "#DDD0FA",
+      glowColor: "rgba(88, 48, 166, 0.14)",
+    },
+  },
+  {
+    key: "e-commerce",
+    title: "E-commerce",
+    description:
+      "Turn casual browsers into repeat buyers with conversion-focused online stores, catalog ads, and automated cart-recovery flows.",
+    iconName: "cart",
+    image: industryManifest["e-commerce"] || "/images/industry-01-e-commerce.svg",
+    imageAlt: "3D illustration of shopping cart filled with parcels and rising growth chart",
+    href: "/services?category=website-development#website-development",
+    tint: {
+      gradientFrom: "#EAF5FF",
+      gradientVia: "#FFFFFF",
+      gradientTo: "#D7ECFF",
+      headingColor: "#0B5085",
+      iconColor: "#0B5085",
+      badgeRing: "#CBE4FA",
+      glowColor: "rgba(11, 80, 133, 0.14)",
     },
   },
   {
@@ -439,6 +422,44 @@ export const INDUSTRIES_SERVED: IndustryItem[] = [
       iconColor: "#8A5B08",
       badgeRing: "#F7DC9F",
       glowColor: "rgba(138, 91, 8, 0.14)",
+    },
+  },
+  {
+    key: "real-estate",
+    title: "Real Estate",
+    description:
+      "Capture high-intent property buyers through localized Meta Lead Ads, landing pages, and instant WhatsApp site-visit follow-ups.",
+    iconName: "building",
+    image: industryManifest["real-estate"] || "/images/industry-02-real-estate.svg",
+    imageAlt: "3D illustration of modern residential home and brass property key",
+    href: "/services?category=paid-advertising#paid-advertising",
+    tint: {
+      gradientFrom: "#FFF4EB",
+      gradientVia: "#FFFFFF",
+      gradientTo: "#FFE4D1",
+      headingColor: "#8E340E",
+      iconColor: "#A84114",
+      badgeRing: "#FAD7BF",
+      glowColor: "rgba(168, 65, 20, 0.14)",
+    },
+  },
+  {
+    key: "tours-travels",
+    title: "Tours & Travels",
+    description:
+      "Attract holiday seekers and group bookings through destination Reels, holiday package landing pages, Google Ads, and instant WhatsApp itinerary replies.",
+    iconName: "plane",
+    image: industryManifest["tours-travels"] || "/images/industry-09-tours-travels.svg",
+    imageAlt: "3D illustration of airplane flying over globe, suitcase, and travel destination pin",
+    href: "/services?category=paid-advertising#paid-advertising",
+    tint: {
+      gradientFrom: "#ECFEFF",
+      gradientVia: "#FFFFFF",
+      gradientTo: "#CFFAFE",
+      headingColor: "#0E5673",
+      iconColor: "#0284C7",
+      badgeRing: "#A5F3FC",
+      glowColor: "rgba(2, 132, 199, 0.14)",
     },
   },
   {
@@ -734,7 +755,7 @@ export const ABOUT_PAGE_CONTENT = {
   storyEyebrow: "Our Story",
   storyTitle: "Practical Digital Services & Skill Growth Across India",
   storyParagraphs: [
-    "Headquartered in Jagatpur, Cuttack, Odisha, KarrierXcel EdTech Private Limited helps businesses strengthen their digital presence while continuing to empower learners across India. From Social Media Marketing, Paid Advertising, and SEO to Website Development, Graphic Design, Video Editing, and WhatsApp/CRM Automation, our team builds cohesive growth systems under one roof.",
+    "Headquartered at Khapuria, Linkroad Kataka, Madhupatna Colony, Odisha, KarrierXcel EdTech Private Limited helps businesses strengthen their digital presence while continuing to empower learners across India. From Social Media Marketing, Paid Advertising, and SEO to Website Development, Graphic Design, Video Editing, and WhatsApp/CRM Automation, our team builds cohesive growth systems under one roof.",
     "Across our 15 digital marketing, design, web, and automation services, we pair reliable creative and technical execution with structured mentoring for founders, creators, and growing teams.",
   ],
   mission:

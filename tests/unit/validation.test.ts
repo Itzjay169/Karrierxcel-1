@@ -26,9 +26,11 @@ describe("services catalog integrity", () => {
 });
 
 describe("addon data manifests & founders integrity", () => {
-  it("defines 8 industries with /images/ assets, 6 channels, and 2 founders with zero stale leader names", () => {
-    expect(INDUSTRIES_SERVED).toHaveLength(8);
+  it("defines 9 industries (Tours & Travels before And Many More) with /images/ assets, 6 channels, and 2 founders", () => {
+    expect(INDUSTRIES_SERVED).toHaveLength(9);
     expect(INDUSTRIES_SERVED.every((i) => i.image.startsWith("/images/"))).toBe(true);
+    expect(INDUSTRIES_SERVED[INDUSTRIES_SERVED.length - 2].key).toBe("tours-travels");
+    expect(INDUSTRIES_SERVED[INDUSTRIES_SERVED.length - 1].key).toBe("and-many-more");
     expect(CHANNELS_SECTION.channels).toHaveLength(6);
     expect(CHANNELS_SECTION.channels.every((c) => c.image.startsWith("/images/"))).toBe(true);
     expect(TEAM_LEADERS).toHaveLength(2);

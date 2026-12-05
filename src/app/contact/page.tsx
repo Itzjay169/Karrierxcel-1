@@ -175,7 +175,7 @@ export default function ContactPage() {
                   allowFullScreen={false}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="KarrierXcel location — Jagatpur, Cuttack, Odisha"
+                  title="KarrierXcel location — Khapuria, Linkroad Kataka, Madhupatna Colony, Near Baya Matha, Kataka, Odisha Pin-753010"
                 />
               </div>
 

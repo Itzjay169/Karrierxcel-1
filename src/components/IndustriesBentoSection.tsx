@@ -10,6 +10,7 @@ import {
   Cpu,
   GraduationCap,
   HeartPulse,
+  Plane,
   ShoppingBag,
   ShoppingCart,
   Sparkles,
@@ -28,6 +29,7 @@ const INDUSTRY_ICON_MAP = {
   bag: ShoppingBag,
   heart: HeartPulse,
   utensils: Utensils,
+  plane: Plane,
   sparkles: Sparkles,
 } as const;
 
@@ -168,8 +170,9 @@ export function IndustryCard({
 }
 
 /**
- * 12-column asymmetric Bento grid reproducing Image A's structure:
- * Row 1: col-span-7 / col-span-5 (~58% / 42%), subsequent rows: col-span-4 x 3 (~33% each).
+ * 12-column asymmetric Bento grid across 9 industry cards (2 + 3 + 2 + 2 desktop rows):
+ * Row 1: col-span-7 / col-span-5, Row 2: col-span-4 x 3, Row 3: col-span-5 / col-span-7,
+ * Row 4: col-span-7 (Tours & Travels) / col-span-5 (And Many More CTA).
  */
 export function IndustriesBentoSection() {
   return (
@@ -201,11 +204,13 @@ export function IndustriesBentoSection() {
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
           {INDUSTRIES_SERVED.map((ind, idx) => {
             const spanClass =
-              idx === 0
+              idx === 0 || idx === 6 || idx === 7
                 ? "lg:col-span-7"
-                : idx === 1
+                : idx === 1 || idx === 5
                   ? "lg:col-span-5"
-                  : "lg:col-span-4";
+                  : idx === 8
+                    ? "md:col-span-2 lg:col-span-5"
+                    : "lg:col-span-4";
             return (
               <IndustryCard
                 key={ind.key}
