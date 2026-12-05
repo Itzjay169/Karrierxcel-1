@@ -442,7 +442,7 @@ test.describe("Interactive Components, Reduced Motion & Accessibility", () => {
     expect(badServiceRes.status()).toBe(400);
 
     // Contact form placeholder uses updated name & submission succeeds cleanly (sanitized server-side)
-    await page.goto("/contact");
+    await page.goto("/contact", { waitUntil: "domcontentloaded" });
     const form = page.locator("form");
     await expect(form.getByLabel(/Full Name/i)).toHaveAttribute(
       "placeholder",

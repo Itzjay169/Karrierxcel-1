@@ -74,4 +74,4 @@ All **6 3D extruded tile SVGs** (`< 150 KB` each) + center hub PNG (`logo.png`) 
 ## Editorial & 15 Service Posters (`src/data/services-images.json`)
 
 - Active editorial assets: `public/images/why-choose-us-woman.webp` (`WhyChooseUsSection`) and `public/images/faq-illustration.svg` (`HomePage` FAQ).
-- **15 bespoke portrait raster posters** (`public/images/svc-01-*.webp` … `public/images/svc-15-*.webp`, all `< 135 KB`, zero service `.svg` files) mapped 1-to-1 to the 15 active services and 6 category headers via `src/data/services-images.json`.
+- **15 bespoke portrait raster posters** (`public/images/svc-01-*.webp` … `public/images/svc-15-*.webp`, `900×1350` WebP, all `< 95 KB`, zero service `.svg` files) mapped 1-to-1 to the 15 active services and 6 category headers via `src/data/services-images.json`.
