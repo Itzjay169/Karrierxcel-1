@@ -235,6 +235,7 @@ test.describe("Services Catalog, Filtering, Home Section & Footer", () => {
     expect(serviceImgSrcs.length).toBe(21);
     for (const src of serviceImgSrcs) {
       expect(src).not.toMatch(/\.svg(\?|$)/i);
+      expect(src).toMatch(/poster-\d{2}-/);
     }
     for (const svc of SERVICES) {
       await expect(

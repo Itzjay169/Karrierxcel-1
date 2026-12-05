@@ -1,27 +1,27 @@
 {
   "categories": {
-    "social-media-marketing": "/images/svc-03-social-media-management.webp",
-    "paid-advertising": "/images/svc-01-facebook-instagram-ads-management.webp",
-    "website-development": "/images/svc-04-website-design-development.webp",
-    "graphic-design-video": "/images/svc-08-graphic-design-canva-design.webp",
-    "seo-online-marketing": "/images/svc-06-seo-search-engine-optimization.webp",
-    "automation-lead-management": "/images/svc-10-whatsapp-business-automation.webp"
+    "social-media-marketing": "/images/poster-03-social-media-management.webp",
+    "paid-advertising": "/images/poster-01-facebook-instagram-ads-management.webp",
+    "website-development": "/images/poster-04-website-design-development.webp",
+    "graphic-design-video": "/images/poster-08-graphic-design-canva-design.webp",
+    "seo-online-marketing": "/images/poster-06-seo-search-engine-optimization.webp",
+    "automation-lead-management": "/images/poster-10-whatsapp-business-automation.webp"
   },
   "services": {
-    "facebook-instagram-ads-management": "/images/svc-01-facebook-instagram-ads-management.webp",
-    "lead-generation-services": "/images/svc-02-lead-generation-services.webp",
-    "social-media-management": "/images/svc-03-social-media-management.webp",
-    "website-design-development": "/images/svc-04-website-design-development.webp",
-    "e-commerce-website-development": "/images/svc-05-e-commerce-website-development.webp",
-    "seo-search-engine-optimization": "/images/svc-06-seo-search-engine-optimization.webp",
-    "google-ads-management": "/images/svc-07-google-ads-management.webp",
-    "graphic-design-canva-design": "/images/svc-08-graphic-design-canva-design.webp",
-    "video-editing-reels-creation": "/images/svc-09-video-editing-reels-creation.webp",
-    "whatsapp-business-automation": "/images/svc-10-whatsapp-business-automation.webp",
-    "youtube-channel-management": "/images/svc-11-youtube-channel-management.webp",
-    "content-marketing": "/images/svc-12-content-marketing.webp",
-    "landing-page-design": "/images/svc-13-landing-page-design.webp",
-    "google-business-profile-management": "/images/svc-14-google-business-profile-management.webp",
-    "ai-chatbot-marketing-automation": "/images/svc-15-ai-chatbot-marketing-automation.webp"
+    "facebook-instagram-ads-management": "/images/poster-01-facebook-instagram-ads-management.webp",
+    "lead-generation-services": "/images/poster-02-lead-generation-services.webp",
+    "social-media-management": "/images/poster-03-social-media-management.webp",
+    "website-design-development": "/images/poster-04-website-design-development.webp",
+    "e-commerce-website-development": "/images/poster-05-e-commerce-website-development.webp",
+    "seo-search-engine-optimization": "/images/poster-06-seo-search-engine-optimization.webp",
+    "google-ads-management": "/images/poster-07-google-ads-management.webp",
+    "graphic-design-canva-design": "/images/poster-08-graphic-design-canva-design.webp",
+    "video-editing-reels-creation": "/images/poster-09-video-editing-reels-creation.webp",
+    "whatsapp-business-automation": "/images/poster-10-whatsapp-business-automation.webp",
+    "youtube-channel-management": "/images/poster-11-youtube-channel-management.webp",
+    "content-marketing": "/images/poster-12-content-marketing.webp",
+    "landing-page-design": "/images/poster-13-landing-page-design.webp",
+    "google-business-profile-management": "/images/poster-14-google-business-profile-management.webp",
+    "ai-chatbot-marketing-automation": "/images/poster-15-ai-chatbot-marketing-automation.webp"
   }
 }
